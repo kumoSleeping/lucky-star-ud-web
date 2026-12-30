@@ -1,0 +1,6803 @@
+{
+  "version": "1.0.0",
+  "lang": "zh-CN",
+  "scope": "db.json 全量非空可见字段（Actors / Classes / Skills / Items / Weapons / Armors / Enemies / States / Elements / System Terms / MapInfos）",
+  "entries": {
+    "SYS:game_title": {
+      "zh": "Lucky☆Star Universe Destiny",
+      "status": "locked"
+    },
+    "SYS:term:level_a": {
+      "zh": "Ｌ",
+      "status": "reviewed"
+    },
+    "SYS:term:agi": {
+      "zh": "敏捷性",
+      "status": "reviewed"
+    },
+    "SYS:term:weapon2": {
+      "zh": "武器２",
+      "status": "reviewed"
+    },
+    "SYS:term:new_game": {
+      "zh": "开始新游戏",
+      "status": "reviewed"
+    },
+    "SYS:term:armor2": {
+      "zh": "头部",
+      "status": "reviewed"
+    },
+    "SYS:term:save": {
+      "zh": "存档",
+      "status": "reviewed"
+    },
+    "SYS:term:mp": {
+      "zh": "ＭＰ",
+      "status": "reviewed"
+    },
+    "SYS:term:guard": {
+      "zh": "防御",
+      "status": "reviewed"
+    },
+    "SYS:term:to_title": {
+      "zh": "返回标题",
+      "status": "reviewed"
+    },
+    "SYS:term:spi": {
+      "zh": "精神力",
+      "status": "reviewed"
+    },
+    "SYS:term:weapon1": {
+      "zh": "武器１",
+      "status": "reviewed"
+    },
+    "SYS:term:escape": {
+      "zh": "逃跑",
+      "status": "reviewed"
+    },
+    "SYS:term:gold": {
+      "zh": "提克",
+      "status": "reviewed",
+      "notes": "原币种「ティーク」疑出自PS2《らき☆すた》剧中RPG或原创，待子代理2核查（needs_check）。"
+    },
+    "SYS:term:armor1": {
+      "zh": "盾",
+      "status": "reviewed"
+    },
+    "SYS:term:status": {
+      "zh": "状态",
+      "status": "reviewed"
+    },
+    "SYS:term:level": {
+      "zh": "等级",
+      "status": "reviewed"
+    },
+    "SYS:term:hp_a": {
+      "zh": "Ｈ",
+      "status": "reviewed"
+    },
+    "SYS:term:skill": {
+      "zh": "职业能力",
+      "status": "reviewed"
+    },
+    "SYS:term:shutdown": {
+      "zh": "退出",
+      "status": "reviewed"
+    },
+    "SYS:term:def": {
+      "zh": "防御力",
+      "status": "reviewed"
+    },
+    "SYS:term:armor4": {
+      "zh": "饰品",
+      "status": "reviewed"
+    },
+    "SYS:term:fight": {
+      "zh": "战斗",
+      "status": "reviewed"
+    },
+    "SYS:term:weapon": {
+      "zh": "武器",
+      "status": "reviewed"
+    },
+    "SYS:term:equip": {
+      "zh": "装备",
+      "status": "reviewed"
+    },
+    "SYS:term:hp": {
+      "zh": "ＨＰ",
+      "status": "reviewed"
+    },
+    "SYS:term:attack": {
+      "zh": "攻击",
+      "status": "reviewed"
+    },
+    "SYS:term:continue": {
+      "zh": "继续游戏",
+      "status": "reviewed"
+    },
+    "SYS:term:atk": {
+      "zh": "攻击力",
+      "status": "reviewed"
+    },
+    "SYS:term:armor3": {
+      "zh": "身体",
+      "status": "reviewed"
+    },
+    "SYS:term:game_end": {
+      "zh": "结束游戏",
+      "status": "reviewed"
+    },
+    "SYS:term:mp_a": {
+      "zh": "Ｍ",
+      "status": "reviewed"
+    },
+    "SYS:term:item": {
+      "zh": "道具",
+      "status": "reviewed"
+    },
+    "SYS:term:cancel": {
+      "zh": "取消",
+      "status": "reviewed"
+    },
+    "SYS:element:1": {
+      "zh": "格斗",
+      "status": "reviewed"
+    },
+    "SYS:element:2": {
+      "zh": "斩击",
+      "status": "reviewed"
+    },
+    "SYS:element:3": {
+      "zh": "刺突",
+      "status": "reviewed"
+    },
+    "SYS:element:4": {
+      "zh": "打击",
+      "status": "reviewed"
+    },
+    "SYS:element:5": {
+      "zh": "弓",
+      "status": "reviewed"
+    },
+    "SYS:element:6": {
+      "zh": "鞭",
+      "status": "reviewed"
+    },
+    "SYS:element:7": {
+      "zh": "精神",
+      "status": "reviewed"
+    },
+    "SYS:element:8": {
+      "zh": "吸收",
+      "status": "reviewed"
+    },
+    "SYS:element:9": {
+      "zh": "炎",
+      "status": "reviewed"
+    },
+    "SYS:element:10": {
+      "zh": "冷气",
+      "status": "reviewed"
+    },
+    "SYS:element:11": {
+      "zh": "雷",
+      "status": "reviewed"
+    },
+    "SYS:element:12": {
+      "zh": "水",
+      "status": "reviewed"
+    },
+    "SYS:element:13": {
+      "zh": "大地",
+      "status": "reviewed"
+    },
+    "SYS:element:14": {
+      "zh": "风",
+      "status": "reviewed"
+    },
+    "SYS:element:15": {
+      "zh": "神圣",
+      "status": "reviewed"
+    },
+    "SYS:element:16": {
+      "zh": "暗黑",
+      "status": "reviewed"
+    },
+    "SYS:element:17": {
+      "zh": "光束",
+      "status": "reviewed"
+    },
+    "SYS:element:18": {
+      "zh": "T5",
+      "status": "reviewed"
+    },
+    "SYS:element:19": {
+      "zh": "波纹",
+      "status": "reviewed"
+    },
+    "SYS:element:20": {
+      "zh": "男",
+      "status": "reviewed"
+    },
+    "MAPINFO:1:name": {
+      "zh": "大地图",
+      "status": "draft"
+    },
+    "MAPINFO:2:name": {
+      "zh": "初始之森１",
+      "status": "draft"
+    },
+    "MAPINFO:3:name": {
+      "zh": "初始之森２",
+      "status": "draft"
+    },
+    "MAPINFO:4:name": {
+      "zh": "初始之森３",
+      "status": "draft"
+    },
+    "MAPINFO:5:name": {
+      "zh": "阿扎迪斯坦",
+      "status": "draft"
+    },
+    "MAPINFO:6:name": {
+      "zh": "旅馆",
+      "status": "draft"
+    },
+    "MAPINFO:7:name": {
+      "zh": "道具店",
+      "status": "draft"
+    },
+    "MAPINFO:8:name": {
+      "zh": "山路２",
+      "status": "draft"
+    },
+    "MAPINFO:9:name": {
+      "zh": "山路",
+      "status": "draft"
+    },
+    "MAPINFO:10:name": {
+      "zh": "政府办事处",
+      "status": "draft"
+    },
+    "MAPINFO:11:name": {
+      "zh": "西之废墟",
+      "status": "draft"
+    },
+    "MAPINFO:12:name": {
+      "zh": "西之废墟２Ｆ",
+      "status": "draft"
+    },
+    "MAPINFO:13:name": {
+      "zh": "西之废墟３Ｆ",
+      "status": "draft"
+    },
+    "MAPINFO:14:name": {
+      "zh": "东之桥",
+      "status": "draft"
+    },
+    "MAPINFO:15:name": {
+      "zh": "默西赛德",
+      "status": "draft"
+    },
+    "MAPINFO:16:name": {
+      "zh": "湖畔洞窟",
+      "status": "draft"
+    },
+    "MAPINFO:17:name": {
+      "zh": "魔王城",
+      "status": "draft"
+    },
+    "MAPINFO:18:name": {
+      "zh": "湖畔洞窟",
+      "status": "draft"
+    },
+    "MAPINFO:19:name": {
+      "zh": "序章",
+      "status": "draft"
+    },
+    "MAPINFO:20:name": {
+      "zh": "旅馆",
+      "status": "draft"
+    },
+    "MAPINFO:21:name": {
+      "zh": "公会",
+      "status": "draft"
+    },
+    "MAPINFO:22:name": {
+      "zh": "道具店",
+      "status": "draft"
+    },
+    "MAPINFO:23:name": {
+      "zh": "翻山越岭",
+      "status": "draft"
+    },
+    "MAPINFO:24:name": {
+      "zh": "翻山越岭２",
+      "status": "draft"
+    },
+    "MAPINFO:25:name": {
+      "zh": "魔王城２",
+      "status": "draft"
+    },
+    "MAPINFO:26:name": {
+      "zh": "魔王城３",
+      "status": "draft"
+    },
+    "MAPINFO:27:name": {
+      "zh": "地下通道",
+      "status": "draft"
+    },
+    "MAPINFO:28:name": {
+      "zh": "北镇",
+      "status": "draft"
+    },
+    "MAPINFO:29:name": {
+      "zh": "山间小屋",
+      "status": "draft"
+    },
+    "MAPINFO:30:name": {
+      "zh": "旅馆",
+      "status": "draft"
+    },
+    "MAPINFO:31:name": {
+      "zh": "道具店",
+      "status": "draft"
+    },
+    "MAPINFO:32:name": {
+      "zh": "翻山越岭３",
+      "status": "draft"
+    },
+    "MAPINFO:33:name": {
+      "zh": "翻山越岭４",
+      "status": "draft"
+    },
+    "MAPINFO:34:name": {
+      "zh": "北方公会",
+      "status": "draft"
+    },
+    "MAPINFO:35:name": {
+      "zh": "右上",
+      "status": "draft"
+    },
+    "MAPINFO:36:name": {
+      "zh": "右中",
+      "status": "draft"
+    },
+    "MAPINFO:37:name": {
+      "zh": "右下",
+      "status": "draft"
+    },
+    "MAPINFO:38:name": {
+      "zh": "左上",
+      "status": "draft"
+    },
+    "MAPINFO:39:name": {
+      "zh": "左中",
+      "status": "draft"
+    },
+    "MAPINFO:40:name": {
+      "zh": "左下",
+      "status": "draft"
+    },
+    "MAPINFO:41:name": {
+      "zh": "编队界面",
+      "status": "draft"
+    },
+    "MAPINFO:42:name": {
+      "zh": "地下通道2",
+      "status": "draft"
+    },
+    "MAPINFO:43:name": {
+      "zh": "地下通道3",
+      "status": "draft"
+    },
+    "MAPINFO:44:name": {
+      "zh": "地下通道4",
+      "status": "draft"
+    },
+    "MAPINFO:45:name": {
+      "zh": "风骑士镇",
+      "status": "draft"
+    },
+    "MAPINFO:46:name": {
+      "zh": "通往高原之路",
+      "status": "draft"
+    },
+    "MAPINFO:47:name": {
+      "zh": "阿纯之城",
+      "status": "draft"
+    },
+    "MAPINFO:48:name": {
+      "zh": "旅馆",
+      "status": "draft"
+    },
+    "MAPINFO:49:name": {
+      "zh": "道具店",
+      "status": "draft"
+    },
+    "MAPINFO:50:name": {
+      "zh": "宅邸",
+      "status": "draft"
+    },
+    "MAPINFO:51:name": {
+      "zh": "混沌神殿",
+      "status": "draft"
+    },
+    "MAPINFO:52:name": {
+      "zh": "混沌神殿1",
+      "status": "draft"
+    },
+    "MAPINFO:53:name": {
+      "zh": "通往高原之路2",
+      "status": "draft"
+    },
+    "MAPINFO:54:name": {
+      "zh": "通往高原之路3",
+      "status": "draft"
+    },
+    "MAPINFO:55:name": {
+      "zh": "通往高原之路4左",
+      "status": "draft"
+    },
+    "MAPINFO:56:name": {
+      "zh": "魔王城传送点",
+      "status": "draft"
+    },
+    "MAPINFO:57:name": {
+      "zh": "通往高原之路4右",
+      "status": "draft"
+    },
+    "MAPINFO:58:name": {
+      "zh": "刹那营地",
+      "status": "draft"
+    },
+    "MAPINFO:59:name": {
+      "zh": "持久战",
+      "status": "draft"
+    },
+    "MAPINFO:60:name": {
+      "zh": "阿纯之城2",
+      "status": "draft"
+    },
+    "MAPINFO:61:name": {
+      "zh": "阿纯之城3",
+      "status": "draft"
+    },
+    "MAPINFO:62:name": {
+      "zh": "西之废墟EX",
+      "status": "draft"
+    },
+    "MAPINFO:63:name": {
+      "zh": "西之废墟EX2",
+      "status": "draft"
+    },
+    "MAPINFO:64:name": {
+      "zh": "西之废墟EX3",
+      "status": "draft"
+    },
+    "MAPINFO:65:name": {
+      "zh": "废墟地下",
+      "status": "draft"
+    },
+    "MAPINFO:66:name": {
+      "zh": "阿纯之城4",
+      "status": "draft"
+    },
+    "MAPINFO:67:name": {
+      "zh": "高原小屋",
+      "status": "draft"
+    },
+    "MAPINFO:68:name": {
+      "zh": "混沌神殿地上1",
+      "status": "draft"
+    },
+    "MAPINFO:69:name": {
+      "zh": "山中",
+      "status": "draft"
+    },
+    "MAPINFO:70:name": {
+      "zh": "山中2",
+      "status": "draft"
+    },
+    "MAPINFO:71:name": {
+      "zh": "山中3",
+      "status": "draft"
+    },
+    "MAPINFO:72:name": {
+      "zh": "南镇",
+      "status": "draft"
+    },
+    "MAPINFO:73:name": {
+      "zh": "山顶",
+      "status": "draft"
+    },
+    "MAPINFO:74:name": {
+      "zh": "旅馆",
+      "status": "draft"
+    },
+    "MAPINFO:75:name": {
+      "zh": "道具店",
+      "status": "draft"
+    },
+    "MAPINFO:76:name": {
+      "zh": "阿纯之要塞",
+      "status": "draft"
+    },
+    "MAPINFO:77:name": {
+      "zh": "铁匠铺",
+      "status": "draft"
+    },
+    "MAPINFO:78:name": {
+      "zh": "阿纯之要塞1F内部",
+      "status": "draft"
+    },
+    "MAPINFO:79:name": {
+      "zh": "阿纯之要塞2",
+      "status": "draft"
+    },
+    "MAPINFO:80:name": {
+      "zh": "发展镇",
+      "status": "draft"
+    },
+    "MAPINFO:81:name": {
+      "zh": "混沌神殿地上2",
+      "status": "draft"
+    },
+    "MAPINFO:82:name": {
+      "zh": "混沌神殿地上3",
+      "status": "draft"
+    },
+    "MAPINFO:83:name": {
+      "zh": "混沌神殿地上4",
+      "status": "draft"
+    },
+    "MAPINFO:84:name": {
+      "zh": "混沌神殿地上5",
+      "status": "draft"
+    },
+    "MAPINFO:85:name": {
+      "zh": "混沌神殿地上6",
+      "status": "draft"
+    },
+    "MAPINFO:86:name": {
+      "zh": "混沌神殿地上7",
+      "status": "draft"
+    },
+    "MAPINFO:87:name": {
+      "zh": "混沌神殿地上8",
+      "status": "draft"
+    },
+    "MAPINFO:88:name": {
+      "zh": "混沌神殿地上9",
+      "status": "draft"
+    },
+    "MAPINFO:89:name": {
+      "zh": "混沌神殿地上10",
+      "status": "draft"
+    },
+    "MAPINFO:90:name": {
+      "zh": "混沌神殿地上11",
+      "status": "draft"
+    },
+    "MAPINFO:91:name": {
+      "zh": "混沌神殿地上12",
+      "status": "draft"
+    },
+    "MAPINFO:92:name": {
+      "zh": "混沌神殿地上13",
+      "status": "draft"
+    },
+    "MAPINFO:93:name": {
+      "zh": "混沌神殿地上14",
+      "status": "draft"
+    },
+    "MAPINFO:94:name": {
+      "zh": "混沌神殿地上15",
+      "status": "draft"
+    },
+    "MAPINFO:95:name": {
+      "zh": "混沌神殿地上16",
+      "status": "draft"
+    },
+    "MAPINFO:96:name": {
+      "zh": "混沌神殿地上17",
+      "status": "draft"
+    },
+    "MAPINFO:97:name": {
+      "zh": "混沌神殿地上18",
+      "status": "draft"
+    },
+    "MAPINFO:98:name": {
+      "zh": "混沌神殿地上19",
+      "status": "draft"
+    },
+    "MAPINFO:99:name": {
+      "zh": "混沌神殿地上20",
+      "status": "draft"
+    },
+    "MAPINFO:100:name": {
+      "zh": "混沌神殿21",
+      "status": "draft"
+    },
+    "MAPINFO:101:name": {
+      "zh": "混沌神殿22",
+      "status": "draft"
+    },
+    "MAPINFO:102:name": {
+      "zh": "阿纯之要塞3",
+      "status": "draft"
+    },
+    "MAPINFO:103:name": {
+      "zh": "阿纯之要塞4",
+      "status": "draft"
+    },
+    "MAPINFO:104:name": {
+      "zh": "混沌神殿23",
+      "status": "draft"
+    },
+    "MAPINFO:105:name": {
+      "zh": "混沌神殿24",
+      "status": "draft"
+    },
+    "MAPINFO:106:name": {
+      "zh": "混沌神殿25",
+      "status": "draft"
+    },
+    "MAPINFO:107:name": {
+      "zh": "混沌神殿26",
+      "status": "draft"
+    },
+    "MAPINFO:108:name": {
+      "zh": "混沌神殿27",
+      "status": "draft"
+    },
+    "MAPINFO:109:name": {
+      "zh": "混沌神殿28",
+      "status": "draft"
+    },
+    "MAPINFO:110:name": {
+      "zh": "混沌神殿29",
+      "status": "draft"
+    },
+    "MAPINFO:111:name": {
+      "zh": "混沌神殿30",
+      "status": "draft"
+    },
+    "MAPINFO:112:name": {
+      "zh": "混沌神殿31",
+      "status": "draft"
+    },
+    "MAPINFO:113:name": {
+      "zh": "混沌神殿32",
+      "status": "draft"
+    },
+    "MAPINFO:114:name": {
+      "zh": "混沌神殿33",
+      "status": "draft"
+    },
+    "MAPINFO:115:name": {
+      "zh": "混沌神殿34",
+      "status": "draft"
+    },
+    "MAPINFO:116:name": {
+      "zh": "混沌神殿35",
+      "status": "draft"
+    },
+    "MAPINFO:117:name": {
+      "zh": "金字塔",
+      "status": "draft"
+    },
+    "MAPINFO:118:name": {
+      "zh": "金字塔1",
+      "status": "draft"
+    },
+    "MAPINFO:119:name": {
+      "zh": "金字塔2",
+      "status": "draft"
+    },
+    "MAPINFO:120:name": {
+      "zh": "金字塔3",
+      "status": "draft"
+    },
+    "MAPINFO:121:name": {
+      "zh": "金字塔4",
+      "status": "draft"
+    },
+    "MAPINFO:122:name": {
+      "zh": "精神世界",
+      "status": "draft"
+    },
+    "MAPINFO:123:name": {
+      "zh": "废墟地下2",
+      "status": "draft"
+    },
+    "MAPINFO:124:name": {
+      "zh": "废墟地下3",
+      "status": "draft"
+    },
+    "MAPINFO:125:name": {
+      "zh": "废墟地下4",
+      "status": "draft"
+    },
+    "MAPINFO:126:name": {
+      "zh": "史黛拉",
+      "status": "draft"
+    },
+    "MAPINFO:127:name": {
+      "zh": "雷",
+      "status": "draft"
+    },
+    "MAPINFO:128:name": {
+      "zh": "真由",
+      "status": "draft"
+    },
+    "MAPINFO:129:name": {
+      "zh": "最深处",
+      "status": "draft"
+    },
+    "MAPINFO:130:name": {
+      "zh": "乘船事件",
+      "status": "draft"
+    },
+    "MAPINFO:131:name": {
+      "zh": "乘船事件2",
+      "status": "draft"
+    },
+    "MAPINFO:132:name": {
+      "zh": "乘船事件3",
+      "status": "draft"
+    },
+    "MAPINFO:133:name": {
+      "zh": "乘船事件4",
+      "status": "draft"
+    },
+    "MAPINFO:134:name": {
+      "zh": "旅馆",
+      "status": "draft"
+    },
+    "MAPINFO:135:name": {
+      "zh": "道具店",
+      "status": "draft"
+    },
+    "MAPINFO:136:name": {
+      "zh": "阿纯之塔",
+      "status": "draft"
+    },
+    "MAPINFO:137:name": {
+      "zh": "阿纯之塔2",
+      "status": "draft"
+    },
+    "MAPINFO:138:name": {
+      "zh": "阿纯之塔3",
+      "status": "draft"
+    },
+    "MAPINFO:139:name": {
+      "zh": "阿纯之塔4",
+      "status": "draft"
+    },
+    "MAPINFO:140:name": {
+      "zh": "阿纯之塔5",
+      "status": "draft"
+    },
+    "MAPINFO:141:name": {
+      "zh": "阿纯之塔6",
+      "status": "draft"
+    },
+    "MAPINFO:142:name": {
+      "zh": "测试用",
+      "status": "draft"
+    },
+    "MAPINFO:143:name": {
+      "zh": "测试用",
+      "status": "draft"
+    },
+    "MAPINFO:144:name": {
+      "zh": "利尔加明",
+      "status": "draft"
+    },
+    "MAPINFO:145:name": {
+      "zh": "妖精森林",
+      "status": "draft"
+    },
+    "MAPINFO:146:name": {
+      "zh": "旅馆",
+      "status": "draft"
+    },
+    "MAPINFO:147:name": {
+      "zh": "通往高原之路4中",
+      "status": "draft"
+    },
+    "MAPINFO:148:name": {
+      "zh": "动作测试1",
+      "status": "draft"
+    },
+    "MAPINFO:149:name": {
+      "zh": "头目宅邸",
+      "status": "draft"
+    },
+    "MAPINFO:150:name": {
+      "zh": "头目宅邸内1",
+      "status": "draft"
+    },
+    "MAPINFO:151:name": {
+      "zh": "事件用房屋",
+      "status": "draft"
+    },
+    "MAPINFO:152:name": {
+      "zh": "头目宅邸2",
+      "status": "draft"
+    },
+    "MAPINFO:153:name": {
+      "zh": "头目宅邸地下",
+      "status": "draft"
+    },
+    "MAPINFO:154:name": {
+      "zh": "MAP154",
+      "status": "draft"
+    },
+    "MAPINFO:155:name": {
+      "zh": "头目宅邸别路线",
+      "status": "draft"
+    },
+    "MAPINFO:156:name": {
+      "zh": "头目宅邸别路线2",
+      "status": "draft"
+    },
+    "MAPINFO:157:name": {
+      "zh": "头目宅邸别路线3",
+      "status": "draft"
+    },
+    "MAPINFO:158:name": {
+      "zh": "头目宅邸别路线4",
+      "status": "draft"
+    },
+    "MAPINFO:159:name": {
+      "zh": "头目宅邸别路线5",
+      "status": "draft"
+    },
+    "MAPINFO:160:name": {
+      "zh": "储藏库",
+      "status": "draft"
+    },
+    "MAPINFO:161:name": {
+      "zh": "动作测试1",
+      "status": "draft"
+    },
+    "MAPINFO:162:name": {
+      "zh": "模拟器",
+      "status": "draft"
+    },
+    "MAPINFO:163:name": {
+      "zh": "战场本阵",
+      "status": "draft"
+    },
+    "MAPINFO:164:name": {
+      "zh": "会战事件1-c",
+      "status": "draft"
+    },
+    "MAPINFO:165:name": {
+      "zh": "会战事件1-a",
+      "status": "draft"
+    },
+    "MAPINFO:166:name": {
+      "zh": "77之环",
+      "status": "draft"
+    },
+    "MAPINFO:167:name": {
+      "zh": "77之环2",
+      "status": "draft"
+    },
+    "MAPINFO:168:name": {
+      "zh": "MAP168",
+      "status": "draft"
+    },
+    "MAPINFO:169:name": {
+      "zh": "77之环小房间・右上",
+      "status": "draft"
+    },
+    "MAPINFO:170:name": {
+      "zh": "77之环小房间・右",
+      "status": "draft"
+    },
+    "MAPINFO:171:name": {
+      "zh": "77之环小房间・右下",
+      "status": "draft"
+    },
+    "MAPINFO:172:name": {
+      "zh": "77之环小房间・左下",
+      "status": "draft"
+    },
+    "MAPINFO:173:name": {
+      "zh": "77之环小房间・左",
+      "status": "draft"
+    },
+    "MAPINFO:174:name": {
+      "zh": "77之环小房间・左上",
+      "status": "draft"
+    },
+    "MAPINFO:175:name": {
+      "zh": "77之环小房间・中央",
+      "status": "draft"
+    },
+    "MAPINFO:176:name": {
+      "zh": "77之环3",
+      "status": "draft"
+    },
+    "MAPINFO:177:name": {
+      "zh": "初始之森・再访",
+      "status": "draft"
+    },
+    "MAPINFO:178:name": {
+      "zh": "会战事件1-b",
+      "status": "draft"
+    },
+    "MAPINFO:179:name": {
+      "zh": "会战事件1-d",
+      "status": "draft"
+    },
+    "MAPINFO:180:name": {
+      "zh": "会战事件1-e",
+      "status": "draft"
+    },
+    "MAPINFO:181:name": {
+      "zh": "会战事件2-a",
+      "status": "draft"
+    },
+    "MAPINFO:182:name": {
+      "zh": "通往战场之路",
+      "status": "draft"
+    },
+    "MAPINFO:183:name": {
+      "zh": "会战事件2-b",
+      "status": "draft"
+    },
+    "MAPINFO:184:name": {
+      "zh": "会战事件2-c",
+      "status": "draft"
+    },
+    "MAPINFO:185:name": {
+      "zh": "会战事件2-d",
+      "status": "draft"
+    },
+    "MAPINFO:186:name": {
+      "zh": "会战事件2-e",
+      "status": "draft"
+    },
+    "MAPINFO:187:name": {
+      "zh": "会战事件3-a",
+      "status": "draft"
+    },
+    "MAPINFO:188:name": {
+      "zh": "会战事件3-b",
+      "status": "draft"
+    },
+    "MAPINFO:189:name": {
+      "zh": "会战事件3-c",
+      "status": "draft"
+    },
+    "MAPINFO:190:name": {
+      "zh": "会战事件3-d",
+      "status": "draft"
+    },
+    "MAPINFO:191:name": {
+      "zh": "会战事件3-e",
+      "status": "draft"
+    },
+    "MAPINFO:192:name": {
+      "zh": "会战事件4-a",
+      "status": "draft"
+    },
+    "MAPINFO:193:name": {
+      "zh": "会战事件4-b",
+      "status": "draft"
+    },
+    "MAPINFO:194:name": {
+      "zh": "会战事件4-c",
+      "status": "draft"
+    },
+    "MAPINFO:195:name": {
+      "zh": "会战事件4-d",
+      "status": "draft"
+    },
+    "MAPINFO:196:name": {
+      "zh": "会战事件4-e",
+      "status": "draft"
+    },
+    "MAPINFO:197:name": {
+      "zh": "会战事件5-a",
+      "status": "draft"
+    },
+    "MAPINFO:198:name": {
+      "zh": "会战事件5-b",
+      "status": "draft"
+    },
+    "MAPINFO:199:name": {
+      "zh": "会战事件5-c",
+      "status": "draft"
+    },
+    "MAPINFO:200:name": {
+      "zh": "会战事件5-d",
+      "status": "draft"
+    },
+    "MAPINFO:201:name": {
+      "zh": "会战事件5-e",
+      "status": "draft"
+    },
+    "MAPINFO:202:name": {
+      "zh": "限时挑战2",
+      "status": "draft"
+    },
+    "MAPINFO:203:name": {
+      "zh": "限时挑战3",
+      "status": "draft"
+    },
+    "MAPINFO:204:name": {
+      "zh": "MAP204",
+      "status": "draft"
+    },
+    "MAPINFO:205:name": {
+      "zh": "MAP205",
+      "status": "draft"
+    },
+    "MAPINFO:206:name": {
+      "zh": "长坂坡",
+      "status": "draft"
+    },
+    "MAPINFO:207:name": {
+      "zh": "奇袭部队",
+      "status": "draft"
+    },
+    "MAPINFO:208:name": {
+      "zh": "魔王城别栋",
+      "status": "draft"
+    },
+    "MAPINFO:209:name": {
+      "zh": "食堂事件用",
+      "status": "draft"
+    },
+    "MAPINFO:210:name": {
+      "zh": "医务室",
+      "status": "draft"
+    },
+    "MAPINFO:211:name": {
+      "zh": "食堂",
+      "status": "draft"
+    },
+    "MAPINFO:212:name": {
+      "zh": "阳台",
+      "status": "draft"
+    },
+    "MAPINFO:213:name": {
+      "zh": "关卡",
+      "status": "draft"
+    },
+    "MAPINFO:214:name": {
+      "zh": "湖泊",
+      "status": "draft"
+    },
+    "MAPINFO:215:name": {
+      "zh": "镇外",
+      "status": "draft"
+    },
+    "MAPINFO:216:name": {
+      "zh": "地下迷宫",
+      "status": "draft"
+    },
+    "MAPINFO:217:name": {
+      "zh": "地下迷宫2",
+      "status": "draft"
+    },
+    "MAPINFO:218:name": {
+      "zh": "旅馆",
+      "status": "draft"
+    },
+    "MAPINFO:219:name": {
+      "zh": "旅馆2",
+      "status": "draft"
+    },
+    "MAPINFO:220:name": {
+      "zh": "马厩",
+      "status": "draft"
+    },
+    "MAPINFO:221:name": {
+      "zh": "枪道",
+      "status": "draft"
+    },
+    "MAPINFO:222:name": {
+      "zh": "坎特寺院",
+      "status": "draft"
+    },
+    "MAPINFO:223:name": {
+      "zh": "道具店",
+      "status": "draft"
+    },
+    "MAPINFO:224:name": {
+      "zh": "内部",
+      "status": "draft"
+    },
+    "MAPINFO:225:name": {
+      "zh": "狂王试炼场1",
+      "status": "draft"
+    },
+    "MAPINFO:226:name": {
+      "zh": "限时挑战1",
+      "status": "draft"
+    },
+    "MAPINFO:227:name": {
+      "zh": "敌军本阵",
+      "status": "draft"
+    },
+    "MAPINFO:228:name": {
+      "zh": "战后",
+      "status": "draft"
+    },
+    "MAPINFO:229:name": {
+      "zh": "事件避难所",
+      "status": "draft"
+    },
+    "MAPINFO:230:name": {
+      "zh": "地下迷宫3",
+      "status": "draft"
+    },
+    "MAPINFO:231:name": {
+      "zh": "最终迷宫",
+      "status": "draft"
+    },
+    "MAPINFO:232:name": {
+      "zh": "最终迷宫1",
+      "status": "draft"
+    },
+    "MAPINFO:233:name": {
+      "zh": "医务室（事件）",
+      "status": "draft"
+    },
+    "MAPINFO:234:name": {
+      "zh": "回忆",
+      "status": "draft"
+    },
+    "MAPINFO:235:name": {
+      "zh": "最终迷宫4",
+      "status": "draft"
+    },
+    "MAPINFO:236:name": {
+      "zh": "最终迷宫3",
+      "status": "draft"
+    },
+    "MAPINFO:237:name": {
+      "zh": "最终迷宫2",
+      "status": "draft"
+    },
+    "MAPINFO:238:name": {
+      "zh": "医务室（事件）",
+      "status": "draft"
+    },
+    "MAPINFO:239:name": {
+      "zh": "回忆2",
+      "status": "draft"
+    },
+    "MAPINFO:240:name": {
+      "zh": "回忆3",
+      "status": "draft"
+    },
+    "MAPINFO:241:name": {
+      "zh": "回忆4",
+      "status": "draft"
+    },
+    "MAPINFO:242:name": {
+      "zh": "真",
+      "status": "draft"
+    },
+    "MAPINFO:243:name": {
+      "zh": "魔王城3终盘",
+      "status": "draft"
+    },
+    "MAPINFO:244:name": {
+      "zh": "最终迷宫1-2",
+      "status": "draft"
+    },
+    "MAPINFO:245:name": {
+      "zh": "最终迷宫1-2",
+      "status": "draft"
+    },
+    "MAPINFO:246:name": {
+      "zh": "船坞",
+      "status": "draft"
+    },
+    "MAPINFO:247:name": {
+      "zh": "最终迷宫5",
+      "status": "draft"
+    },
+    "MAPINFO:248:name": {
+      "zh": "最终迷宫最深处",
+      "status": "draft"
+    },
+    "MAPINFO:249:name": {
+      "zh": "狂王试炼场2",
+      "status": "draft"
+    },
+    "MAPINFO:250:name": {
+      "zh": "狂王试炼场3",
+      "status": "draft"
+    },
+    "MAPINFO:251:name": {
+      "zh": "狂王试炼场4",
+      "status": "draft"
+    },
+    "MAPINFO:252:name": {
+      "zh": "结局",
+      "status": "draft"
+    },
+    "MAPINFO:253:name": {
+      "zh": "77之环4",
+      "status": "draft"
+    },
+    "MAPINFO:254:name": {
+      "zh": "制作人员名单",
+      "status": "draft"
+    },
+    "MAPINFO:255:name": {
+      "zh": "告别",
+      "status": "draft"
+    },
+    "MAPINFO:256:name": {
+      "zh": "次元夹缝",
+      "status": "draft"
+    },
+    "MAPINFO:257:name": {
+      "zh": "蓝天",
+      "status": "draft"
+    },
+    "MAPINFO:258:name": {
+      "zh": "教室",
+      "status": "draft"
+    },
+    "MAPINFO:259:name": {
+      "zh": "地下迷宫4",
+      "status": "draft"
+    },
+    "MAPINFO:260:name": {
+      "zh": "最顶层",
+      "status": "draft"
+    },
+    "MAPINFO:261:name": {
+      "zh": "开发室",
+      "status": "draft"
+    },
+    "MAPINFO:262:name": {
+      "zh": "77之环5",
+      "status": "draft"
+    },
+    "DB:Actors:1:name": {
+      "zh": "真",
+      "status": "reviewed"
+    },
+    "DB:Actors:2:name": {
+      "zh": "镜",
+      "status": "reviewed"
+    },
+    "DB:Actors:3:name": {
+      "zh": "此方",
+      "status": "reviewed"
+    },
+    "DB:Actors:4:name": {
+      "zh": "美幸",
+      "status": "reviewed"
+    },
+    "DB:Actors:5:name": {
+      "zh": "司",
+      "status": "reviewed"
+    },
+    "DB:Actors:6:name": {
+      "zh": "南",
+      "status": "reviewed"
+    },
+    "DB:Actors:7:name": {
+      "zh": "优",
+      "status": "reviewed"
+    },
+    "DB:Actors:8:name": {
+      "zh": "光标",
+      "status": "reviewed"
+    },
+    "DB:Actors:9:name": {
+      "zh": "飞鸟",
+      "status": "reviewed"
+    },
+    "DB:Actors:10:name": {
+      "zh": "真（测试用）",
+      "status": "reviewed"
+    },
+    "DB:Actors:11:name": {
+      "zh": "南（测试用）",
+      "status": "reviewed"
+    },
+    "DB:Actors:12:name": {
+      "zh": "露米娜丝",
+      "status": "reviewed"
+    },
+    "DB:Actors:13:name": {
+      "zh": "言叶",
+      "status": "reviewed"
+    },
+    "DB:Classes:1:name": {
+      "zh": "铃村战士",
+      "status": "reviewed",
+      "notes": "声优梗：真・飞鸟与《核心危机FF7》扎克斯均由铃村健一配音。"
+    },
+    "DB:Classes:2:name": {
+      "zh": "傲娇魔导师",
+      "status": "reviewed"
+    },
+    "DB:Classes:3:name": {
+      "zh": "至于嘛神官",
+      "status": "reviewed",
+      "notes": "《幸运星》柊司神社女儿 + IKKO 流行语「どんだけ～」梗。"
+    },
+    "DB:Classes:4:name": {
+      "zh": "贫乳枪手",
+      "status": "reviewed"
+    },
+    "DB:Classes:5:name": {
+      "zh": "巨乳骑士",
+      "status": "reviewed"
+    },
+    "DB:Classes:6:name": {
+      "zh": "贫乳猎人",
+      "status": "reviewed"
+    },
+    "DB:Classes:7:name": {
+      "zh": "迷你治疗师",
+      "status": "reviewed"
+    },
+    "DB:Classes:8:name": {
+      "zh": "萌宅盗贼",
+      "status": "reviewed"
+    },
+    "DB:Classes:9:name": {
+      "zh": "女装",
+      "status": "reviewed"
+    },
+    "DB:Classes:10:name": {
+      "zh": "铃村战士测试用",
+      "status": "reviewed"
+    },
+    "DB:Classes:11:name": {
+      "zh": "ＧＭ角色",
+      "status": "reviewed"
+    },
+    "DB:Enemies:1:name": {
+      "zh": "史莱姆",
+      "status": "draft"
+    },
+    "DB:Enemies:2:name": {
+      "zh": "山蝎",
+      "status": "draft"
+    },
+    "DB:Enemies:3:name": {
+      "zh": "大黄蜂",
+      "status": "draft"
+    },
+    "DB:Enemies:4:name": {
+      "zh": "巨蜘蛛",
+      "status": "draft"
+    },
+    "DB:Enemies:5:name": {
+      "zh": "石像鬼",
+      "status": "draft"
+    },
+    "DB:Enemies:6:name": {
+      "zh": "鬼火精灵",
+      "status": "draft"
+    },
+    "DB:Enemies:7:name": {
+      "zh": "巨蜥",
+      "status": "draft"
+    },
+    "DB:Enemies:8:name": {
+      "zh": "僵尸",
+      "status": "draft"
+    },
+    "DB:Enemies:9:name": {
+      "zh": "大水母",
+      "status": "draft"
+    },
+    "DB:Enemies:10:name": {
+      "zh": "食人花",
+      "status": "draft"
+    },
+    "DB:Enemies:11:name": {
+      "zh": "幽灵",
+      "status": "draft"
+    },
+    "DB:Enemies:12:name": {
+      "zh": "骷髅",
+      "status": "draft"
+    },
+    "DB:Enemies:13:name": {
+      "zh": "魔剑士",
+      "status": "draft"
+    },
+    "DB:Enemies:14:name": {
+      "zh": "小恶魔",
+      "status": "draft"
+    },
+    "DB:Enemies:15:name": {
+      "zh": "凝视者",
+      "status": "draft"
+    },
+    "DB:Enemies:16:name": {
+      "zh": "人偶",
+      "status": "draft"
+    },
+    "DB:Enemies:17:name": {
+      "zh": "德鲁伊",
+      "status": "draft"
+    },
+    "DB:Enemies:18:name": {
+      "zh": "鸡蛇兽",
+      "status": "draft"
+    },
+    "DB:Enemies:19:name": {
+      "zh": "奇美拉",
+      "status": "draft"
+    },
+    "DB:Enemies:20:name": {
+      "zh": "雪人",
+      "status": "draft"
+    },
+    "DB:Enemies:21:name": {
+      "zh": "狼人",
+      "status": "draft"
+    },
+    "DB:Enemies:22:name": {
+      "zh": "雪魔",
+      "status": "draft"
+    },
+    "DB:Enemies:23:name": {
+      "zh": "阿纯的手下",
+      "status": "draft"
+    },
+    "DB:Enemies:24:name": {
+      "zh": "怪鱼",
+      "status": "draft"
+    },
+    "DB:Enemies:25:name": {
+      "zh": "拉米亚",
+      "status": "draft"
+    },
+    "DB:Enemies:26:name": {
+      "zh": "吸血蝙蝠",
+      "status": "draft"
+    },
+    "DB:Enemies:27:name": {
+      "zh": "蓝龙",
+      "status": "draft"
+    },
+    "DB:Enemies:28:name": {
+      "zh": "雪精灵",
+      "status": "draft"
+    },
+    "DB:Enemies:29:name": {
+      "zh": "阿纯的手下",
+      "status": "draft"
+    },
+    "DB:Enemies:31:name": {
+      "zh": "测试",
+      "status": "draft"
+    },
+    "DB:Enemies:32:name": {
+      "zh": "魔王",
+      "status": "draft"
+    },
+    "DB:Enemies:33:name": {
+      "zh": "史莱姆",
+      "status": "draft"
+    },
+    "DB:Enemies:35:name": {
+      "zh": "阿纯的手下",
+      "status": "draft"
+    },
+    "DB:Enemies:36:name": {
+      "zh": "阿纯的手下",
+      "status": "draft"
+    },
+    "DB:Enemies:37:name": {
+      "zh": "阿纯",
+      "status": "draft"
+    },
+    "DB:Enemies:38:name": {
+      "zh": "忍者",
+      "status": "draft"
+    },
+    "DB:Enemies:39:name": {
+      "zh": "剑圣",
+      "status": "draft"
+    },
+    "DB:Enemies:40:name": {
+      "zh": "术士",
+      "status": "draft"
+    },
+    "DB:Enemies:41:name": {
+      "zh": "熊",
+      "status": "draft"
+    },
+    "DB:Enemies:42:name": {
+      "zh": "死神镰刀",
+      "status": "draft"
+    },
+    "DB:Enemies:43:name": {
+      "zh": "火精灵",
+      "status": "draft"
+    },
+    "DB:Enemies:44:name": {
+      "zh": "灯神",
+      "status": "draft"
+    },
+    "DB:Enemies:45:name": {
+      "zh": "火球",
+      "status": "draft"
+    },
+    "DB:Enemies:46:name": {
+      "zh": "爬行者",
+      "status": "draft"
+    },
+    "DB:Enemies:47:name": {
+      "zh": "食人鱼",
+      "status": "draft"
+    },
+    "DB:Enemies:48:name": {
+      "zh": "米罗",
+      "status": "draft"
+    },
+    "DB:Enemies:49:name": {
+      "zh": "沙漠猎手",
+      "status": "draft"
+    },
+    "DB:Enemies:50:name": {
+      "zh": "拉米亚女王",
+      "status": "draft"
+    },
+    "DB:Enemies:51:name": {
+      "zh": "马里波萨",
+      "status": "draft"
+    },
+    "DB:Enemies:52:name": {
+      "zh": "拦截浮游炮",
+      "status": "draft"
+    },
+    "DB:Enemies:53:name": {
+      "zh": "防卫浮游炮",
+      "status": "draft"
+    },
+    "DB:Enemies:54:name": {
+      "zh": "沙包",
+      "status": "draft"
+    },
+    "DB:Enemies:55:name": {
+      "zh": "伪神",
+      "status": "draft"
+    },
+    "DB:Enemies:56:name": {
+      "zh": "伪神",
+      "status": "draft"
+    },
+    "DB:Enemies:57:name": {
+      "zh": "猫又",
+      "status": "draft"
+    },
+    "DB:Enemies:58:name": {
+      "zh": "宝箱怪",
+      "status": "draft"
+    },
+    "DB:Enemies:59:name": {
+      "zh": "鳗鱼",
+      "status": "draft"
+    },
+    "DB:Enemies:61:name": {
+      "zh": "妖精",
+      "status": "draft"
+    },
+    "DB:Enemies:62:name": {
+      "zh": "敲冰块",
+      "status": "draft"
+    },
+    "DB:Enemies:63:name": {
+      "zh": "海豹",
+      "status": "draft"
+    },
+    "DB:Enemies:64:name": {
+      "zh": "海豹",
+      "status": "draft"
+    },
+    "DB:Enemies:65:name": {
+      "zh": "装甲机兵",
+      "status": "draft"
+    },
+    "DB:Enemies:66:name": {
+      "zh": "剑士",
+      "status": "draft"
+    },
+    "DB:Enemies:67:name": {
+      "zh": "女武神",
+      "status": "draft"
+    },
+    "DB:Enemies:68:name": {
+      "zh": "游荡者",
+      "status": "draft"
+    },
+    "DB:Enemies:69:name": {
+      "zh": "钢线贝克",
+      "status": "draft"
+    },
+    "DB:Enemies:70:name": {
+      "zh": "钢线贝克",
+      "status": "draft"
+    },
+    "DB:Enemies:71:name": {
+      "zh": "巨鼠",
+      "status": "draft"
+    },
+    "DB:Enemies:72:name": {
+      "zh": "杂兵",
+      "status": "draft"
+    },
+    "DB:Enemies:73:name": {
+      "zh": "杂兵",
+      "status": "draft"
+    },
+    "DB:Enemies:74:name": {
+      "zh": "宝箱怪",
+      "status": "draft"
+    },
+    "DB:Enemies:75:name": {
+      "zh": "宝箱怪",
+      "status": "draft"
+    },
+    "DB:Enemies:76:name": {
+      "zh": "盗贼乔治",
+      "status": "draft"
+    },
+    "DB:Enemies:77:name": {
+      "zh": "食尸鬼",
+      "status": "draft"
+    },
+    "DB:Enemies:78:name": {
+      "zh": "死灵法师",
+      "status": "draft"
+    },
+    "DB:Enemies:79:name": {
+      "zh": "吸血鬼",
+      "status": "draft"
+    },
+    "DB:Enemies:80:name": {
+      "zh": "腐狗",
+      "status": "draft"
+    },
+    "DB:Enemies:81:name": {
+      "zh": "极乐鸟",
+      "status": "draft"
+    },
+    "DB:Enemies:82:name": {
+      "zh": "普通的森之妖精",
+      "status": "draft"
+    },
+    "DB:Enemies:83:name": {
+      "zh": "普通士兵",
+      "status": "draft"
+    },
+    "DB:Enemies:84:name": {
+      "zh": "队长",
+      "status": "draft"
+    },
+    "DB:Enemies:85:name": {
+      "zh": "THE忍者",
+      "status": "draft"
+    },
+    "DB:Enemies:86:name": {
+      "zh": "肥满罗德斯",
+      "status": "draft"
+    },
+    "DB:Enemies:87:name": {
+      "zh": "报丧女妖",
+      "status": "draft"
+    },
+    "DB:Enemies:88:name": {
+      "zh": "下级恶魔",
+      "status": "draft"
+    },
+    "DB:Enemies:89:name": {
+      "zh": "巴欧",
+      "status": "draft"
+    },
+    "DB:Enemies:90:name": {
+      "zh": "上级战士",
+      "status": "draft"
+    },
+    "DB:Enemies:91:name": {
+      "zh": "上级恶魔",
+      "status": "draft"
+    },
+    "DB:Enemies:92:name": {
+      "zh": "巫师",
+      "status": "draft"
+    },
+    "DB:Enemies:93:name": {
+      "zh": "迦楼罗",
+      "status": "draft"
+    },
+    "DB:Enemies:94:name": {
+      "zh": "巨龙",
+      "status": "draft"
+    },
+    "DB:Enemies:95:name": {
+      "zh": "阿纯Ｒ",
+      "status": "draft"
+    },
+    "DB:Enemies:96:name": {
+      "zh": "爱琳",
+      "status": "draft"
+    },
+    "DB:Enemies:97:name": {
+      "zh": "硬汉",
+      "status": "draft"
+    },
+    "DB:Enemies:98:name": {
+      "zh": "拳击硬汉",
+      "status": "draft"
+    },
+    "DB:Enemies:99:name": {
+      "zh": "帅气硬汉",
+      "status": "draft"
+    },
+    "DB:Enemies:100:name": {
+      "zh": "魔人",
+      "status": "draft"
+    },
+    "DB:Enemies:101:name": {
+      "zh": "神意教授",
+      "status": "draft"
+    },
+    "DB:Enemies:102:name": {
+      "zh": "魔人",
+      "status": "draft"
+    },
+    "DB:Enemies:103:name": {
+      "zh": "真由",
+      "status": "draft"
+    },
+    "DB:Enemies:104:name": {
+      "zh": "梦魇",
+      "status": "draft"
+    },
+    "DB:Enemies:105:name": {
+      "zh": "梦魇",
+      "status": "draft"
+    },
+    "DB:Enemies:106:name": {
+      "zh": "梦魇",
+      "status": "draft"
+    },
+    "DB:Enemies:107:name": {
+      "zh": "梦魇",
+      "status": "draft"
+    },
+    "DB:Enemies:108:name": {
+      "zh": "大天使",
+      "status": "draft"
+    },
+    "DB:Enemies:109:name": {
+      "zh": "使魔",
+      "status": "draft"
+    },
+    "DB:Enemies:110:name": {
+      "zh": "梦魇",
+      "status": "draft"
+    },
+    "DB:Enemies:111:name": {
+      "zh": "梦魇",
+      "status": "draft"
+    },
+    "DB:Enemies:112:name": {
+      "zh": "杀人兔",
+      "status": "draft"
+    },
+    "DB:Enemies:113:name": {
+      "zh": "贝希摩斯",
+      "status": "draft"
+    },
+    "DB:Enemies:114:name": {
+      "zh": "大魔领主",
+      "status": "draft"
+    },
+    "DB:Enemies:115:name": {
+      "zh": "忍者大师",
+      "status": "draft"
+    },
+    "DB:Enemies:116:name": {
+      "zh": "奥多姆拉",
+      "status": "draft",
+      "notes": "北欧神明母牛/《机动战士Z高达》运输机アウドムラ，待复核具体指代（needs_check）。"
+    },
+    "DB:Enemies:117:name": {
+      "zh": "死神13",
+      "status": "draft"
+    },
+    "DB:Enemies:118:name": {
+      "zh": "鬼女",
+      "status": "draft"
+    },
+    "DB:Enemies:119:name": {
+      "zh": "日高",
+      "status": "draft"
+    },
+    "DB:Enemies:120:name": {
+      "zh": "物体X",
+      "status": "draft"
+    },
+    "DB:Enemies:121:name": {
+      "zh": "软泥怪",
+      "status": "draft"
+    },
+    "DB:Enemies:122:name": {
+      "zh": "十字路口恶魔",
+      "status": "draft"
+    },
+    "DB:Enemies:123:name": {
+      "zh": "僵尸",
+      "status": "draft"
+    },
+    "DB:Enemies:124:name": {
+      "zh": "僵尸",
+      "status": "draft"
+    },
+    "DB:Enemies:125:name": {
+      "zh": "鬼火",
+      "status": "draft"
+    },
+    "DB:Enemies:126:name": {
+      "zh": "骷髅剑士",
+      "status": "draft"
+    },
+    "DB:Enemies:127:name": {
+      "zh": "百吨王",
+      "status": "draft"
+    },
+    "DB:Enemies:128:name": {
+      "zh": "守护者",
+      "status": "draft"
+    },
+    "DB:Enemies:129:name": {
+      "zh": "宝箱怪",
+      "status": "draft"
+    },
+    "DB:Enemies:130:name": {
+      "zh": "魔人",
+      "status": "draft"
+    },
+    "DB:Enemies:131:name": {
+      "zh": "双子神",
+      "status": "draft"
+    },
+    "DB:Enemies:132:name": {
+      "zh": "双子神",
+      "status": "draft"
+    },
+    "DB:Enemies:133:name": {
+      "zh": "天使",
+      "status": "draft"
+    },
+    "DB:Enemies:134:name": {
+      "zh": "精灵",
+      "status": "draft"
+    },
+    "DB:Enemies:135:name": {
+      "zh": "精灵",
+      "status": "draft"
+    },
+    "DB:Enemies:136:name": {
+      "zh": "精灵",
+      "status": "draft"
+    },
+    "DB:Enemies:138:name": {
+      "zh": "DIO",
+      "status": "draft"
+    },
+    "DB:Enemies:139:name": {
+      "zh": "吸血鬼",
+      "status": "draft"
+    },
+    "DB:Enemies:140:name": {
+      "zh": "吸血鬼",
+      "status": "draft"
+    },
+    "DB:Enemies:141:name": {
+      "zh": "吸血鬼",
+      "status": "draft"
+    },
+    "DB:Enemies:142:name": {
+      "zh": "吸血鬼",
+      "status": "draft"
+    },
+    "DB:Enemies:144:name": {
+      "zh": "敲冰块",
+      "status": "draft"
+    },
+    "DB:Enemies:145:name": {
+      "zh": "巴欧",
+      "status": "draft"
+    },
+    "DB:Enemies:146:name": {
+      "zh": "海豹",
+      "status": "draft"
+    },
+    "DB:Enemies:147:name": {
+      "zh": "海豹",
+      "status": "draft"
+    },
+    "DB:Enemies:148:name": {
+      "zh": "爱琳",
+      "status": "draft"
+    },
+    "DB:Enemies:149:name": {
+      "zh": "钢线贝克",
+      "status": "draft"
+    },
+    "DB:Enemies:150:name": {
+      "zh": "旦亚先生",
+      "status": "draft"
+    },
+    "DB:Enemies:151:name": {
+      "zh": "莫西干",
+      "status": "draft"
+    },
+    "DB:Enemies:152:name": {
+      "zh": "杀人兔",
+      "status": "draft"
+    },
+    "DB:Enemies:153:name": {
+      "zh": "布拉霍",
+      "status": "draft"
+    },
+    "DB:Enemies:154:name": {
+      "zh": "张飞",
+      "status": "draft"
+    },
+    "DB:Enemies:155:name": {
+      "zh": "住持",
+      "status": "draft"
+    },
+    "DB:Enemies:156:name": {
+      "zh": "马里波萨",
+      "status": "draft"
+    },
+    "DB:Enemies:157:name": {
+      "zh": "白色恶魔",
+      "status": "draft"
+    },
+    "DB:Enemies:158:name": {
+      "zh": "金色闪光",
+      "status": "draft"
+    },
+    "DB:Enemies:159:name": {
+      "zh": "妖精",
+      "status": "draft"
+    },
+    "DB:Enemies:160:name": {
+      "zh": "鳗鱼",
+      "status": "draft"
+    },
+    "DB:Enemies:161:name": {
+      "zh": "红龙",
+      "status": "draft"
+    },
+    "DB:Enemies:162:name": {
+      "zh": "贝希摩斯王",
+      "status": "draft"
+    },
+    "DB:Enemies:163:name": {
+      "zh": "小角色神",
+      "status": "draft"
+    },
+    "DB:Enemies:164:name": {
+      "zh": "豪奇美拉",
+      "status": "draft"
+    },
+    "DB:Enemies:165:name": {
+      "zh": "哀战士",
+      "status": "draft"
+    },
+    "DB:Enemies:166:name": {
+      "zh": "圣战士",
+      "status": "draft"
+    },
+    "DB:Enemies:167:name": {
+      "zh": "重战骑",
+      "status": "draft"
+    },
+    "DB:Enemies:168:name": {
+      "zh": "双子神",
+      "status": "draft"
+    },
+    "DB:Enemies:169:name": {
+      "zh": "双子神",
+      "status": "draft"
+    },
+    "DB:Enemies:170:name": {
+      "zh": "天使",
+      "status": "draft"
+    },
+    "DB:Enemies:171:name": {
+      "zh": "魅魔",
+      "status": "draft"
+    },
+    "DB:Enemies:172:name": {
+      "zh": "阿修罗",
+      "status": "draft"
+    },
+    "DB:Enemies:173:name": {
+      "zh": "铁鼠",
+      "status": "draft"
+    },
+    "DB:Enemies:174:name": {
+      "zh": "鱼类",
+      "status": "draft"
+    },
+    "DB:Enemies:175:name": {
+      "zh": "反射测试",
+      "status": "draft",
+      "notes": "original_typo：测试用怪名「リフレくテスト」（平假名「く」未转片假名）。"
+    },
+    "DB:Items:1:name": {
+      "zh": "伤药",
+      "status": "reviewed"
+    },
+    "DB:Items:1:description": {
+      "zh": "恢复500点HP。",
+      "status": "reviewed"
+    },
+    "DB:Items:2:name": {
+      "zh": "强力伤药",
+      "status": "reviewed"
+    },
+    "DB:Items:2:description": {
+      "zh": "恢复1500点HP。",
+      "status": "reviewed"
+    },
+    "DB:Items:3:name": {
+      "zh": "名医秘药",
+      "status": "reviewed"
+    },
+    "DB:Items:3:description": {
+      "zh": "完全恢复HP。",
+      "status": "reviewed"
+    },
+    "DB:Items:4:name": {
+      "zh": "氘核能量剂",
+      "status": "reviewed"
+    },
+    "DB:Items:4:description": {
+      "zh": "恢复80点MP。",
+      "status": "reviewed"
+    },
+    "DB:Items:5:name": {
+      "zh": "反魂香",
+      "status": "reviewed"
+    },
+    "DB:Items:5:description": {
+      "zh": "从无法战斗状态复活。",
+      "status": "reviewed"
+    },
+    "DB:Items:6:name": {
+      "zh": "解毒剂",
+      "status": "reviewed"
+    },
+    "DB:Items:6:description": {
+      "zh": "治疗中毒状态。",
+      "status": "reviewed"
+    },
+    "DB:Items:7:name": {
+      "zh": "万能药",
+      "status": "reviewed"
+    },
+    "DB:Items:7:description": {
+      "zh": "治疗除无法战斗以外的异常状态。",
+      "status": "reviewed"
+    },
+    "DB:Items:8:name": {
+      "zh": "圣灵药",
+      "status": "reviewed"
+    },
+    "DB:Items:8:description": {
+      "zh": "完全恢复HP与MP。",
+      "status": "reviewed"
+    },
+    "DB:Items:9:name": {
+      "zh": "生命提升",
+      "status": "reviewed"
+    },
+    "DB:Items:9:description": {
+      "zh": "最大HP提升50点。",
+      "status": "reviewed"
+    },
+    "DB:Items:10:name": {
+      "zh": "魔力提升",
+      "status": "reviewed"
+    },
+    "DB:Items:10:description": {
+      "zh": "最大MP提升10点。",
+      "status": "reviewed"
+    },
+    "DB:Items:11:name": {
+      "zh": "力量提升",
+      "status": "reviewed"
+    },
+    "DB:Items:11:description": {
+      "zh": "攻击力提升3点。",
+      "status": "reviewed"
+    },
+    "DB:Items:12:name": {
+      "zh": "防御提升",
+      "status": "reviewed"
+    },
+    "DB:Items:12:description": {
+      "zh": "防御力提升3点。",
+      "status": "reviewed"
+    },
+    "DB:Items:13:name": {
+      "zh": "精神提升",
+      "status": "reviewed"
+    },
+    "DB:Items:13:description": {
+      "zh": "精神力提升3点。",
+      "status": "reviewed"
+    },
+    "DB:Items:14:name": {
+      "zh": "速度提升",
+      "status": "reviewed"
+    },
+    "DB:Items:14:description": {
+      "zh": "敏捷性提升3点。",
+      "status": "reviewed"
+    },
+    "DB:Items:15:name": {
+      "zh": "烈火卷轴",
+      "status": "reviewed"
+    },
+    "DB:Items:15:description": {
+      "zh": "对敌方单体造成炎属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Items:16:name": {
+      "zh": "烈焰卷轴",
+      "status": "reviewed"
+    },
+    "DB:Items:16:description": {
+      "zh": "对敌方全体造成炎属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Items:17:name": {
+      "zh": "寒冰卷轴",
+      "status": "reviewed"
+    },
+    "DB:Items:17:description": {
+      "zh": "对敌方单体造成冷气属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Items:18:name": {
+      "zh": "暴雪卷轴",
+      "status": "reviewed"
+    },
+    "DB:Items:18:description": {
+      "zh": "对敌方全体造成冷气属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Items:19:name": {
+      "zh": "雷电卷轴",
+      "status": "reviewed"
+    },
+    "DB:Items:19:description": {
+      "zh": "对敌方单体造成雷属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Items:20:name": {
+      "zh": "电光卷轴",
+      "status": "reviewed"
+    },
+    "DB:Items:20:description": {
+      "zh": "对敌方全体造成雷属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Items:21:name": {
+      "zh": "ＰＨＳ",
+      "status": "reviewed"
+    },
+    "DB:Items:21:description": {
+      "zh": "可以更换编队成员。",
+      "status": "reviewed"
+    },
+    "DB:Items:22:name": {
+      "zh": "抗生素",
+      "status": "reviewed"
+    },
+    "DB:Items:22:description": {
+      "zh": "治疗麻痹状态。",
+      "status": "reviewed"
+    },
+    "DB:Items:23:name": {
+      "zh": "超级氘核能量剂",
+      "status": "reviewed"
+    },
+    "DB:Items:23:description": {
+      "zh": "恢复200点MP。",
+      "status": "reviewed"
+    },
+    "DB:Items:24:name": {
+      "zh": "便当盒",
+      "status": "reviewed"
+    },
+    "DB:Items:24:description": {
+      "zh": "破旧的便当盒。",
+      "status": "reviewed"
+    },
+    "DB:Items:25:name": {
+      "zh": "幸运星",
+      "status": "reviewed"
+    },
+    "DB:Items:25:description": {
+      "zh": "星形饰品。",
+      "status": "reviewed"
+    },
+    "DB:Items:26:name": {
+      "zh": "耐寒装备",
+      "status": "reviewed"
+    },
+    "DB:Items:26:description": {
+      "zh": "有了这个，在寒冷地带也没问题。",
+      "status": "reviewed"
+    },
+    "DB:Items:27:name": {
+      "zh": "古铁",
+      "status": "reviewed"
+    },
+    "DB:Items:27:description": {
+      "zh": "古老的铁块。",
+      "status": "reviewed"
+    },
+    "DB:Items:28:name": {
+      "zh": "紫水晶",
+      "status": "reviewed"
+    },
+    "DB:Items:28:description": {
+      "zh": "漂亮的宝石。",
+      "status": "reviewed"
+    },
+    "DB:Items:29:name": {
+      "zh": "ＰＨＳ（无信号）",
+      "status": "reviewed"
+    },
+    "DB:Items:29:description": {
+      "zh": "当前无法使用。",
+      "status": "reviewed"
+    },
+    "DB:Items:30:name": {
+      "zh": "工具",
+      "status": "reviewed"
+    },
+    "DB:Items:30:description": {
+      "zh": "做各种细活加工很方便。",
+      "status": "reviewed"
+    },
+    "DB:Items:31:name": {
+      "zh": "遗迹钥匙",
+      "status": "reviewed"
+    },
+    "DB:Items:31:description": {
+      "zh": "古老的钥匙。",
+      "status": "reviewed"
+    },
+    "DB:Items:32:name": {
+      "zh": "魔王钥匙",
+      "status": "reviewed"
+    },
+    "DB:Items:32:description": {
+      "zh": "在魔王城找到的钥匙。",
+      "status": "reviewed"
+    },
+    "DB:Items:33:name": {
+      "zh": "红薯",
+      "status": "reviewed"
+    },
+    "DB:Items:33:description": {
+      "zh": "红薯，可食用。",
+      "status": "reviewed"
+    },
+    "DB:Items:34:name": {
+      "zh": "妖精的内裤",
+      "status": "reviewed"
+    },
+    "DB:Items:34:description": {
+      "zh": "还挺容易脱下来的呢。没办法嘛。",
+      "status": "reviewed",
+      "notes": "2008ニコニコ《ガチムチパンツレスリング》名言「仕方ないね」。"
+    },
+    "DB:Items:35:name": {
+      "zh": "烤红薯",
+      "status": "reviewed"
+    },
+    "DB:Items:35:description": {
+      "zh": "恢复200点HP。",
+      "status": "reviewed"
+    },
+    "DB:Items:36:name": {
+      "zh": "古青江",
+      "status": "reviewed"
+    },
+    "DB:Items:36:description": {
+      "zh": "名匠打造的日本刀。",
+      "status": "reviewed"
+    },
+    "DB:Items:37:name": {
+      "zh": "ID卡",
+      "status": "reviewed"
+    },
+    "DB:Items:37:description": {
+      "zh": "不知为何非常现代。",
+      "status": "reviewed"
+    },
+    "DB:Items:38:name": {
+      "zh": "肉丸子",
+      "status": "reviewed"
+    },
+    "DB:Items:38:description": {
+      "zh": "食物。据说3秒以内掉地上都不会沾细菌的啦。",
+      "status": "reviewed",
+      "notes": "原文「〜んだってヴぁ」（刻意口语变形/卖萌，保留活泼收尾）。"
+    },
+    "DB:Items:39:name": {
+      "zh": "烟熏奶酪",
+      "status": "reviewed"
+    },
+    "DB:Items:39:description": {
+      "zh": "食物。纽咙——。",
+      "status": "reviewed",
+      "notes": "《小凉宫春日的忧郁》鹤屋「にょろーん☆ちゅるやさん」烟熏奶酪梗。"
+    },
+    "DB:Items:40:name": {
+      "zh": "巧克力",
+      "status": "reviewed"
+    },
+    "DB:Items:40:description": {
+      "zh": "食物。一不小心就会被镜吃掉哦。",
+      "status": "reviewed"
+    },
+    "DB:Items:41:name": {
+      "zh": "提灯",
+      "status": "reviewed"
+    },
+    "DB:Items:41:description": {
+      "zh": "可以点上火。",
+      "status": "reviewed"
+    },
+    "DB:Items:42:name": {
+      "zh": "绿色火焰",
+      "status": "reviewed"
+    },
+    "DB:Items:42:description": {
+      "zh": "绿色的火焰。",
+      "status": "reviewed"
+    },
+    "DB:Items:43:name": {
+      "zh": "蓝色火焰",
+      "status": "reviewed"
+    },
+    "DB:Items:43:description": {
+      "zh": "蓝色的火焰。",
+      "status": "reviewed"
+    },
+    "DB:Items:44:name": {
+      "zh": "红色火焰",
+      "status": "reviewed"
+    },
+    "DB:Items:44:description": {
+      "zh": "红色的火焰。",
+      "status": "reviewed"
+    },
+    "DB:Items:45:name": {
+      "zh": "通行证",
+      "status": "reviewed"
+    },
+    "DB:Items:45:description": {
+      "zh": "非官方的。",
+      "status": "reviewed"
+    },
+    "DB:Items:46:name": {
+      "zh": "神圣蛋白粉",
+      "status": "reviewed"
+    },
+    "DB:Items:46:description": {
+      "zh": "最大HP提升300点。",
+      "status": "reviewed"
+    },
+    "DB:Items:47:name": {
+      "zh": "塑料油桶",
+      "status": "reviewed"
+    },
+    "DB:Items:47:description": {
+      "zh": "就是平时装煤油的那种桶。",
+      "status": "reviewed"
+    },
+    "DB:Items:48:name": {
+      "zh": "真・反魂香",
+      "status": "reviewed"
+    },
+    "DB:Items:48:description": {
+      "zh": "从无法战斗状态完全复活。",
+      "status": "reviewed"
+    },
+    "DB:Items:49:name": {
+      "zh": "小钥匙",
+      "status": "reviewed"
+    },
+    "DB:Items:49:description": {
+      "zh": "像是宝箱的钥匙。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:1:name": {
+      "zh": "折叠剃刀",
+      "status": "reviewed"
+    },
+    "DB:Weapons:1:description": {
+      "zh": "一言以蔽之就是小刀。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:2:name": {
+      "zh": "重斩刀",
+      "status": "reviewed"
+    },
+    "DB:Weapons:2:description": {
+      "zh": "非常普通的量产型长剑。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:3:name": {
+      "zh": "暴风剑",
+      "status": "reviewed"
+    },
+    "DB:Weapons:3:description": {
+      "zh": "以魔力强化刀刃的双刃剑。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:4:name": {
+      "zh": "金刚杵剑",
+      "status": "reviewed"
+    },
+    "DB:Weapons:4:description": {
+      "zh": "整片刀身都覆盖着魔力的剑。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:5:name": {
+      "zh": "热能剑",
+      "status": "reviewed"
+    },
+    "DB:Weapons:5:description": {
+      "zh": "刀身散发高热的双刃剑。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:6:name": {
+      "zh": "冰之剑",
+      "status": "reviewed"
+    },
+    "DB:Weapons:6:description": {
+      "zh": "梦寐以求的冰之剑。",
+      "status": "reviewed",
+      "notes": "《浪漫沙加》名言「ねんがんのアイスソードをてにいれたぞ！」。"
+    },
+    "DB:Weapons:7:name": {
+      "zh": "卡西纳特",
+      "status": "reviewed"
+    },
+    "DB:Weapons:7:description": {
+      "zh": "名匠卡西纳特锻造之剑。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:8:name": {
+      "zh": "古青江",
+      "status": "reviewed"
+    },
+    "DB:Weapons:8:description": {
+      "zh": "名匠打造的日本刀。仔细看刃口有点缺了。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:9:name": {
+      "zh": "古青江",
+      "status": "reviewed"
+    },
+    "DB:Weapons:9:description": {
+      "zh": "名匠打造的日本刀。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:10:name": {
+      "zh": "断钢剑",
+      "status": "reviewed"
+    },
+    "DB:Weapons:10:description": {
+      "zh": "湖之女神赐予的圣剑。比想象中要大。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:14:name": {
+      "zh": "阿隆戴特",
+      "status": "reviewed"
+    },
+    "DB:Weapons:14:description": {
+      "zh": "由重要之人托付的魔剑。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:17:name": {
+      "zh": "幸运与勇气",
+      "status": "reviewed"
+    },
+    "DB:Weapons:17:description": {
+      "zh": "黑骑士布拉霍托付的剑。幸运与勇气的象征。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:18:name": {
+      "zh": "破坏剑",
+      "status": "reviewed"
+    },
+    "DB:Weapons:18:description": {
+      "zh": "巨大的剑。梦想与骄傲的象征。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:20:name": {
+      "zh": "魔导师之杖",
+      "status": "reviewed"
+    },
+    "DB:Weapons:20:description": {
+      "zh": "纯粹的打击武器。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:21:name": {
+      "zh": "雷电之杖",
+      "status": "reviewed"
+    },
+    "DB:Weapons:21:description": {
+      "zh": "好像某处的神官会掉落的法杖。",
+      "status": "reviewed",
+      "notes": "出处待子代理2确认（needs_check，疑似某经典RPG神官梗）。"
+    },
+    "DB:Weapons:22:name": {
+      "zh": "贤者之杖",
+      "status": "reviewed"
+    },
+    "DB:Weapons:22:description": {
+      "zh": "贤者创造的法杖。里面塞满了知识与杂念。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:23:name": {
+      "zh": "电热鞭",
+      "status": "reviewed"
+    },
+    "DB:Weapons:23:description": {
+      "zh": "散发高热的鞭子。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:24:name": {
+      "zh": "弹弓",
+      "status": "reviewed"
+    },
+    "DB:Weapons:24:description": {
+      "zh": "所谓的弹弓。顺手好用，意外地很强。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:25:name": {
+      "zh": "神之碎击",
+      "status": "reviewed",
+      "notes": "特摄《行け！ゴッドマン》武器梗（在《ニコニコRPG》中亦有名）。"
+    },
+    "DB:Weapons:25:description": {
+      "zh": "尖刺很容易脱落的钝器。命中率偏低。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:26:name": {
+      "zh": "巫师法杖",
+      "status": "reviewed"
+    },
+    "DB:Weapons:26:description": {
+      "zh": "能够增幅魔力的法杖。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:27:name": {
+      "zh": "苍蓝歌姬之杖",
+      "status": "reviewed"
+    },
+    "DB:Weapons:27:description": {
+      "zh": "怎么看都是一根葱。真是万分感谢了。",
+      "status": "reviewed",
+      "notes": "初音未来甩葱梗 + 2ch定型句「本当にありがとうございました」。"
+    },
+    "DB:Weapons:28:name": {
+      "zh": "双马尾破坏炮",
+      "status": "reviewed"
+    },
+    "DB:Weapons:28:description": {
+      "zh": "傲娇最终兵器。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:29:name": {
+      "zh": "白色萝莉塔",
+      "status": "reviewed"
+    },
+    "DB:Weapons:29:description": {
+      "zh": "萝莉少女最强装备。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:30:name": {
+      "zh": "竖笛",
+      "status": "reviewed"
+    },
+    "DB:Weapons:30:description": {
+      "zh": "乐器。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:31:name": {
+      "zh": "中音竖笛",
+      "status": "reviewed"
+    },
+    "DB:Weapons:31:description": {
+      "zh": "乐器。手指够不到啦～。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:32:name": {
+      "zh": "白金竖笛",
+      "status": "reviewed"
+    },
+    "DB:Weapons:32:description": {
+      "zh": "乐器。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:33:name": {
+      "zh": "长笛",
+      "status": "reviewed"
+    },
+    "DB:Weapons:33:description": {
+      "zh": "乐器。稍显优雅。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:34:name": {
+      "zh": "法螺",
+      "status": "reviewed"
+    },
+    "DB:Weapons:34:description": {
+      "zh": "能响就行。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:40:name": {
+      "zh": "十字弩",
+      "status": "reviewed"
+    },
+    "DB:Weapons:40:description": {
+      "zh": "普通的十字弩。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:41:name": {
+      "zh": "强力十字弩",
+      "status": "reviewed"
+    },
+    "DB:Weapons:41:description": {
+      "zh": "经过改良、更好操作的十字弩。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:42:name": {
+      "zh": "死亡绯红",
+      "status": "reviewed",
+      "notes": "传说级烂作《死亡绯红》；description化用「せっかくだから俺はこの赤の扉を選ぶぜ！」。"
+    },
+    "DB:Weapons:42:description": {
+      "zh": "既然机会难得，就附加了炎属性的十字弩。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:43:name": {
+      "zh": "雷霆十字弩",
+      "status": "reviewed"
+    },
+    "DB:Weapons:43:description": {
+      "zh": "附加了雷属性的十字弩。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:44:name": {
+      "zh": "超级十字弩",
+      "status": "reviewed"
+    },
+    "DB:Weapons:44:description": {
+      "zh": "进一步改良、威力强劲的十字弩。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:45:name": {
+      "zh": "左轮手枪",
+      "status": "reviewed"
+    },
+    "DB:Weapons:45:description": {
+      "zh": "枪。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:46:name": {
+      "zh": "死亡绯红Ⅱ",
+      "status": "reviewed"
+    },
+    "DB:Weapons:46:description": {
+      "zh": "据说会给持有者带来不幸的枪。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:47:name": {
+      "zh": "刻耳柏洛斯",
+      "status": "reviewed"
+    },
+    "DB:Weapons:47:description": {
+      "zh": "有三个枪口的枪。命中率偏低。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:48:name": {
+      "zh": "光束步枪",
+      "status": "reviewed"
+    },
+    "DB:Weapons:48:description": {
+      "zh": "便携尺寸的米加粒子炮。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:50:name": {
+      "zh": "闪耀之刃",
+      "status": "reviewed"
+    },
+    "DB:Weapons:50:description": {
+      "zh": "发光的小刀。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:51:name": {
+      "zh": "热能匕首",
+      "status": "reviewed"
+    },
+    "DB:Weapons:51:description": {
+      "zh": "刀刃散发高热的小刀。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:52:name": {
+      "zh": "闪光之刃",
+      "status": "reviewed"
+    },
+    "DB:Weapons:52:description": {
+      "zh": "闪闪发光的小刀。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:53:name": {
+      "zh": "闪光之刃Ⅱ",
+      "status": "reviewed"
+    },
+    "DB:Weapons:53:description": {
+      "zh": "闪闪发光的小刀。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:55:name": {
+      "zh": "小柴刀",
+      "status": "reviewed"
+    },
+    "DB:Weapons:55:description": {
+      "zh": "小巧的柴刀。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:57:name": {
+      "zh": "莱瓦剑",
+      "status": "reviewed",
+      "notes": "已核实为「莱瓦汀（レーヴァテイン）」略称，双关「レバ（肝）」。"
+    },
+    "DB:Weapons:57:description": {
+      "zh": "似乎和莱瓦汀不是一回事。",
+      "status": "reviewed"
+    },
+    "DB:Weapons:59:name": {
+      "zh": "铁斧",
+      "status": "reviewed"
+    },
+    "DB:Weapons:59:description": {
+      "zh": "铁制的斧头。",
+      "status": "reviewed"
+    },
+    "DB:Armors:2:name": {
+      "zh": "战士服",
+      "status": "reviewed"
+    },
+    "DB:Armors:2:description": {
+      "zh": "3rd用。高领无袖针织衫。",
+      "status": "reviewed"
+    },
+    "DB:Armors:3:name": {
+      "zh": "战士服",
+      "status": "reviewed"
+    },
+    "DB:Armors:3:description": {
+      "zh": "2nd用。高领无袖针织衫。",
+      "status": "reviewed"
+    },
+    "DB:Armors:4:name": {
+      "zh": "战士服",
+      "status": "reviewed"
+    },
+    "DB:Armors:4:description": {
+      "zh": "1st用。高领无袖针织衫。",
+      "status": "reviewed"
+    },
+    "DB:Armors:6:name": {
+      "zh": "VPS装甲",
+      "status": "reviewed"
+    },
+    "DB:Armors:6:description": {
+      "zh": "通过向装甲通电使其产生相位转移（略）的新型装甲。",
+      "status": "reviewed",
+      "notes": "保留2ch缩略语「（ｒｙ」（=以下略），中文对应「（略）」。"
+    },
+    "DB:Armors:10:name": {
+      "zh": "锁子甲",
+      "status": "reviewed"
+    },
+    "DB:Armors:10:description": {
+      "zh": "由细小金属环编织而成的锁子甲。",
+      "status": "reviewed"
+    },
+    "DB:Armors:11:name": {
+      "zh": "板甲",
+      "status": "reviewed"
+    },
+    "DB:Armors:11:description": {
+      "zh": "由铁板拼接而成的铠甲。",
+      "status": "reviewed"
+    },
+    "DB:Armors:12:name": {
+      "zh": "淑女护甲",
+      "status": "reviewed"
+    },
+    "DB:Armors:12:description": {
+      "zh": "淑女的仪容修养。",
+      "status": "reviewed"
+    },
+    "DB:Armors:13:name": {
+      "zh": "性感铠甲",
+      "status": "reviewed"
+    },
+    "DB:Armors:13:description": {
+      "zh": "献给身材出众的你的特别珍品。",
+      "status": "reviewed"
+    },
+    "DB:Armors:14:name": {
+      "zh": "万能护甲",
+      "status": "reviewed"
+    },
+    "DB:Armors:14:description": {
+      "zh": "献给万能的你的万能防具。",
+      "status": "reviewed"
+    },
+    "DB:Armors:20:name": {
+      "zh": "兔毛长袍",
+      "status": "reviewed"
+    },
+    "DB:Armors:20:description": {
+      "zh": "带毛边的长袍。",
+      "status": "reviewed"
+    },
+    "DB:Armors:21:name": {
+      "zh": "魔法长袍",
+      "status": "reviewed"
+    },
+    "DB:Armors:21:description": {
+      "zh": "魔炮之袍。",
+      "status": "reviewed",
+      "notes": "刻意谐音「魔砲」（魔法少女奈叶梗）。"
+    },
+    "DB:Armors:22:name": {
+      "zh": "妖精连衣裙",
+      "status": "reviewed"
+    },
+    "DB:Armors:22:description": {
+      "zh": "可爱的连衣裙。",
+      "status": "reviewed"
+    },
+    "DB:Armors:23:name": {
+      "zh": "圣者长袍",
+      "status": "reviewed"
+    },
+    "DB:Armors:23:description": {
+      "zh": "蕴含神圣力量的庄严长袍。",
+      "status": "reviewed"
+    },
+    "DB:Armors:24:name": {
+      "zh": "防护服",
+      "status": "reviewed"
+    },
+    "DB:Armors:24:description": {
+      "zh": "魔炮少女御用战衣。",
+      "status": "reviewed"
+    },
+    "DB:Armors:27:name": {
+      "zh": "巨大化之躯",
+      "status": "reviewed"
+    },
+    "DB:Armors:27:description": {
+      "zh": "感觉身体变大了！",
+      "status": "reviewed"
+    },
+    "DB:Armors:28:name": {
+      "zh": "傲娇风格",
+      "status": "reviewed"
+    },
+    "DB:Armors:28:description": {
+      "zh": "献给傲娇的你的带毛边漂亮长袍。",
+      "status": "reviewed"
+    },
+    "DB:Armors:29:name": {
+      "zh": "巴萨米・Cos",
+      "status": "reviewed",
+      "notes": "谐音双关「バルサミコ酢」+「コスチューム」。"
+    },
+    "DB:Armors:29:description": {
+      "zh": "蕴含神圣力量的庄严长袍。",
+      "status": "reviewed"
+    },
+    "DB:Armors:30:name": {
+      "zh": "轻便服",
+      "status": "reviewed"
+    },
+    "DB:Armors:30:description": {
+      "zh": "轻装。",
+      "status": "reviewed"
+    },
+    "DB:Armors:31:name": {
+      "zh": "黑夜行衣",
+      "status": "reviewed"
+    },
+    "DB:Armors:31:description": {
+      "zh": "某种意义上算工作服。结实又好活动。",
+      "status": "reviewed"
+    },
+    "DB:Armors:32:name": {
+      "zh": "迷雾轻衣",
+      "status": "reviewed"
+    },
+    "DB:Armors:32:description": {
+      "zh": "用特殊面料制成的便于活动的服装。",
+      "status": "reviewed"
+    },
+    "DB:Armors:33:name": {
+      "zh": "全金属夹克",
+      "status": "reviewed"
+    },
+    "DB:Armors:33:description": {
+      "zh": "字面意义上用轻金属加固过的夹克。",
+      "status": "reviewed"
+    },
+    "DB:Armors:34:name": {
+      "zh": "红色夹克",
+      "status": "reviewed"
+    },
+    "DB:Armors:34:description": {
+      "zh": "只要打不中就没什么大不了的。",
+      "status": "reviewed",
+      "notes": "《机动战士高达》夏亚名台词「当たらなければどうということはない」。"
+    },
+    "DB:Armors:35:name": {
+      "zh": "金色夹克",
+      "status": "reviewed"
+    },
+    "DB:Armors:35:description": {
+      "zh": "只要打不中就没什么大不了的。",
+      "status": "reviewed"
+    },
+    "DB:Armors:46:name": {
+      "zh": "御神体",
+      "status": "reviewed"
+    },
+    "DB:Armors:46:description": {
+      "zh": "ﾄｪｪｪｲ",
+      "status": "reviewed",
+      "notes": "原样保留「ﾄｪｪｪｲ」；与御神体关联待子代理2在正篇核对（needs_check）。"
+    },
+    "DB:Armors:47:name": {
+      "zh": "钛合金呆毛护具",
+      "status": "reviewed"
+    },
+    "DB:Armors:47:description": {
+      "zh": "守护标志性萌点。",
+      "status": "reviewed"
+    },
+    "DB:Armors:48:name": {
+      "zh": "白金之星",
+      "status": "reviewed"
+    },
+    "DB:Armors:48:description": {
+      "zh": "封入了替身情报的光盘。",
+      "status": "reviewed",
+      "notes": "original_typo：原作「スタンドの情報と詰め込んだ」的「と」应为「を」（JoJo第6部白蛇DISC梗）。"
+    },
+    "DB:Armors:49:name": {
+      "zh": "眼罩",
+      "status": "reviewed"
+    },
+    "DB:Armors:49:description": {
+      "zh": "画着眼睛图案的眼罩。看着就来气。",
+      "status": "reviewed"
+    },
+    "DB:Armors:50:name": {
+      "zh": "魔法丝带",
+      "status": "reviewed"
+    },
+    "DB:Armors:50:description": {
+      "zh": "特殊的丝带。",
+      "status": "reviewed"
+    },
+    "DB:Armors:51:name": {
+      "zh": "呆毛护具",
+      "status": "reviewed"
+    },
+    "DB:Armors:51:description": {
+      "zh": "守护标志性萌点。",
+      "status": "reviewed"
+    },
+    "DB:Armors:52:name": {
+      "zh": "魔王丝带",
+      "status": "reviewed"
+    },
+    "DB:Armors:52:description": {
+      "zh": "魔王送给小优的丝带，蕴含魔力。",
+      "status": "reviewed"
+    },
+    "DB:Armors:53:name": {
+      "zh": "银发箍",
+      "status": "reviewed"
+    },
+    "DB:Armors:53:description": {
+      "zh": "淑女的仪容修养。",
+      "status": "reviewed"
+    },
+    "DB:Armors:54:name": {
+      "zh": "娃娃脸",
+      "status": "reviewed"
+    },
+    "DB:Armors:54:description": {
+      "zh": "萝莉少女专用装备。",
+      "status": "reviewed"
+    },
+    "DB:Armors:55:name": {
+      "zh": "巫女丝带",
+      "status": "reviewed"
+    },
+    "DB:Armors:55:description": {
+      "zh": "红白双色的丝带。",
+      "status": "reviewed"
+    },
+    "DB:Armors:56:name": {
+      "zh": "少女丝带",
+      "status": "reviewed"
+    },
+    "DB:Armors:56:description": {
+      "zh": "充满少女气息的丝带。以纯洁之心防止混乱。",
+      "status": "reviewed"
+    },
+    "DB:Armors:57:name": {
+      "zh": "金发饰",
+      "status": "reviewed"
+    },
+    "DB:Armors:57:description": {
+      "zh": "消耗MP减半什么的，哪有这么便宜的好事。",
+      "status": "reviewed"
+    },
+    "DB:Armors:58:name": {
+      "zh": "皇冠发饰",
+      "status": "reviewed"
+    },
+    "DB:Armors:58:description": {
+      "zh": "洋溢气度的冠饰。只有大小姐能驾驭。",
+      "status": "reviewed"
+    },
+    "DB:Armors:59:name": {
+      "zh": "张飞之冠",
+      "status": "reviewed"
+    },
+    "DB:Armors:59:description": {
+      "zh": "金色冠饰。力量源源不断涌出来。",
+      "status": "reviewed"
+    },
+    "DB:Armors:60:name": {
+      "zh": "德天使",
+      "status": "reviewed"
+    },
+    "DB:Armors:60:description": {
+      "zh": "提升防御力的手环。戴上也不会变胖。真神奇！",
+      "status": "reviewed"
+    },
+    "DB:Armors:61:name": {
+      "zh": "能天使",
+      "status": "reviewed"
+    },
+    "DB:Armors:61:description": {
+      "zh": "提升攻击力的手环。并不会因此变成高达。",
+      "status": "reviewed"
+    },
+    "DB:Armors:62:name": {
+      "zh": "主天使",
+      "status": "reviewed"
+    },
+    "DB:Armors:62:description": {
+      "zh": "提升敏捷性的手环。",
+      "status": "reviewed"
+    },
+    "DB:Armors:63:name": {
+      "zh": "力天使",
+      "status": "reviewed"
+    },
+    "DB:Armors:63:description": {
+      "zh": "提升精神力的手环。凝神静气，狙击目标。",
+      "status": "reviewed"
+    },
+    "DB:Armors:64:name": {
+      "zh": "娜德雷",
+      "status": "reviewed",
+      "notes": "《机动战士高达00》Nadleeh 通用译名“娜德雷”（另有译“纳德雷”）。"
+    },
+    "DB:Armors:64:description": {
+      "zh": "提升全部属性的手环。",
+      "status": "reviewed"
+    },
+    "DB:Armors:70:name": {
+      "zh": "巨剑魅影",
+      "status": "reviewed"
+    },
+    "DB:Armors:70:description": {
+      "zh": "提升攻击力的宝石。防止黑暗、睡眠。",
+      "status": "reviewed"
+    },
+    "DB:Armors:71:name": {
+      "zh": "轰击魅影",
+      "status": "reviewed"
+    },
+    "DB:Armors:71:description": {
+      "zh": "提升精神力的宝石。防止沉默、混乱。",
+      "status": "reviewed"
+    },
+    "DB:Armors:72:name": {
+      "zh": "强攻魅影",
+      "status": "reviewed"
+    },
+    "DB:Armors:72:description": {
+      "zh": "提升敏捷性的宝石。闪避率提升10%。",
+      "status": "reviewed"
+    },
+    "DB:Armors:73:name": {
+      "zh": "命运魅影",
+      "status": "reviewed"
+    },
+    "DB:Armors:73:description": {
+      "zh": "提升防御力的宝石。防止眩晕、麻痹。",
+      "status": "reviewed"
+    },
+    "DB:Armors:74:name": {
+      "zh": "哈罗",
+      "status": "reviewed"
+    },
+    "DB:Armors:74:description": {
+      "zh": "不可思议的结晶体。从健康管理到闪避机动全包了。",
+      "status": "reviewed"
+    },
+    "DB:Armors:75:name": {
+      "zh": "八咫镜",
+      "status": "reviewed"
+    },
+    "DB:Armors:75:description": {
+      "zh": "唯有「奇幻世界」才存在的反弹魔法防具。",
+      "status": "reviewed"
+    },
+    "DB:Armors:77:name": {
+      "zh": "Ｉ力场",
+      "status": "reviewed"
+    },
+    "DB:Armors:77:description": {
+      "zh": "经典能量屏障。防止眩晕、麻痹。",
+      "status": "reviewed"
+    },
+    "DB:Armors:78:name": {
+      "zh": "花萼",
+      "status": "reviewed"
+    },
+    "DB:Armors:78:description": {
+      "zh": "移动军火库。防止黑暗、睡眠。",
+      "status": "reviewed"
+    },
+    "DB:Armors:79:name": {
+      "zh": "米诺夫斯基推进器",
+      "status": "reviewed"
+    },
+    "DB:Armors:79:description": {
+      "zh": "元祖光之翼。闪避率提升15%。",
+      "status": "reviewed"
+    },
+    "DB:Armors:80:name": {
+      "zh": "精神感应框架",
+      "status": "reviewed"
+    },
+    "DB:Armors:80:description": {
+      "zh": "能看见时间。防止沉默、混乱。",
+      "status": "reviewed"
+    },
+    "DB:Armors:81:name": {
+      "zh": "ＦＡＩＴＨ徽章",
+      "status": "reviewed"
+    },
+    "DB:Armors:81:description": {
+      "zh": "防止所有异常状态。",
+      "status": "reviewed"
+    },
+    "DB:Armors:82:name": {
+      "zh": "勇气之证",
+      "status": "reviewed"
+    },
+    "DB:Armors:82:description": {
+      "zh": "人类的赞歌就是勇气的赞歌。防止睡眠、沉默。",
+      "status": "reviewed"
+    },
+    "DB:Armors:83:name": {
+      "zh": "斩不断的锁链",
+      "status": "reviewed"
+    },
+    "DB:Armors:83:description": {
+      "zh": "与重要之人羁绊的证明。防止混乱、沉默。",
+      "status": "reviewed"
+    },
+    "DB:Armors:84:name": {
+      "zh": "千里眼",
+      "status": "reviewed"
+    },
+    "DB:Armors:84:description": {
+      "zh": "看透一切的惊人眼镜。防止沉默、混乱。",
+      "status": "reviewed"
+    },
+    "DB:Armors:85:name": {
+      "zh": "A之称号",
+      "status": "reviewed"
+    },
+    "DB:Armors:85:description": {
+      "zh": "传说中的少女A。闪避率提升15%。",
+      "status": "reviewed",
+      "notes": "《幸运星》动画店长对泉此方的称号「传说中的少女A」。"
+    },
+    "DB:Armors:86:name": {
+      "zh": "胸垫",
+      "status": "reviewed"
+    },
+    "DB:Armors:86:description": {
+      "zh": "目标尺寸是C。防止黑暗、睡眠。",
+      "status": "reviewed",
+      "notes": "东方Project十六夜咲夜「PAD长」二次设定梗。"
+    },
+    "DB:Armors:87:name": {
+      "zh": "极限之心",
+      "status": "reviewed"
+    },
+    "DB:Armors:87:description": {
+      "zh": "就算个头小，内心也很坚强。",
+      "status": "reviewed"
+    },
+    "DB:Armors:89:name": {
+      "zh": "女仆装",
+      "status": "reviewed"
+    },
+    "DB:Armors:89:description": {
+      "zh": "专业人士帮忙准备的。",
+      "status": "reviewed"
+    },
+    "DB:Armors:90:name": {
+      "zh": "丝带",
+      "status": "reviewed"
+    },
+    "DB:Armors:90:description": {
+      "zh": "双马尾专用。",
+      "status": "reviewed"
+    },
+    "DB:Armors:92:name": {
+      "zh": "E-CAP",
+      "status": "reviewed"
+    },
+    "DB:Armors:93:name": {
+      "zh": "kool戒指",
+      "status": "reviewed",
+      "notes": "保留原文「kool」（《寒蝉鸣泣之时》前原圭一「KOOLになれ」梗，非cool；亦兼容香烟牌双关）。"
+    },
+    "DB:Armors:93:description": {
+      "zh": "变得kool从而防止混乱的戒指。不是cool。",
+      "status": "reviewed"
+    },
+    "DB:Armors:94:name": {
+      "zh": "炎之戒指",
+      "status": "reviewed"
+    },
+    "DB:Armors:94:description": {
+      "zh": "抵御炎属性攻击的戒指。",
+      "status": "reviewed"
+    },
+    "DB:Armors:95:name": {
+      "zh": "冰之戒指",
+      "status": "reviewed"
+    },
+    "DB:Armors:95:description": {
+      "zh": "抵御冷气属性攻击的戒指。",
+      "status": "reviewed"
+    },
+    "DB:Armors:96:name": {
+      "zh": "战士手环",
+      "status": "reviewed"
+    },
+    "DB:Armors:96:description": {
+      "zh": "提升攻击力并防止黑暗状态的手环。",
+      "status": "reviewed"
+    },
+    "DB:Armors:97:name": {
+      "zh": "魔术师手环",
+      "status": "reviewed"
+    },
+    "DB:Armors:97:description": {
+      "zh": "提升精神力并防止沉默状态的手环。",
+      "status": "reviewed"
+    },
+    "DB:Armors:98:name": {
+      "zh": "幸运项链",
+      "status": "reviewed"
+    },
+    "DB:Armors:98:description": {
+      "zh": "不再受到痛恨一击的护符。",
+      "status": "reviewed"
+    },
+    "DB:Armors:99:name": {
+      "zh": "妖精之靴",
+      "status": "reviewed"
+    },
+    "DB:Armors:99:description": {
+      "zh": "提升敏捷性与闪避率的魔法之靴。",
+      "status": "reviewed"
+    },
+    "DB:Armors:100:name": {
+      "zh": "生命戒指",
+      "status": "reviewed"
+    },
+    "DB:Armors:100:description": {
+      "zh": "让HP一点点自动恢复的戒指。",
+      "status": "reviewed"
+    },
+    "DB:Skills:1:name": {
+      "zh": "连续攻击",
+      "status": "reviewed"
+    },
+    "DB:Skills:1:description": {
+      "zh": "对敌方单体连续造成伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:1:message1": {
+      "zh": " 发动攻击！",
+      "status": "reviewed"
+    },
+    "DB:Skills:2:name": {
+      "zh": "二回攻击",
+      "status": "reviewed"
+    },
+    "DB:Skills:2:description": {
+      "zh": "对两名敌人造成伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:2:message1": {
+      "zh": " 发动攻击！",
+      "status": "reviewed"
+    },
+    "DB:Skills:3:name": {
+      "zh": "极限突破",
+      "status": "reviewed"
+    },
+    "DB:Skills:3:description": {
+      "zh": "连续斩击一名敌人。",
+      "status": "reviewed"
+    },
+    "DB:Skills:3:message1": {
+      "zh": "「欢迎光临啊啊啊！！」",
+      "status": "reviewed",
+      "notes": "《核心危机FF7》扎克斯经典台词「いらっしゃいませぇぇぇ！！」（铃村健一梗）。"
+    },
+    "DB:Skills:4:name": {
+      "zh": "毒攻击",
+      "status": "reviewed"
+    },
+    "DB:Skills:4:description": {
+      "zh": "对敌方单体造成伤害并使其陷入中毒。",
+      "status": "reviewed"
+    },
+    "DB:Skills:4:message1": {
+      "zh": " 发动攻击！",
+      "status": "reviewed"
+    },
+    "DB:Skills:5:name": {
+      "zh": "黑暗攻击",
+      "status": "reviewed"
+    },
+    "DB:Skills:5:description": {
+      "zh": "对敌方单体造成伤害并使其陷入黑暗。",
+      "status": "reviewed"
+    },
+    "DB:Skills:5:message1": {
+      "zh": " 发动攻击！",
+      "status": "reviewed"
+    },
+    "DB:Skills:6:name": {
+      "zh": "混乱攻击",
+      "status": "reviewed"
+    },
+    "DB:Skills:6:description": {
+      "zh": "对敌方单体造成伤害并使其陷入混乱。",
+      "status": "reviewed"
+    },
+    "DB:Skills:6:message1": {
+      "zh": " 发动攻击！",
+      "status": "reviewed"
+    },
+    "DB:Skills:7:name": {
+      "zh": "睡眠攻击",
+      "status": "reviewed"
+    },
+    "DB:Skills:7:description": {
+      "zh": "对敌方单体造成伤害并使其陷入睡眠。",
+      "status": "reviewed"
+    },
+    "DB:Skills:7:message1": {
+      "zh": " 发动攻击！",
+      "status": "reviewed"
+    },
+    "DB:Skills:8:name": {
+      "zh": "麻痹攻击",
+      "status": "reviewed"
+    },
+    "DB:Skills:8:description": {
+      "zh": "对敌方单体造成伤害并使其陷入麻痹。",
+      "status": "reviewed"
+    },
+    "DB:Skills:8:message1": {
+      "zh": " 发动攻击！",
+      "status": "reviewed"
+    },
+    "DB:Skills:9:name": {
+      "zh": "炎之吐息",
+      "status": "reviewed"
+    },
+    "DB:Skills:9:description": {
+      "zh": "对敌方全体造成炎属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:9:message1": {
+      "zh": " 吐出了火焰气息！",
+      "status": "reviewed"
+    },
+    "DB:Skills:10:name": {
+      "zh": "暴雪吐息",
+      "status": "reviewed"
+    },
+    "DB:Skills:10:description": {
+      "zh": "对敌方全体造成冷气属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:10:message1": {
+      "zh": " 吐出了暴雪气息！",
+      "status": "reviewed"
+    },
+    "DB:Skills:11:name": {
+      "zh": "电击",
+      "status": "reviewed"
+    },
+    "DB:Skills:11:description": {
+      "zh": "对敌方全体造成雷属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:11:message1": {
+      "zh": " 放出了电击！",
+      "status": "reviewed"
+    },
+    "DB:Skills:12:name": {
+      "zh": "海啸",
+      "status": "reviewed"
+    },
+    "DB:Skills:12:description": {
+      "zh": "对敌方全体造成水属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:12:message1": {
+      "zh": " 掀起了海啸！",
+      "status": "reviewed"
+    },
+    "DB:Skills:13:name": {
+      "zh": "飞石",
+      "status": "reviewed"
+    },
+    "DB:Skills:13:description": {
+      "zh": "对敌方全体造成大地属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:13:message1": {
+      "zh": " 抛出了飞石！",
+      "status": "reviewed"
+    },
+    "DB:Skills:14:name": {
+      "zh": "镰鼬",
+      "status": "reviewed"
+    },
+    "DB:Skills:14:description": {
+      "zh": "对敌方全体造成风属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:14:message1": {
+      "zh": " 放出了镰鼬！",
+      "status": "reviewed"
+    },
+    "DB:Skills:15:name": {
+      "zh": "毒之吐息",
+      "status": "reviewed"
+    },
+    "DB:Skills:15:description": {
+      "zh": "使敌方全体陷入中毒。",
+      "status": "reviewed"
+    },
+    "DB:Skills:15:message1": {
+      "zh": " 吐出了毒气！",
+      "status": "reviewed"
+    },
+    "DB:Skills:16:name": {
+      "zh": "猛毒之雾",
+      "status": "reviewed"
+    },
+    "DB:Skills:16:description": {
+      "zh": "使敌方全体陷入中毒。",
+      "status": "reviewed"
+    },
+    "DB:Skills:16:message1": {
+      "zh": " 放出了猛毒之雾！",
+      "status": "reviewed"
+    },
+    "DB:Skills:17:name": {
+      "zh": "沙尘",
+      "status": "reviewed"
+    },
+    "DB:Skills:17:description": {
+      "zh": "使敌方全体陷入黑暗。",
+      "status": "reviewed"
+    },
+    "DB:Skills:17:message1": {
+      "zh": " 掀起了沙尘！",
+      "status": "reviewed"
+    },
+    "DB:Skills:18:name": {
+      "zh": "耀眼强光",
+      "status": "reviewed"
+    },
+    "DB:Skills:18:description": {
+      "zh": "使敌方全体陷入黑暗。",
+      "status": "reviewed"
+    },
+    "DB:Skills:18:message1": {
+      "zh": " 放出了耀眼强光！",
+      "status": "reviewed"
+    },
+    "DB:Skills:19:name": {
+      "zh": "妖雾",
+      "status": "reviewed"
+    },
+    "DB:Skills:19:description": {
+      "zh": "使敌方全体陷入沉默。",
+      "status": "reviewed"
+    },
+    "DB:Skills:19:message1": {
+      "zh": " 放出了妖雾！",
+      "status": "reviewed"
+    },
+    "DB:Skills:20:name": {
+      "zh": "沉默之歌",
+      "status": "reviewed"
+    },
+    "DB:Skills:20:description": {
+      "zh": "使敌方全体陷入沉默。",
+      "status": "reviewed"
+    },
+    "DB:Skills:20:message1": {
+      "zh": " 唱起了沉默之歌！",
+      "status": "reviewed"
+    },
+    "DB:Skills:21:name": {
+      "zh": "超声波",
+      "status": "reviewed"
+    },
+    "DB:Skills:21:description": {
+      "zh": "使敌方全体陷入混乱。",
+      "status": "reviewed"
+    },
+    "DB:Skills:21:message1": {
+      "zh": " 发出了超声波！",
+      "status": "reviewed"
+    },
+    "DB:Skills:22:name": {
+      "zh": "诱惑之歌",
+      "status": "reviewed"
+    },
+    "DB:Skills:22:description": {
+      "zh": "使敌方全体陷入混乱。",
+      "status": "reviewed"
+    },
+    "DB:Skills:22:message1": {
+      "zh": " 唱起了诱惑之歌！",
+      "status": "reviewed"
+    },
+    "DB:Skills:23:name": {
+      "zh": "甜美气息",
+      "status": "reviewed"
+    },
+    "DB:Skills:23:description": {
+      "zh": "使敌方全体陷入睡眠。",
+      "status": "reviewed"
+    },
+    "DB:Skills:23:message1": {
+      "zh": " 吐出了甜美气息！",
+      "status": "reviewed"
+    },
+    "DB:Skills:24:name": {
+      "zh": "催眠花粉",
+      "status": "reviewed"
+    },
+    "DB:Skills:24:description": {
+      "zh": "使敌方全体陷入睡眠。",
+      "status": "reviewed"
+    },
+    "DB:Skills:24:message1": {
+      "zh": " 洒出了催眠花粉！",
+      "status": "reviewed"
+    },
+    "DB:Skills:25:name": {
+      "zh": "麻痹气息",
+      "status": "reviewed"
+    },
+    "DB:Skills:25:description": {
+      "zh": "使敌方全体陷入麻痹。",
+      "status": "reviewed"
+    },
+    "DB:Skills:25:message1": {
+      "zh": " 吐出了麻痹气息！",
+      "status": "reviewed"
+    },
+    "DB:Skills:26:name": {
+      "zh": "麻痹瞪视",
+      "status": "reviewed"
+    },
+    "DB:Skills:26:description": {
+      "zh": "使敌方单体陷入麻痹。",
+      "status": "reviewed"
+    },
+    "DB:Skills:26:message1": {
+      "zh": " 用锐利的目光瞪了过来！",
+      "status": "reviewed"
+    },
+    "DB:Skills:27:name": {
+      "zh": "扫堂腿",
+      "status": "reviewed"
+    },
+    "DB:Skills:27:description": {
+      "zh": "使敌方单体失去平衡。",
+      "status": "reviewed"
+    },
+    "DB:Skills:27:message1": {
+      "zh": " 使出了扫堂腿！",
+      "status": "reviewed"
+    },
+    "DB:Skills:28:name": {
+      "zh": "冲撞",
+      "status": "reviewed"
+    },
+    "DB:Skills:28:description": {
+      "zh": "对敌方单体造成伤害并使其失去平衡。",
+      "status": "reviewed"
+    },
+    "DB:Skills:28:message1": {
+      "zh": " 发动了冲撞！",
+      "status": "reviewed"
+    },
+    "DB:Skills:29:name": {
+      "zh": "战吼",
+      "status": "reviewed"
+    },
+    "DB:Skills:29:description": {
+      "zh": "使敌方全体失去平衡。",
+      "status": "reviewed"
+    },
+    "DB:Skills:29:message1": {
+      "zh": " 发出了战吼！",
+      "status": "reviewed"
+    },
+    "DB:Skills:30:name": {
+      "zh": "吸血",
+      "status": "reviewed"
+    },
+    "DB:Skills:30:description": {
+      "zh": "吸收敌方单体的HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:30:message1": {
+      "zh": " 发动吸血攻击！",
+      "status": "reviewed"
+    },
+    "DB:Skills:31:name": {
+      "zh": "冥想／弱",
+      "status": "reviewed"
+    },
+    "DB:Skills:31:description": {
+      "zh": "恢复使用者的HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:31:message1": {
+      "zh": " 开始了冥想。",
+      "status": "reviewed"
+    },
+    "DB:Skills:32:name": {
+      "zh": "冥想／强",
+      "status": "reviewed"
+    },
+    "DB:Skills:32:description": {
+      "zh": "恢复使用者的HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:32:message1": {
+      "zh": " 开始了冥想。",
+      "status": "reviewed"
+    },
+    "DB:Skills:33:name": {
+      "zh": "治疗",
+      "status": "reviewed"
+    },
+    "DB:Skills:33:description": {
+      "zh": "恢复我方单体的HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:33:message1": {
+      "zh": " 咏唱了治疗！",
+      "status": "reviewed"
+    },
+    "DB:Skills:34:name": {
+      "zh": "强效治疗",
+      "status": "reviewed"
+    },
+    "DB:Skills:34:description": {
+      "zh": "恢复我方单体的HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:34:message1": {
+      "zh": " 使用了强效治疗！",
+      "status": "reviewed"
+    },
+    "DB:Skills:35:name": {
+      "zh": "究极治疗",
+      "status": "reviewed"
+    },
+    "DB:Skills:35:description": {
+      "zh": "恢复我方单体的HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:35:message1": {
+      "zh": " 使用了究极治疗！",
+      "status": "reviewed"
+    },
+    "DB:Skills:36:name": {
+      "zh": "群体恢复",
+      "status": "reviewed"
+    },
+    "DB:Skills:36:description": {
+      "zh": "恢复我方全体的HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:36:message1": {
+      "zh": " 咏唱了群体恢复！",
+      "status": "reviewed"
+    },
+    "DB:Skills:37:name": {
+      "zh": "群体恢复Ⅱ",
+      "status": "reviewed"
+    },
+    "DB:Skills:37:description": {
+      "zh": "恢复我方全体的HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:37:message1": {
+      "zh": " 咏唱了群体恢复Ⅱ！",
+      "status": "reviewed"
+    },
+    "DB:Skills:38:name": {
+      "zh": "自我治疗",
+      "status": "reviewed"
+    },
+    "DB:Skills:38:description": {
+      "zh": "恢复使用者的HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:38:message1": {
+      "zh": " 咏唱了自我治疗！",
+      "status": "reviewed"
+    },
+    "DB:Skills:39:name": {
+      "zh": "净化",
+      "status": "reviewed"
+    },
+    "DB:Skills:39:description": {
+      "zh": "治疗中毒与麻痹状态。",
+      "status": "reviewed"
+    },
+    "DB:Skills:39:message1": {
+      "zh": " 咏唱了净化！",
+      "status": "reviewed"
+    },
+    "DB:Skills:40:name": {
+      "zh": "净化Ⅱ",
+      "status": "reviewed"
+    },
+    "DB:Skills:40:description": {
+      "zh": "治疗除无法战斗以外的异常状态。",
+      "status": "reviewed"
+    },
+    "DB:Skills:40:message1": {
+      "zh": " 咏唱了净化Ⅱ！",
+      "status": "reviewed"
+    },
+    "DB:Skills:41:name": {
+      "zh": "复活",
+      "status": "reviewed"
+    },
+    "DB:Skills:41:description": {
+      "zh": "从无法战斗状态复活。",
+      "status": "reviewed"
+    },
+    "DB:Skills:41:message1": {
+      "zh": " 咏唱了复活！",
+      "status": "reviewed"
+    },
+    "DB:Skills:42:name": {
+      "zh": "复活Ⅱ",
+      "status": "reviewed"
+    },
+    "DB:Skills:42:description": {
+      "zh": "从无法战斗状态复活并大幅恢复HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:42:message1": {
+      "zh": " 咏唱了复活Ⅱ！",
+      "status": "reviewed"
+    },
+    "DB:Skills:43:name": {
+      "zh": "剧毒",
+      "status": "reviewed"
+    },
+    "DB:Skills:43:description": {
+      "zh": "使敌方全体陷入中毒。",
+      "status": "reviewed"
+    },
+    "DB:Skills:43:message1": {
+      "zh": " 使用了剧毒！",
+      "status": "reviewed"
+    },
+    "DB:Skills:44:name": {
+      "zh": "致盲",
+      "status": "reviewed"
+    },
+    "DB:Skills:44:description": {
+      "zh": "使敌方全体陷入黑暗。",
+      "status": "reviewed"
+    },
+    "DB:Skills:44:message1": {
+      "zh": " 使用了致盲！",
+      "status": "reviewed"
+    },
+    "DB:Skills:45:name": {
+      "zh": "寂静",
+      "status": "reviewed"
+    },
+    "DB:Skills:45:description": {
+      "zh": "使敌方全体陷入沉默。",
+      "status": "reviewed"
+    },
+    "DB:Skills:45:message1": {
+      "zh": " 使用了寂静！",
+      "status": "reviewed"
+    },
+    "DB:Skills:46:name": {
+      "zh": "困惑",
+      "status": "reviewed"
+    },
+    "DB:Skills:46:description": {
+      "zh": "使敌方全体陷入混乱。",
+      "status": "reviewed"
+    },
+    "DB:Skills:46:message1": {
+      "zh": " 放出了困惑！",
+      "status": "reviewed"
+    },
+    "DB:Skills:47:name": {
+      "zh": "催眠",
+      "status": "reviewed"
+    },
+    "DB:Skills:47:description": {
+      "zh": "使敌方全体陷入睡眠。",
+      "status": "reviewed"
+    },
+    "DB:Skills:47:message1": {
+      "zh": " 放出了催眠！",
+      "status": "reviewed"
+    },
+    "DB:Skills:48:name": {
+      "zh": "麻痹术",
+      "status": "reviewed"
+    },
+    "DB:Skills:48:description": {
+      "zh": "使敌方单体陷入麻痹。",
+      "status": "reviewed"
+    },
+    "DB:Skills:48:message1": {
+      "zh": " 放出了麻痹术！",
+      "status": "reviewed"
+    },
+    "DB:Skills:49:name": {
+      "zh": "武器祝福",
+      "status": "reviewed"
+    },
+    "DB:Skills:49:description": {
+      "zh": "提升我方单体的攻击力。",
+      "status": "reviewed"
+    },
+    "DB:Skills:49:message1": {
+      "zh": " 使用了武器祝福！",
+      "status": "reviewed"
+    },
+    "DB:Skills:50:name": {
+      "zh": "护甲祝福",
+      "status": "reviewed"
+    },
+    "DB:Skills:50:description": {
+      "zh": "提升我方单体的防御力。",
+      "status": "reviewed"
+    },
+    "DB:Skills:50:message1": {
+      "zh": " 使用了护甲祝福！",
+      "status": "reviewed"
+    },
+    "DB:Skills:51:name": {
+      "zh": "精神祝福",
+      "status": "reviewed"
+    },
+    "DB:Skills:51:description": {
+      "zh": "提升我方单体的精神力。",
+      "status": "reviewed"
+    },
+    "DB:Skills:51:message1": {
+      "zh": " 使用了精神祝福！",
+      "status": "reviewed"
+    },
+    "DB:Skills:52:name": {
+      "zh": "敏捷加速",
+      "status": "reviewed"
+    },
+    "DB:Skills:52:description": {
+      "zh": "提升我方单体的敏捷性。",
+      "status": "reviewed"
+    },
+    "DB:Skills:52:message1": {
+      "zh": " 使用了敏捷加速！",
+      "status": "reviewed"
+    },
+    "DB:Skills:53:name": {
+      "zh": "武器诅咒",
+      "status": "reviewed"
+    },
+    "DB:Skills:53:description": {
+      "zh": "降低敌方全体的攻击力。",
+      "status": "reviewed"
+    },
+    "DB:Skills:53:message1": {
+      "zh": " 使用了武器诅咒！",
+      "status": "reviewed"
+    },
+    "DB:Skills:54:name": {
+      "zh": "护甲诅咒",
+      "status": "reviewed"
+    },
+    "DB:Skills:54:description": {
+      "zh": "降低敌方全体的防御力。",
+      "status": "reviewed"
+    },
+    "DB:Skills:54:message1": {
+      "zh": " 使用了护甲诅咒！",
+      "status": "reviewed"
+    },
+    "DB:Skills:55:name": {
+      "zh": "精神诅咒",
+      "status": "reviewed"
+    },
+    "DB:Skills:55:description": {
+      "zh": "降低敌方全体的精神力。",
+      "status": "reviewed"
+    },
+    "DB:Skills:55:message1": {
+      "zh": " 使用了精神诅咒！",
+      "status": "reviewed"
+    },
+    "DB:Skills:56:name": {
+      "zh": "迟缓术",
+      "status": "reviewed"
+    },
+    "DB:Skills:56:description": {
+      "zh": "降低敌方全体的敏捷性。",
+      "status": "reviewed"
+    },
+    "DB:Skills:56:message1": {
+      "zh": " 咏唱了迟缓术！",
+      "status": "reviewed"
+    },
+    "DB:Skills:57:name": {
+      "zh": "生命吸取",
+      "status": "reviewed"
+    },
+    "DB:Skills:57:description": {
+      "zh": "吸收敌方单体的HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:57:message1": {
+      "zh": " 咏唱了生命吸取！",
+      "status": "reviewed"
+    },
+    "DB:Skills:58:name": {
+      "zh": "魔力吸取",
+      "status": "reviewed"
+    },
+    "DB:Skills:58:description": {
+      "zh": "吸收敌方单体的MP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:58:message1": {
+      "zh": " 使用了魔力吸取！",
+      "status": "reviewed"
+    },
+    "DB:Skills:59:name": {
+      "zh": "烈火",
+      "status": "reviewed"
+    },
+    "DB:Skills:59:description": {
+      "zh": "对敌方单体造成炎属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:59:message1": {
+      "zh": " 放出了烈火！",
+      "status": "reviewed"
+    },
+    "DB:Skills:60:name": {
+      "zh": "烈火Ⅱ",
+      "status": "reviewed"
+    },
+    "DB:Skills:60:description": {
+      "zh": "对敌方单体造成炎属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:60:message1": {
+      "zh": " 咏唱了烈火Ⅱ！",
+      "status": "reviewed"
+    },
+    "DB:Skills:61:name": {
+      "zh": "烈焰",
+      "status": "reviewed"
+    },
+    "DB:Skills:61:description": {
+      "zh": "对敌方全体造成炎属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:61:message1": {
+      "zh": " 放出了烈焰！",
+      "status": "reviewed"
+    },
+    "DB:Skills:62:name": {
+      "zh": "烈焰Ⅱ",
+      "status": "reviewed"
+    },
+    "DB:Skills:62:description": {
+      "zh": "对敌方全体造成炎属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:62:message1": {
+      "zh": " 放出了烈焰Ⅱ！",
+      "status": "reviewed"
+    },
+    "DB:Skills:63:name": {
+      "zh": "寒冰",
+      "status": "reviewed"
+    },
+    "DB:Skills:63:description": {
+      "zh": "对敌方单体造成冷气属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:63:message1": {
+      "zh": " 放出了寒冰！",
+      "status": "reviewed"
+    },
+    "DB:Skills:64:name": {
+      "zh": "寒冰Ⅱ",
+      "status": "reviewed"
+    },
+    "DB:Skills:64:description": {
+      "zh": "对敌方单体造成冷气属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:64:message1": {
+      "zh": " 咏唱了寒冰Ⅱ！",
+      "status": "reviewed"
+    },
+    "DB:Skills:65:name": {
+      "zh": "暴雪",
+      "status": "reviewed"
+    },
+    "DB:Skills:65:description": {
+      "zh": "对敌方全体造成冷气属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:65:message1": {
+      "zh": " 放出了暴雪！",
+      "status": "reviewed"
+    },
+    "DB:Skills:66:name": {
+      "zh": "暴雪Ⅱ",
+      "status": "reviewed"
+    },
+    "DB:Skills:66:description": {
+      "zh": "对敌方全体造成冷气属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:66:message1": {
+      "zh": " 咏唱了暴雪Ⅱ！",
+      "status": "reviewed"
+    },
+    "DB:Skills:67:name": {
+      "zh": "吐槽冲击波",
+      "status": "reviewed"
+    },
+    "DB:Skills:67:description": {
+      "zh": "对敌方单体造成雷属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:67:message1": {
+      "zh": " 放出了吐槽冲击波！",
+      "status": "reviewed"
+    },
+    "DB:Skills:68:name": {
+      "zh": "雷电Ⅱ",
+      "status": "reviewed"
+    },
+    "DB:Skills:68:description": {
+      "zh": "对敌方单体造成雷属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:68:message1": {
+      "zh": " 咏唱了雷电Ⅱ！",
+      "status": "reviewed"
+    },
+    "DB:Skills:69:name": {
+      "zh": "电光",
+      "status": "reviewed"
+    },
+    "DB:Skills:69:description": {
+      "zh": "对敌方全体造成雷属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:69:message1": {
+      "zh": " 咏唱了电光！",
+      "status": "reviewed"
+    },
+    "DB:Skills:70:name": {
+      "zh": "电光Ⅱ",
+      "status": "reviewed"
+    },
+    "DB:Skills:70:description": {
+      "zh": "对敌方全体造成雷属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:70:message1": {
+      "zh": " 咏唱了电光Ⅱ！",
+      "status": "reviewed"
+    },
+    "DB:Skills:71:name": {
+      "zh": "水流",
+      "status": "reviewed"
+    },
+    "DB:Skills:71:description": {
+      "zh": "对敌方单体造成水属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:71:message1": {
+      "zh": " 放出了水流！",
+      "status": "reviewed"
+    },
+    "DB:Skills:72:name": {
+      "zh": "巨浪",
+      "status": "reviewed"
+    },
+    "DB:Skills:72:description": {
+      "zh": "对敌方全体造成水属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:72:message1": {
+      "zh": " 掀起了海啸！",
+      "status": "reviewed"
+    },
+    "DB:Skills:73:name": {
+      "zh": "飞岩",
+      "status": "reviewed"
+    },
+    "DB:Skills:73:description": {
+      "zh": "对敌方单体造成大地属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:73:message1": {
+      "zh": " 咏唱了飞岩！",
+      "status": "reviewed"
+    },
+    "DB:Skills:74:name": {
+      "zh": "地震",
+      "status": "reviewed"
+    },
+    "DB:Skills:74:description": {
+      "zh": "对敌方全体造成大地属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:74:message1": {
+      "zh": " 咏唱了地震！",
+      "status": "reviewed"
+    },
+    "DB:Skills:75:name": {
+      "zh": "疾风",
+      "status": "reviewed"
+    },
+    "DB:Skills:75:description": {
+      "zh": "对敌方单体造成风属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:75:message1": {
+      "zh": " 咏唱了疾风！",
+      "status": "reviewed"
+    },
+    "DB:Skills:76:name": {
+      "zh": "龙卷风",
+      "status": "reviewed"
+    },
+    "DB:Skills:76:description": {
+      "zh": "对敌方全体造成风属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:76:message1": {
+      "zh": " 咏唱了龙卷风！",
+      "status": "reviewed"
+    },
+    "DB:Skills:77:name": {
+      "zh": "真",
+      "status": "reviewed"
+    },
+    "DB:Skills:78:name": {
+      "zh": "恼羞成怒",
+      "status": "reviewed"
+    },
+    "DB:Skills:78:description": {
+      "zh": "因愤怒而强化力量。",
+      "status": "reviewed"
+    },
+    "DB:Skills:78:message1": {
+      "zh": "「都是你的错，都是你！」",
+      "status": "reviewed"
+    },
+    "DB:Skills:79:name": {
+      "zh": "人类赞歌",
+      "status": "reviewed"
+    },
+    "DB:Skills:79:description": {
+      "zh": "人类的赞歌就是「勇气」的赞歌！！",
+      "status": "reviewed"
+    },
+    "DB:Skills:79:message1": {
+      "zh": "「人类的伟大就是勇气的伟大！」",
+      "status": "reviewed"
+    },
+    "DB:Skills:80:name": {
+      "zh": "隔绝光",
+      "status": "reviewed"
+    },
+    "DB:Skills:80:description": {
+      "zh": "用魔力之盾保护我方全体。",
+      "status": "reviewed"
+    },
+    "DB:Skills:80:message1": {
+      "zh": "「你以为每次都能……就这样得逞吗啊啊啊！！」",
+      "status": "reviewed",
+      "notes": "原句故意改写为「やれると思うぬああああ゛あ゛あ゛！！」，还原《高达SEED DESTINY》34话名场面破音。"
+    },
+    "DB:Skills:81:name": {
+      "zh": "隔绝光・改",
+      "status": "reviewed"
+    },
+    "DB:Skills:81:description": {
+      "zh": "使物理系技能造成的伤害减半。",
+      "status": "reviewed"
+    },
+    "DB:Skills:81:message1": {
+      "zh": "「你以为每次都能……就这样得逞吗啊啊啊！！」",
+      "status": "reviewed",
+      "notes": "同 Skills:80，刻意破音改写。"
+    },
+    "DB:Skills:82:name": {
+      "zh": "山吹色波纹疾走",
+      "status": "reviewed"
+    },
+    "DB:Skills:82:description": {
+      "zh": "对尸生人・吸血鬼造成巨大伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:82:message1": {
+      "zh": "「颤抖吧我的心！燃烧得仿佛要化为灰烬！」",
+      "status": "reviewed",
+      "notes": "《JoJo的奇妙冒险》第一部齐贝林/乔纳森波纹台词。"
+    },
+    "DB:Skills:83:name": {
+      "zh": "极限突破",
+      "status": "reviewed"
+    },
+    "DB:Skills:83:description": {
+      "zh": "对多名敌人发动三连斩击。",
+      "status": "reviewed"
+    },
+    "DB:Skills:83:message1": {
+      "zh": "「欢迎光临啊啊啊！！」",
+      "status": "reviewed"
+    },
+    "DB:Skills:85:name": {
+      "zh": "狂野射击",
+      "status": "reviewed"
+    },
+    "DB:Skills:85:description": {
+      "zh": "不听回答直接无差别攻击。",
+      "status": "reviewed"
+    },
+    "DB:Skills:85:message1": {
+      "zh": "「把你打倒没问题吧？虽然我也不打算听你回答！」",
+      "status": "reviewed",
+      "notes": "《假面骑士电王》桃塔罗斯变身/龙塔罗斯「倒すけどいいよね？答えは聞かない！」（needs_check 具体为龙塔罗斯）。"
+    },
+    "DB:Skills:86:name": {
+      "zh": "掌中枪",
+      "status": "reviewed"
+    },
+    "DB:Skills:86:description": {
+      "zh": "在意大利语中意为「掌心之枪」。",
+      "status": "reviewed"
+    },
+    "DB:Skills:86:message1": {
+      "zh": " 摆出了掌中枪的发射架势。",
+      "status": "reviewed"
+    },
+    "DB:Skills:87:name": {
+      "zh": "掌中枪",
+      "status": "reviewed"
+    },
+    "DB:Skills:87:description": {
+      "zh": "在意大利语中意为「掌心之枪」。",
+      "status": "reviewed"
+    },
+    "DB:Skills:87:message1": {
+      "zh": "「这一切！全由我来横扫！」",
+      "status": "reviewed"
+    },
+    "DB:Skills:88:name": {
+      "zh": "ＳＥＥＤ",
+      "status": "reviewed"
+    },
+    "DB:Skills:88:description": {
+      "zh": "一定时间内所有能力飞跃性提升。",
+      "status": "reviewed"
+    },
+    "DB:Skills:88:message1": {
+      "zh": " 发动了SEED！",
+      "status": "reviewed"
+    },
+    "DB:Skills:89:name": {
+      "zh": "ＳＥＥＤ",
+      "status": "reviewed"
+    },
+    "DB:Skills:89:description": {
+      "zh": "一定时间内所有能力飞跃性提升。",
+      "status": "reviewed"
+    },
+    "DB:Skills:89:message1": {
+      "zh": " 发动了SEED！",
+      "status": "reviewed"
+    },
+    "DB:Skills:90:name": {
+      "zh": "镜",
+      "status": "reviewed"
+    },
+    "DB:Skills:91:name": {
+      "zh": "吐槽冲击波",
+      "status": "reviewed"
+    },
+    "DB:Skills:91:description": {
+      "zh": "对敌方单体造成雷属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:91:message1": {
+      "zh": " 放出了吐槽冲击波！",
+      "status": "reviewed"
+    },
+    "DB:Skills:92:name": {
+      "zh": "愤怒之炎",
+      "status": "reviewed"
+    },
+    "DB:Skills:92:description": {
+      "zh": "对敌方全体造成炎属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:92:message1": {
+      "zh": " 放出了愤怒之炎！",
+      "status": "reviewed"
+    },
+    "DB:Skills:93:name": {
+      "zh": "地狱火焰",
+      "status": "reviewed"
+    },
+    "DB:Skills:93:description": {
+      "zh": "对敌方单体造成炎属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:93:message1": {
+      "zh": " 放出了地狱火焰！",
+      "status": "reviewed"
+    },
+    "DB:Skills:94:name": {
+      "zh": "连续魔法",
+      "status": "reviewed"
+    },
+    "DB:Skills:94:description": {
+      "zh": "对敌方全体造成雷属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:94:message1": {
+      "zh": " 放出了连续魔法！",
+      "status": "reviewed"
+    },
+    "DB:Skills:95:name": {
+      "zh": "米吉多火焰",
+      "status": "reviewed"
+    },
+    "DB:Skills:95:description": {
+      "zh": "对敌方单体造成炎属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:95:message1": {
+      "zh": " 放出了米吉多火焰！",
+      "status": "reviewed"
+    },
+    "DB:Skills:97:name": {
+      "zh": "狂野射击",
+      "status": "reviewed"
+    },
+    "DB:Skills:97:description": {
+      "zh": "不听回答直接无差别攻击。",
+      "status": "reviewed"
+    },
+    "DB:Skills:97:message1": {
+      "zh": "「把你打倒没问题吧？虽然我也不打算听你回答！」",
+      "status": "reviewed"
+    },
+    "DB:Skills:99:name": {
+      "zh": "雷鼓鸣云",
+      "status": "reviewed"
+    },
+    "DB:Skills:99:description": {
+      "zh": "试着召唤雷电吧。",
+      "status": "reviewed"
+    },
+    "DB:Skills:99:message1": {
+      "zh": " 放出了雷鼓鸣云！",
+      "status": "reviewed"
+    },
+    "DB:Skills:101:name": {
+      "zh": "鹰宫神通力",
+      "status": "reviewed"
+    },
+    "DB:Skills:101:description": {
+      "zh": "使镜・司的精神力提升80%。",
+      "status": "reviewed"
+    },
+    "DB:Skills:101:message1": {
+      "zh": "「给我再打起精神来啊——！」",
+      "status": "reviewed"
+    },
+    "DB:Skills:102:name": {
+      "zh": "激励的傲娇",
+      "status": "reviewed"
+    },
+    "DB:Skills:102:description": {
+      "zh": "在傲娇少女的应援下提升我方单体攻击力。",
+      "status": "reviewed"
+    },
+    "DB:Skills:102:message1": {
+      "zh": "「给我再打起精神来啊——！」",
+      "status": "reviewed"
+    },
+    "DB:Skills:103:name": {
+      "zh": "觉醒吐槽",
+      "status": "reviewed"
+    },
+    "DB:Skills:103:description": {
+      "zh": "解除睡眠・混乱状态。",
+      "status": "reviewed"
+    },
+    "DB:Skills:103:message1": {
+      "zh": " 放出了觉醒吐槽！",
+      "status": "reviewed"
+    },
+    "DB:Skills:105:name": {
+      "zh": "美幸",
+      "status": "reviewed"
+    },
+    "DB:Skills:106:name": {
+      "zh": "治疗",
+      "status": "reviewed"
+    },
+    "DB:Skills:106:description": {
+      "zh": "恢复我方单体的HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:106:message1": {
+      "zh": "「您累了吧？」",
+      "status": "reviewed"
+    },
+    "DB:Skills:107:name": {
+      "zh": "强效治疗",
+      "status": "reviewed"
+    },
+    "DB:Skills:107:description": {
+      "zh": "恢复我方单体的HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:107:message1": {
+      "zh": "「怎么样？不疼吗？」",
+      "status": "reviewed"
+    },
+    "DB:Skills:108:name": {
+      "zh": "净化",
+      "status": "reviewed"
+    },
+    "DB:Skills:108:description": {
+      "zh": "治疗中毒与麻痹状态。",
+      "status": "reviewed"
+    },
+    "DB:Skills:108:message1": {
+      "zh": "「应该会稍微舒服一点哦？」",
+      "status": "reviewed"
+    },
+    "DB:Skills:109:name": {
+      "zh": "净化Ⅱ",
+      "status": "reviewed"
+    },
+    "DB:Skills:109:description": {
+      "zh": "治疗除无法战斗以外的异常状态。",
+      "status": "reviewed"
+    },
+    "DB:Skills:109:message1": {
+      "zh": "「应该会稍微舒服一点哦？」",
+      "status": "reviewed"
+    },
+    "DB:Skills:110:name": {
+      "zh": "复活",
+      "status": "reviewed"
+    },
+    "DB:Skills:110:description": {
+      "zh": "从无法战斗状态复活。",
+      "status": "reviewed"
+    },
+    "DB:Skills:110:message1": {
+      "zh": "「我会竭尽全力帮上忙的！」",
+      "status": "reviewed"
+    },
+    "DB:Skills:111:name": {
+      "zh": "无双壁垒",
+      "status": "reviewed",
+      "notes": "出自PS2《らき☆すた 〜陵桜学園 桜藤祭〜》剧中RPG《ラッキーユニバース》高良美幸技能「アンライヴァルド」(Unrivaled)。"
+    },
+    "DB:Skills:111:description": {
+      "zh": "大幅提升我方单体的防御力。",
+      "status": "reviewed"
+    },
+    "DB:Skills:111:message1": {
+      "zh": " 使用了无双壁垒！",
+      "status": "reviewed"
+    },
+    "DB:Skills:112:name": {
+      "zh": "美wiki",
+      "status": "reviewed",
+      "notes": "《幸运星》粉丝爱称高良美幸为「みwiki」（Wikipedia）。"
+    },
+    "DB:Skills:112:description": {
+      "zh": "以丰富的知识大幅提升我方单体的精神力。",
+      "status": "reviewed"
+    },
+    "DB:Skills:112:message1": {
+      "zh": " 展示了冷知识！",
+      "status": "reviewed"
+    },
+    "DB:Skills:113:name": {
+      "zh": "觉醒",
+      "status": "reviewed"
+    },
+    "DB:Skills:113:description": {
+      "zh": "全属性变为1.5倍。",
+      "status": "reviewed"
+    },
+    "DB:Skills:113:message1": {
+      "zh": "「事到如今……我不做优等生啦——！」",
+      "status": "reviewed",
+      "notes": "恶搞《JoJo》「俺は人間をやめるぞ！」；原文省略号为「・・・」。"
+    },
+    "DB:Skills:114:name": {
+      "zh": "任意体育馆",
+      "status": "reviewed",
+      "notes": "未查得《幸运星》公式出处，疑似作者自创捏他《哆啦A梦》任意门（needs_check）。"
+    },
+    "DB:Skills:114:description": {
+      "zh": "用体育馆压扁敌方单体。",
+      "status": "reviewed"
+    },
+    "DB:Skills:114:message1": {
+      "zh": " 放出了任意体育馆！",
+      "status": "reviewed"
+    },
+    "DB:Skills:115:name": {
+      "zh": "流星",
+      "status": "reviewed"
+    },
+    "DB:Skills:115:description": {
+      "zh": "从攻击范围外放出神速斩击。",
+      "status": "reviewed"
+    },
+    "DB:Skills:115:message1": {
+      "zh": "「请留下您的辞世之句吧」",
+      "status": "reviewed"
+    },
+    "DB:Skills:116:name": {
+      "zh": "星光爆裂",
+      "status": "reviewed"
+    },
+    "DB:Skills:116:description": {
+      "zh": "向敌方全体放出全力全坏的一击。",
+      "status": "reviewed"
+    },
+    "DB:Skills:116:message1": {
+      "zh": "「这就是我的全力全坏！星光爆裂！」",
+      "status": "reviewed",
+      "notes": "《魔法少女奈叶》名台词「全力全開」的2ch恶搞错写「全力全壊」。"
+    },
+    "DB:Skills:120:name": {
+      "zh": "此方",
+      "status": "reviewed"
+    },
+    "DB:Skills:121:name": {
+      "zh": "(＝ω ＝．)三三三　ﾋｭﾝ ",
+      "status": "reviewed",
+      "notes": "保留原AA颜文字与半角片假名拟声。"
+    },
+    "DB:Skills:121:description": {
+      "zh": "钻进敌人怀里把对方绊倒。",
+      "status": "reviewed"
+    },
+    "DB:Skills:121:message1": {
+      "zh": " 钻进了敌人怀里！",
+      "status": "reviewed"
+    },
+    "DB:Skills:122:name": {
+      "zh": "Щ(＝ω ＝．)Щ",
+      "status": "reviewed",
+      "notes": "保留原AA颜文字。"
+    },
+    "DB:Skills:122:description": {
+      "zh": "使出过头的恶作剧令敌人陷入混乱。",
+      "status": "reviewed"
+    },
+    "DB:Skills:122:message1": {
+      "zh": " 发动了恶作剧惊吓！",
+      "status": "reviewed"
+    },
+    "DB:Skills:123:name": {
+      "zh": "(　＝ω＝)ノ　＝＝＝　）",
+      "status": "reviewed",
+      "notes": "保留原AA颜文字。"
+    },
+    "DB:Skills:123:description": {
+      "zh": "像回旋镖一样扔出某样东西攻击敌方全体。",
+      "status": "reviewed"
+    },
+    "DB:Skills:123:message1": {
+      "zh": " 像回旋镖一样扔出了呆毛！",
+      "status": "reviewed"
+    },
+    "DB:Skills:124:name": {
+      "zh": "＼(＝ω ＝．)／",
+      "status": "reviewed",
+      "notes": "捏他2ch「人生ｵﾜﾀ＼(^o^)／」AA，保留原AA与半角ｺﾅﾀ。"
+    },
+    "DB:Skills:124:description": {
+      "zh": "强行让敌人变得悠闲松懈，丧失战意。",
+      "status": "reviewed"
+    },
+    "DB:Skills:124:message1": {
+      "zh": "「人生＼(＝ω ＝．)／ｺﾅﾀ」",
+      "status": "reviewed",
+      "notes": "保留原AA与半角ｺﾅﾀ。"
+    },
+    "DB:Skills:125:name": {
+      "zh": "q(＝ω ＝．)ｺｯﾅｺﾅﾆｼﾃﾔﾝﾖ",
+      "status": "reviewed",
+      "notes": "保留原AA与半角「ｺｯﾅｺﾅﾆｼﾃﾔﾝﾖ」（捏他《みくみくにしてあげる》或コナコナ双关）。"
+    },
+    "DB:Skills:125:description": {
+      "zh": "用连击把敌人揍成肉酱。",
+      "status": "reviewed"
+    },
+    "DB:Skills:125:message1": {
+      "zh": "「要上超必杀技等级咯——！」",
+      "status": "reviewed"
+    },
+    "DB:Skills:126:name": {
+      "zh": "此处的彼方",
+      "status": "reviewed",
+      "notes": "《幸运星》第22话标题「ここにある彼方」（泉此方之母泉彼方）。"
+    },
+    "DB:Skills:126:description": {
+      "zh": "完全恢复体力，并提升防御与精神力。",
+      "status": "reviewed"
+    },
+    "DB:Skills:126:message1": {
+      "zh": " 被温柔的光芒包围了……",
+      "status": "reviewed"
+    },
+    "DB:Skills:127:name": {
+      "zh": "模仿",
+      "status": "reviewed"
+    },
+    "DB:Skills:127:description": {
+      "zh": "模仿紧接在自己之前行动者的招式。",
+      "status": "reviewed"
+    },
+    "DB:Skills:127:message1": {
+      "zh": " 使用了模仿！",
+      "status": "reviewed"
+    },
+    "DB:Skills:128:name": {
+      "zh": "□⊂(＝ω ＝．)ｹﾞﾄｰ",
+      "status": "reviewed",
+      "notes": "保留原AA与半角「ｹﾞﾄｰ」（ゲットー/Get）。"
+    },
+    "DB:Skills:128:description": {
+      "zh": "从敌人身上偷取道具等。",
+      "status": "reviewed"
+    },
+    "DB:Skills:128:message1": {
+      "zh": "「宝物到手啦！」",
+      "status": "reviewed"
+    },
+    "DB:Skills:129:name": {
+      "zh": "(＝ω ＝．＊)／彡□",
+      "status": "reviewed",
+      "notes": "保留原AA颜文字；message1捏他《JoJo》「ブラボー！おお……ブラボー！」。"
+    },
+    "DB:Skills:129:description": {
+      "zh": "牺牲防御力来提升攻击力与敏捷性。",
+      "status": "reviewed"
+    },
+    "DB:Skills:129:message1": {
+      "zh": "「Bravo！哦……Bravo！」",
+      "status": "reviewed"
+    },
+    "DB:Skills:135:name": {
+      "zh": "优",
+      "status": "reviewed"
+    },
+    "DB:Skills:136:name": {
+      "zh": "治疗",
+      "status": "reviewed"
+    },
+    "DB:Skills:136:description": {
+      "zh": "恢复我方单体的HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:136:message1": {
+      "zh": "「需要创可贴吗？」",
+      "status": "reviewed"
+    },
+    "DB:Skills:137:name": {
+      "zh": "强效治疗",
+      "status": "reviewed"
+    },
+    "DB:Skills:137:description": {
+      "zh": "恢复我方单体的HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:137:message1": {
+      "zh": "「请加油！」",
+      "status": "reviewed"
+    },
+    "DB:Skills:138:name": {
+      "zh": "究极治疗",
+      "status": "reviewed"
+    },
+    "DB:Skills:138:description": {
+      "zh": "恢复我方单体的HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:138:message1": {
+      "zh": "「请振作起来！」",
+      "status": "reviewed"
+    },
+    "DB:Skills:139:name": {
+      "zh": "净化Ⅱ",
+      "status": "reviewed"
+    },
+    "DB:Skills:139:description": {
+      "zh": "治疗除无法战斗以外的异常状态。",
+      "status": "reviewed"
+    },
+    "DB:Skills:139:message1": {
+      "zh": "「已经没事了呢！」",
+      "status": "reviewed"
+    },
+    "DB:Skills:140:name": {
+      "zh": "群体恢复",
+      "status": "reviewed"
+    },
+    "DB:Skills:140:description": {
+      "zh": "恢复我方全体的HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:140:message1": {
+      "zh": " 使用了群体恢复！",
+      "status": "reviewed"
+    },
+    "DB:Skills:141:name": {
+      "zh": "魔法屏障",
+      "status": "reviewed"
+    },
+    "DB:Skills:141:description": {
+      "zh": "减轻所有属性的伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:141:message1": {
+      "zh": " 使用了魔法屏障！",
+      "status": "reviewed"
+    },
+    "DB:Skills:142:name": {
+      "zh": "复活",
+      "status": "reviewed"
+    },
+    "DB:Skills:142:description": {
+      "zh": "从无法战斗状态复活。",
+      "status": "reviewed"
+    },
+    "DB:Skills:142:message1": {
+      "zh": "「不，这不是梦，是现实」",
+      "status": "reviewed",
+      "notes": "捏他福本伸行《赌博破戒录开司》一条圣也名台词「ところがどっこい……夢じゃありません……！現実です……！」（见 AN-0077）。"
+    },
+    "DB:Skills:143:name": {
+      "zh": "复活Ⅱ",
+      "status": "reviewed"
+    },
+    "DB:Skills:143:description": {
+      "zh": "从无法战斗状态复活并完全恢复HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:143:message1": {
+      "zh": "「这不是梦，是现实」",
+      "status": "reviewed",
+      "notes": "同上，《赌博破戒录开司》一条圣也名台词梗（见 AN-0077）。"
+    },
+    "DB:Skills:144:name": {
+      "zh": "诱惑之歌",
+      "status": "reviewed"
+    },
+    "DB:Skills:144:description": {
+      "zh": "使敌方全体陷入混乱。",
+      "status": "reviewed"
+    },
+    "DB:Skills:144:message1": {
+      "zh": " 唱起了诱惑之歌！",
+      "status": "reviewed"
+    },
+    "DB:Skills:145:name": {
+      "zh": "治愈光辉",
+      "status": "reviewed"
+    },
+    "DB:Skills:145:description": {
+      "zh": "恢复我方全体的HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:145:message1": {
+      "zh": " 使用了治愈光辉！",
+      "status": "reviewed"
+    },
+    "DB:Skills:146:name": {
+      "zh": "爆裂疾风弹",
+      "status": "reviewed"
+    },
+    "DB:Skills:146:description": {
+      "zh": "炸飞敌方全体。",
+      "status": "reviewed"
+    },
+    "DB:Skills:146:message1": {
+      "zh": "「我觉得怎么看都做过头了啦……」",
+      "status": "reviewed",
+      "notes": "疑似捏他《七龙珠》/动画常见吐槽，待查证（needs_check）。"
+    },
+    "DB:Skills:147:name": {
+      "zh": "魔法屏障Ⅱ",
+      "status": "reviewed"
+    },
+    "DB:Skills:147:description": {
+      "zh": "减轻所有属性的伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:147:message1": {
+      "zh": " 使用了魔法屏障！",
+      "status": "reviewed"
+    },
+    "DB:Skills:148:name": {
+      "zh": "反射壁",
+      "status": "reviewed"
+    },
+    "DB:Skills:148:description": {
+      "zh": "张开能够反射一切魔法的墙壁。",
+      "status": "reviewed"
+    },
+    "DB:Skills:148:message1": {
+      "zh": " 使用了反射壁！",
+      "status": "reviewed"
+    },
+    "DB:Skills:155:name": {
+      "zh": "南",
+      "status": "reviewed"
+    },
+    "DB:Skills:156:name": {
+      "zh": "连射",
+      "status": "reviewed"
+    },
+    "DB:Skills:156:description": {
+      "zh": "连续攻击两次。",
+      "status": "reviewed"
+    },
+    "DB:Skills:156:message1": {
+      "zh": "「……别过来」",
+      "status": "reviewed"
+    },
+    "DB:Skills:157:name": {
+      "zh": "隐者陷阱",
+      "status": "reviewed"
+    },
+    "DB:Skills:157:description": {
+      "zh": "用荆棘的幽波纹束缚敌人。",
+      "status": "reviewed"
+    },
+    "DB:Skills:157:message1": {
+      "zh": " 使用了隐者陷阱！",
+      "status": "reviewed"
+    },
+    "DB:Skills:158:name": {
+      "zh": "乱射",
+      "status": "reviewed"
+    },
+    "DB:Skills:158:description": {
+      "zh": "连续攻击三次，命中率较低。",
+      "status": "reviewed"
+    },
+    "DB:Skills:158:message1": {
+      "zh": "「……别过来」",
+      "status": "reviewed"
+    },
+    "DB:Skills:159:name": {
+      "zh": "破甲",
+      "status": "reviewed"
+    },
+    "DB:Skills:159:description": {
+      "zh": "降低敌人的防御力。",
+      "status": "reviewed"
+    },
+    "DB:Skills:159:message1": {
+      "zh": " 放出了破甲！",
+      "status": "reviewed"
+    },
+    "DB:Skills:160:name": {
+      "zh": "卸武",
+      "status": "reviewed"
+    },
+    "DB:Skills:160:description": {
+      "zh": "降低敌人的攻击力。",
+      "status": "reviewed"
+    },
+    "DB:Skills:160:message1": {
+      "zh": " 放出了卸武！",
+      "status": "reviewed"
+    },
+    "DB:Skills:161:name": {
+      "zh": "情报窜改",
+      "status": "reviewed"
+    },
+    "DB:Skills:161:description": {
+      "zh": "改写敌人信息以降低能力。",
+      "status": "reviewed"
+    },
+    "DB:Skills:161:message1": {
+      "zh": " 窜改了敌人的信息！",
+      "status": "reviewed"
+    },
+    "DB:Skills:162:name": {
+      "zh": "弹幕",
+      "status": "reviewed"
+    },
+    "DB:Skills:162:description": {
+      "zh": "展开弹幕进行攻击。",
+      "status": "reviewed"
+    },
+    "DB:Skills:162:message1": {
+      "zh": "「请不要索性耍横」",
+      "status": "reviewed"
+    },
+    "DB:Skills:163:name": {
+      "zh": "闪光之箭",
+      "status": "reviewed"
+    },
+    "DB:Skills:163:description": {
+      "zh": "以光之箭对敌方单体造成神圣属性大伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:163:message1": {
+      "zh": " 放出了闪光之箭！",
+      "status": "reviewed"
+    },
+    "DB:Skills:165:name": {
+      "zh": "连珠射击",
+      "status": "reviewed"
+    },
+    "DB:Skills:165:description": {
+      "zh": "威力与命中率提升的三连攻击。",
+      "status": "reviewed"
+    },
+    "DB:Skills:165:message1": {
+      "zh": "「……别过来」",
+      "status": "reviewed"
+    },
+    "DB:Skills:170:name": {
+      "zh": "司",
+      "status": "reviewed"
+    },
+    "DB:Skills:171:name": {
+      "zh": "治疗",
+      "status": "reviewed"
+    },
+    "DB:Skills:171:description": {
+      "zh": "恢复我方单体的HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:171:message1": {
+      "zh": " 咏唱了治疗！",
+      "status": "reviewed"
+    },
+    "DB:Skills:172:name": {
+      "zh": "强效治疗",
+      "status": "reviewed"
+    },
+    "DB:Skills:172:description": {
+      "zh": "恢复我方单体的HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:172:message1": {
+      "zh": " 咏唱了强效治疗！",
+      "status": "reviewed"
+    },
+    "DB:Skills:173:name": {
+      "zh": "究极治疗",
+      "status": "reviewed"
+    },
+    "DB:Skills:173:description": {
+      "zh": "恢复我方单体的HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:173:message1": {
+      "zh": " 咏唱了究极治疗！",
+      "status": "reviewed"
+    },
+    "DB:Skills:174:name": {
+      "zh": "净化Ⅱ",
+      "status": "reviewed"
+    },
+    "DB:Skills:174:description": {
+      "zh": "治疗除无法战斗以外的异常状态。",
+      "status": "reviewed"
+    },
+    "DB:Skills:174:message1": {
+      "zh": " 咏唱了净化Ⅱ！",
+      "status": "reviewed"
+    },
+    "DB:Skills:175:name": {
+      "zh": "群体恢复",
+      "status": "reviewed"
+    },
+    "DB:Skills:175:description": {
+      "zh": "恢复我方全体的HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:175:message1": {
+      "zh": "「好～的，包在我身上～！」",
+      "status": "reviewed"
+    },
+    "DB:Skills:176:name": {
+      "zh": "向星许愿",
+      "status": "reviewed"
+    },
+    "DB:Skills:176:description": {
+      "zh": "恢复我方全体的HP并解除异常状态。",
+      "status": "reviewed"
+    },
+    "DB:Skills:176:message1": {
+      "zh": " 向天空献上了祈祷！",
+      "status": "reviewed"
+    },
+    "DB:Skills:178:name": {
+      "zh": "复活Ⅱ",
+      "status": "reviewed"
+    },
+    "DB:Skills:178:description": {
+      "zh": "从无法战斗状态复活并大幅恢复HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:178:message1": {
+      "zh": " 使用了复活Ⅱ！",
+      "status": "reviewed"
+    },
+    "DB:Skills:179:name": {
+      "zh": "复活Ⅲ",
+      "status": "reviewed"
+    },
+    "DB:Skills:179:description": {
+      "zh": "从无法战斗状态完全复活。",
+      "status": "reviewed"
+    },
+    "DB:Skills:179:message1": {
+      "zh": " 使用了复活Ⅲ！",
+      "status": "reviewed"
+    },
+    "DB:Skills:180:name": {
+      "zh": "鹰宫神通力",
+      "status": "reviewed"
+    },
+    "DB:Skills:180:description": {
+      "zh": "使镜・司的防御力提升80%。",
+      "status": "reviewed"
+    },
+    "DB:Skills:180:message1": {
+      "zh": " 使用了鹰宫神通力！",
+      "status": "reviewed"
+    },
+    "DB:Skills:181:name": {
+      "zh": "静电",
+      "status": "reviewed"
+    },
+    "DB:Skills:181:description": {
+      "zh": "变得容易受到雷属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:181:message1": {
+      "zh": " 放出了静电！",
+      "status": "reviewed"
+    },
+    "DB:Skills:182:name": {
+      "zh": "caramelldansen",
+      "status": "reviewed",
+      "notes": "2008年ニコニコ大热空耳梗「ｳｯｰｳｯｰｳﾏｳﾏ(ﾟ∀ﾟ)」（Caramelldansen），原名保持英文。"
+    },
+    "DB:Skills:182:description": {
+      "zh": "展开ｳﾏｳﾏ弹幕进行攻击。无视魔法反射。",
+      "status": "reviewed",
+      "notes": "保留半角「ｳﾏｳﾏ」梗词。"
+    },
+    "DB:Skills:182:message1": {
+      "zh": "「巴萨米克醋♪果然还是不需要啦～♪」",
+      "status": "reviewed",
+      "notes": "《幸运星》第5话柊司即兴「バルサミコ酢」与空耳歌词结合。"
+    },
+    "DB:Skills:183:name": {
+      "zh": "睡遁重置！",
+      "status": "reviewed",
+      "notes": "《幸运星》柊司角色歌「寝逃げでリセット！」。"
+    },
+    "DB:Skills:183:description": {
+      "zh": "重置一名我方成员的属性下降状态。",
+      "status": "reviewed"
+    },
+    "DB:Skills:183:message1": {
+      "zh": " 睡遁重置了！",
+      "status": "reviewed"
+    },
+    "DB:Skills:184:name": {
+      "zh": "再睡五分钟",
+      "status": "reviewed",
+      "notes": "《幸运星》第5话柊司台词「あと5分だけー」。"
+    },
+    "DB:Skills:184:description": {
+      "zh": "分享强烈的睡意，同时封锁魔法。",
+      "status": "reviewed"
+    },
+    "DB:Skills:184:message1": {
+      "zh": "「就再睡5分钟嘛——真的啦——」",
+      "status": "reviewed"
+    },
+    "DB:Skills:185:name": {
+      "zh": "巴萨米克醋",
+      "status": "reviewed"
+    },
+    "DB:Skills:185:description": {
+      "zh": "令敌人患上T5并降低TSUKASA耐性。",
+      "status": "reviewed"
+    },
+    "DB:Skills:185:message1": {
+      "zh": "「啊哈哈，巴萨米克醋～♪」",
+      "status": "reviewed"
+    },
+    "DB:Skills:186:name": {
+      "zh": "贫铀",
+      "status": "reviewed"
+    },
+    "DB:Skills:186:description": {
+      "zh": "会变得容易烧起来呢。真伤脑筋。",
+      "status": "reviewed"
+    },
+    "DB:Skills:186:message1": {
+      "zh": "「诶～原来是贫铀啊，好厉害呢～！」",
+      "status": "reviewed",
+      "notes": "《幸运星》第5话柊司吐槽《全金属狂潮》サベージ（Savage）的「劣化ウラン」。"
+    },
+    "DB:Skills:187:name": {
+      "zh": "神之祝福",
+      "status": "reviewed"
+    },
+    "DB:Skills:187:description": {
+      "zh": "借神之祝福提升我方单体的敏捷性。",
+      "status": "reviewed"
+    },
+    "DB:Skills:187:message1": {
+      "zh": " 使用了神之祝福！",
+      "status": "reviewed"
+    },
+    "DB:Skills:188:name": {
+      "zh": "触电",
+      "status": "reviewed"
+    },
+    "DB:Skills:189:name": {
+      "zh": "见敌必杀",
+      "status": "reviewed"
+    },
+    "DB:Skills:189:description": {
+      "zh": "瞄准射击令敌人即死。",
+      "status": "reviewed"
+    },
+    "DB:Skills:189:message1": {
+      "zh": " 放出了见敌必杀！",
+      "status": "reviewed"
+    },
+    "DB:Skills:190:name": {
+      "zh": "击槌妙尔尼约尔",
+      "status": "reviewed",
+      "notes": "原文作「撃槌ミヨルニヨル」（273同），《魔偶马戏团》原型为「撃槌ミョルニル」，疑为作者笔误（original_typo）。"
+    },
+    "DB:Skills:190:message1": {
+      "zh": " 放出了击槌妙尔尼约尔！",
+      "status": "reviewed"
+    },
+    "DB:Skills:191:name": {
+      "zh": "海豹反击",
+      "status": "reviewed"
+    },
+    "DB:Skills:191:message1": {
+      "zh": " 藏起来了所以打不中！",
+      "status": "reviewed"
+    },
+    "DB:Skills:191:message2": {
+      "zh": "用力过猛摔了一跤……",
+      "status": "reviewed"
+    },
+    "DB:Skills:192:name": {
+      "zh": "现身",
+      "status": "reviewed"
+    },
+    "DB:Skills:192:message1": {
+      "zh": " 冒出来了！",
+      "status": "reviewed"
+    },
+    "DB:Skills:193:name": {
+      "zh": "隐藏",
+      "status": "reviewed"
+    },
+    "DB:Skills:193:message1": {
+      "zh": " 藏起来了！",
+      "status": "reviewed"
+    },
+    "DB:Skills:194:name": {
+      "zh": "缠绕",
+      "status": "reviewed"
+    },
+    "DB:Skills:194:message1": {
+      "zh": " 缠了上来！",
+      "status": "reviewed"
+    },
+    "DB:Skills:195:name": {
+      "zh": "汽油",
+      "status": "reviewed"
+    },
+    "DB:Skills:196:name": {
+      "zh": "三段突刺",
+      "status": "reviewed"
+    },
+    "DB:Skills:196:description": {
+      "zh": "连续斩击一名敌人。",
+      "status": "reviewed"
+    },
+    "DB:Skills:196:message1": {
+      "zh": " 放出了三段突刺！",
+      "status": "reviewed"
+    },
+    "DB:Skills:197:name": {
+      "zh": "反射壁",
+      "status": "reviewed"
+    },
+    "DB:Skills:197:description": {
+      "zh": "张开能够反射一切魔法的墙壁。",
+      "status": "reviewed"
+    },
+    "DB:Skills:197:message1": {
+      "zh": " 使用了反射壁！",
+      "status": "reviewed"
+    },
+    "DB:Skills:198:name": {
+      "zh": "甲胺磷",
+      "status": "reviewed",
+      "notes": "2008年中国产冷冻饺子甲胺磷中毒事件时事梗。"
+    },
+    "DB:Skills:198:description": {
+      "zh": "使敌方全体陷入中毒。",
+      "status": "reviewed"
+    },
+    "DB:Skills:198:message1": {
+      "zh": " 放出了甲胺磷！",
+      "status": "reviewed"
+    },
+    "DB:Skills:199:name": {
+      "zh": "炼成",
+      "status": "reviewed"
+    },
+    "DB:Skills:199:description": {
+      "zh": "提升我方单体的攻击力。",
+      "status": "reviewed"
+    },
+    "DB:Skills:199:message1": {
+      "zh": " 使用了炼成！",
+      "status": "reviewed"
+    },
+    "DB:Skills:200:name": {
+      "zh": "炼成",
+      "status": "reviewed"
+    },
+    "DB:Skills:200:description": {
+      "zh": "对敌方全体造成大地属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:200:message1": {
+      "zh": " 使用了炼成！",
+      "status": "reviewed"
+    },
+    "DB:Skills:201:name": {
+      "zh": "刚针线",
+      "status": "reviewed"
+    },
+    "DB:Skills:201:message1": {
+      "zh": " 放出了刚针线！",
+      "status": "reviewed"
+    },
+    "DB:Skills:202:name": {
+      "zh": "吸血",
+      "status": "reviewed"
+    },
+    "DB:Skills:202:description": {
+      "zh": "吸收敌方单体的HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:202:message1": {
+      "zh": " 发动吸血攻击！",
+      "status": "reviewed"
+    },
+    "DB:Skills:203:name": {
+      "zh": "呼唤同伴",
+      "status": "reviewed"
+    },
+    "DB:Skills:203:message1": {
+      "zh": " 呼唤了同伴！",
+      "status": "reviewed"
+    },
+    "DB:Skills:204:name": {
+      "zh": "闪电空烈刃",
+      "status": "reviewed"
+    },
+    "DB:Skills:204:message1": {
+      "zh": " 放出了闪电空烈刃！",
+      "status": "reviewed"
+    },
+    "DB:Skills:205:name": {
+      "zh": "闪电十字空烈刃",
+      "status": "reviewed"
+    },
+    "DB:Skills:205:message1": {
+      "zh": " 放出了闪电十字空烈刃！",
+      "status": "reviewed"
+    },
+    "DB:Skills:206:name": {
+      "zh": "消除器99",
+      "status": "reviewed",
+      "notes": "GB《魔界塔士Sa・Ga》朱雀屏障消除装置「イレイサー99」。"
+    },
+    "DB:Skills:206:message1": {
+      "zh": " 使用了消除器99！",
+      "status": "reviewed"
+    },
+    "DB:Skills:207:name": {
+      "zh": "消音器",
+      "status": "reviewed"
+    },
+    "DB:Skills:207:message1": {
+      "zh": " 使用了消音器！",
+      "status": "reviewed"
+    },
+    "DB:Skills:208:name": {
+      "zh": "大暴走",
+      "status": "reviewed"
+    },
+    "DB:Skills:208:message1": {
+      "zh": " 大暴走起来了！",
+      "status": "reviewed"
+    },
+    "DB:Skills:209:name": {
+      "zh": "啃咬",
+      "status": "reviewed"
+    },
+    "DB:Skills:209:message1": {
+      "zh": " 扑上来啃了一口！",
+      "status": "reviewed"
+    },
+    "DB:Skills:210:name": {
+      "zh": "阿诺阿洛之杖",
+      "status": "reviewed"
+    },
+    "DB:Skills:210:message1": {
+      "zh": " 使用了阿诺阿洛之杖！",
+      "status": "reviewed"
+    },
+    "DB:Skills:211:name": {
+      "zh": "肌肉复仇者",
+      "status": "reviewed"
+    },
+    "DB:Skills:211:message1": {
+      "zh": " 放出了肌肉复仇者！",
+      "status": "reviewed"
+    },
+    "DB:Skills:212:name": {
+      "zh": "蒂尔特韦特",
+      "status": "reviewed",
+      "notes": "经典RPG《巫术》（Wizardry）核爆系魔法 Tiltowait。"
+    },
+    "DB:Skills:212:description": {
+      "zh": "对敌方全体造成炎属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:212:message1": {
+      "zh": " 放出了蒂尔特韦特！",
+      "status": "reviewed"
+    },
+    "DB:Skills:213:name": {
+      "zh": "巴欧・融化・手掌",
+      "status": "reviewed",
+      "notes": "漫画《巴欧来访者》（荒木飞吕彦）必杀技，译名待与子代理2核对（partial）。"
+    },
+    "DB:Skills:213:message1": {
+      "zh": "・融化・手掌・现象！",
+      "status": "reviewed"
+    },
+    "DB:Skills:214:name": {
+      "zh": "硬质・利刃",
+      "status": "reviewed"
+    },
+    "DB:Skills:214:message1": {
+      "zh": "・硬质・利刃・现象！",
+      "status": "reviewed"
+    },
+    "DB:Skills:215:name": {
+      "zh": "破坏・黑雷",
+      "status": "reviewed"
+    },
+    "DB:Skills:215:message1": {
+      "zh": "・破坏・黑雷・现象！",
+      "status": "reviewed"
+    },
+    "DB:Skills:216:name": {
+      "zh": "最强尖角脆",
+      "status": "reviewed",
+      "notes": "2007–2008ニコニコ《本格的ガチムチパンツレスリング》比利・海灵顿空耳「最強☆とんがりコーン」。"
+    },
+    "DB:Skills:216:message1": {
+      "zh": " 放出了最强尖角脆！",
+      "status": "reviewed"
+    },
+    "DB:Skills:217:name": {
+      "zh": "破甲",
+      "status": "reviewed"
+    },
+    "DB:Skills:217:description": {
+      "zh": "降低敌人的防御力。",
+      "status": "reviewed"
+    },
+    "DB:Skills:217:message1": {
+      "zh": " 放出了破甲！",
+      "status": "reviewed"
+    },
+    "DB:Skills:218:name": {
+      "zh": "卸武",
+      "status": "reviewed"
+    },
+    "DB:Skills:218:description": {
+      "zh": "降低敌人的攻击力。",
+      "status": "reviewed"
+    },
+    "DB:Skills:218:message1": {
+      "zh": " 放出了卸武！",
+      "status": "reviewed"
+    },
+    "DB:Skills:219:name": {
+      "zh": "振翅",
+      "status": "reviewed"
+    },
+    "DB:Skills:219:message1": {
+      "zh": " 用力扇动了翅膀！",
+      "status": "reviewed"
+    },
+    "DB:Skills:220:name": {
+      "zh": "中华加农炮",
+      "status": "reviewed",
+      "notes": "2002年「先行者」/NetRunner 塑料模型「中华加农炮」梗。"
+    },
+    "DB:Skills:220:message1": {
+      "zh": " 放出了中华加农炮！",
+      "status": "reviewed"
+    },
+    "DB:Skills:221:name": {
+      "zh": "三聚氰胺",
+      "status": "reviewed",
+      "notes": "2008年中国奶粉三聚氰胺事件时事梗。"
+    },
+    "DB:Skills:221:message1": {
+      "zh": " 放出了三聚氰胺！",
+      "status": "reviewed"
+    },
+    "DB:Skills:222:name": {
+      "zh": "死亡之舞",
+      "status": "reviewed"
+    },
+    "DB:Skills:222:message1": {
+      "zh": "「人家可是很残忍的哦」",
+      "status": "reviewed"
+    },
+    "DB:Skills:223:name": {
+      "zh": "死亡之舞",
+      "status": "reviewed"
+    },
+    "DB:Skills:223:message1": {
+      "zh": "「人家可是很残忍的哦」",
+      "status": "reviewed"
+    },
+    "DB:Skills:224:name": {
+      "zh": "封号",
+      "status": "reviewed",
+      "notes": "アカバン = アカウントBAN（封号）。"
+    },
+    "DB:Skills:224:description": {
+      "zh": "不容分说的超级兵器。",
+      "status": "reviewed"
+    },
+    "DB:Skills:224:message1": {
+      "zh": " 使用了封号！",
+      "status": "reviewed"
+    },
+    "DB:Skills:225:name": {
+      "zh": "斩首",
+      "status": "reviewed"
+    },
+    "DB:Skills:225:description": {
+      "zh": "瞄准射击令敌人即死。",
+      "status": "reviewed"
+    },
+    "DB:Skills:225:message1": {
+      "zh": " 发动攻击！",
+      "status": "reviewed"
+    },
+    "DB:Skills:226:name": {
+      "zh": "核火箭炮",
+      "status": "reviewed"
+    },
+    "DB:Skills:226:message1": {
+      "zh": " 放出了核火箭炮！",
+      "status": "reviewed"
+    },
+    "DB:Skills:227:name": {
+      "zh": "星辰爆裂2",
+      "status": "reviewed"
+    },
+    "DB:Skills:227:message1": {
+      "zh": " 放出了星辰爆裂！",
+      "status": "reviewed"
+    },
+    "DB:Skills:228:name": {
+      "zh": "星辰爆裂",
+      "status": "reviewed"
+    },
+    "DB:Skills:228:message1": {
+      "zh": " 放出了星辰爆裂！",
+      "status": "reviewed"
+    },
+    "DB:Skills:229:name": {
+      "zh": "CIWS近防炮",
+      "status": "reviewed"
+    },
+    "DB:Skills:229:message1": {
+      "zh": " 放出了CIWS近防炮！",
+      "status": "reviewed"
+    },
+    "DB:Skills:230:name": {
+      "zh": "闪光之刃Ⅱ",
+      "status": "reviewed"
+    },
+    "DB:Skills:230:message1": {
+      "zh": " 放出了闪光之刃Ⅱ！",
+      "status": "reviewed"
+    },
+    "DB:Skills:231:name": {
+      "zh": "麻痹瞪视",
+      "status": "reviewed"
+    },
+    "DB:Skills:231:description": {
+      "zh": "使敌方单体陷入麻痹。",
+      "status": "reviewed"
+    },
+    "DB:Skills:231:message1": {
+      "zh": " 用锐利的目光瞪了过来！",
+      "status": "reviewed"
+    },
+    "DB:Skills:232:name": {
+      "zh": "说服",
+      "status": "reviewed"
+    },
+    "DB:Skills:232:description": {
+      "zh": "尝试说服对方停止战斗。",
+      "status": "reviewed"
+    },
+    "DB:Skills:232:message1": {
+      "zh": " 尝试进行说服！",
+      "status": "reviewed"
+    },
+    "DB:Skills:233:name": {
+      "zh": "世界",
+      "status": "reviewed"
+    },
+    "DB:Skills:233:message1": {
+      "zh": "「时间啊，停止吧！」",
+      "status": "reviewed"
+    },
+    "DB:Skills:234:name": {
+      "zh": "傲娇爆裂",
+      "status": "reviewed"
+    },
+    "DB:Skills:234:message1": {
+      "zh": " 放出了傲娇爆裂！",
+      "status": "reviewed"
+    },
+    "DB:Skills:235:name": {
+      "zh": "喷射气流攻击",
+      "status": "reviewed",
+      "notes": "原文「ジェットストリームアタックアタック」重复两次アタック（疑笔误或恶搞，needs_check）。"
+    },
+    "DB:Skills:235:message1": {
+      "zh": "「「「哪有什么中之人！」」」",
+      "status": "reviewed",
+      "notes": "2ch/宅圈著名元吐槽「中の人などいない！」（里面才没有人）。"
+    },
+    "DB:Skills:236:name": {
+      "zh": "傲娇爆裂",
+      "status": "reviewed"
+    },
+    "DB:Skills:236:description": {
+      "zh": "连携技：狂野射击+狂野射击",
+      "status": "reviewed"
+    },
+    "DB:Skills:237:name": {
+      "zh": "喷射气流攻击",
+      "status": "reviewed"
+    },
+    "DB:Skills:237:description": {
+      "zh": "连携技：极限突破+碾成此方粉+连珠射击",
+      "status": "reviewed"
+    },
+    "DB:Skills:238:name": {
+      "zh": "超时空攻击",
+      "status": "reviewed"
+    },
+    "DB:Skills:238:message1": {
+      "zh": " 放出了超时空攻击！",
+      "status": "reviewed"
+    },
+    "DB:Skills:239:name": {
+      "zh": "大暴走日高用",
+      "status": "reviewed"
+    },
+    "DB:Skills:239:message1": {
+      "zh": " 大暴走起来了！",
+      "status": "reviewed"
+    },
+    "DB:Skills:240:name": {
+      "zh": "三段突刺日高用",
+      "status": "reviewed"
+    },
+    "DB:Skills:240:description": {
+      "zh": "连续斩击一名敌人。",
+      "status": "reviewed"
+    },
+    "DB:Skills:240:message1": {
+      "zh": " 发动连续攻击！",
+      "status": "reviewed"
+    },
+    "DB:Skills:241:name": {
+      "zh": "情报窜改2",
+      "status": "reviewed"
+    },
+    "DB:Skills:241:description": {
+      "zh": "改写敌人信息并引发异常状态。",
+      "status": "reviewed"
+    },
+    "DB:Skills:241:message1": {
+      "zh": " 窜改了敌人的信息！",
+      "status": "reviewed"
+    },
+    "DB:Skills:242:name": {
+      "zh": "烈焰Ⅲ",
+      "status": "reviewed"
+    },
+    "DB:Skills:242:description": {
+      "zh": "对敌方全体造成炎属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:242:message1": {
+      "zh": " 放出了烈焰Ⅲ！",
+      "status": "reviewed"
+    },
+    "DB:Skills:243:name": {
+      "zh": "暴雪Ⅲ",
+      "status": "reviewed"
+    },
+    "DB:Skills:243:description": {
+      "zh": "对敌方全体造成冷气属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:243:message1": {
+      "zh": " 咏唱了暴雪Ⅲ！",
+      "status": "reviewed",
+      "notes": "original_typo：原作误将ブリザードⅢ的战斗消息复制成「ブリザードⅡ」，译文已按技能名修正为「暴雪Ⅲ」。"
+    },
+    "DB:Skills:244:name": {
+      "zh": "咒杀",
+      "status": "reviewed"
+    },
+    "DB:Skills:244:description": {
+      "zh": "瞄准射击令敌人即死。",
+      "status": "reviewed"
+    },
+    "DB:Skills:244:message1": {
+      "zh": " 放出了咒杀！",
+      "status": "reviewed"
+    },
+    "DB:Skills:245:name": {
+      "zh": "怨言",
+      "status": "reviewed"
+    },
+    "DB:Skills:245:description": {
+      "zh": "改写敌人信息并引发异常状态。",
+      "status": "reviewed"
+    },
+    "DB:Skills:245:message1": {
+      "zh": " 大肆倾诉起怨言！",
+      "status": "reviewed"
+    },
+    "DB:Skills:246:name": {
+      "zh": "超时空攻击",
+      "status": "reviewed"
+    },
+    "DB:Skills:246:description": {
+      "zh": "连携技：掌中枪+星光爆裂。",
+      "status": "reviewed"
+    },
+    "DB:Skills:247:name": {
+      "zh": "姐妹大战",
+      "status": "reviewed"
+    },
+    "DB:Skills:247:message1": {
+      "zh": " 放出了姐妹大战！",
+      "status": "reviewed"
+    },
+    "DB:Skills:248:name": {
+      "zh": "姐妹大战",
+      "status": "reviewed"
+    },
+    "DB:Skills:248:description": {
+      "zh": "连携技：雷鼓鸣云+ｳﾏｳﾏ",
+      "status": "reviewed"
+    },
+    "DB:Skills:250:name": {
+      "zh": "换人",
+      "status": "reviewed"
+    },
+    "DB:Skills:250:description": {
+      "zh": "与待机成员交换。",
+      "status": "reviewed"
+    },
+    "DB:Skills:250:message1": {
+      "zh": " 与待机成员交换了！",
+      "status": "reviewed"
+    },
+    "DB:Skills:251:name": {
+      "zh": "换人",
+      "status": "reviewed"
+    },
+    "DB:Skills:251:description": {
+      "zh": "与待机成员交换。",
+      "status": "reviewed"
+    },
+    "DB:Skills:251:message1": {
+      "zh": " 与待机成员交换了！",
+      "status": "reviewed"
+    },
+    "DB:Skills:252:name": {
+      "zh": "换人",
+      "status": "reviewed"
+    },
+    "DB:Skills:252:description": {
+      "zh": "与待机成员交换。",
+      "status": "reviewed"
+    },
+    "DB:Skills:252:message1": {
+      "zh": " 与待机成员交换了！",
+      "status": "reviewed"
+    },
+    "DB:Skills:253:name": {
+      "zh": "换人",
+      "status": "reviewed"
+    },
+    "DB:Skills:253:description": {
+      "zh": "与待机成员交换。",
+      "status": "reviewed"
+    },
+    "DB:Skills:253:message1": {
+      "zh": " 与待机成员交换了！",
+      "status": "reviewed"
+    },
+    "DB:Skills:254:name": {
+      "zh": "换人",
+      "status": "reviewed"
+    },
+    "DB:Skills:254:description": {
+      "zh": "与待机成员交换。",
+      "status": "reviewed"
+    },
+    "DB:Skills:254:message1": {
+      "zh": " 与待机成员交换了！",
+      "status": "reviewed"
+    },
+    "DB:Skills:255:name": {
+      "zh": "换人",
+      "status": "reviewed"
+    },
+    "DB:Skills:255:description": {
+      "zh": "与待机成员交换。",
+      "status": "reviewed"
+    },
+    "DB:Skills:255:message1": {
+      "zh": " 与待机成员交换了！",
+      "status": "reviewed"
+    },
+    "DB:Skills:256:name": {
+      "zh": "换人",
+      "status": "reviewed"
+    },
+    "DB:Skills:256:description": {
+      "zh": "与待机成员交换。",
+      "status": "reviewed"
+    },
+    "DB:Skills:256:message1": {
+      "zh": " 与待机成员交换了！",
+      "status": "reviewed"
+    },
+    "DB:Skills:257:name": {
+      "zh": "星光爆裂",
+      "status": "reviewed"
+    },
+    "DB:Skills:257:message1": {
+      "zh": " 放出了星光爆裂！",
+      "status": "reviewed"
+    },
+    "DB:Skills:258:name": {
+      "zh": "天神烈破",
+      "status": "reviewed"
+    },
+    "DB:Skills:258:message1": {
+      "zh": " 放出了天神烈破！",
+      "status": "reviewed"
+    },
+    "DB:Skills:259:name": {
+      "zh": "装填弹药匣",
+      "status": "reviewed"
+    },
+    "DB:Skills:259:message1": {
+      "zh": " 装填了弹药匣！",
+      "status": "reviewed"
+    },
+    "DB:Skills:260:name": {
+      "zh": "雷刃圣剑",
+      "status": "reviewed",
+      "notes": "《魔法少女奈叶》菲特武装「ライオットザンバー」（Riot Zamber）通行译名待复核（needs_check）。"
+    },
+    "DB:Skills:260:message1": {
+      "zh": " 放出了雷刃圣剑！",
+      "status": "reviewed"
+    },
+    "DB:Skills:261:name": {
+      "zh": "群体恢复",
+      "status": "reviewed"
+    },
+    "DB:Skills:261:message1": {
+      "zh": " 使用了群体恢复！",
+      "status": "reviewed"
+    },
+    "DB:Skills:262:name": {
+      "zh": "怨言2",
+      "status": "reviewed"
+    },
+    "DB:Skills:262:description": {
+      "zh": "改写敌人信息并引发异常状态。",
+      "status": "reviewed"
+    },
+    "DB:Skills:262:message1": {
+      "zh": " 四处散布起怨念！",
+      "status": "reviewed"
+    },
+    "DB:Skills:263:name": {
+      "zh": "恶魔刻印",
+      "status": "reviewed"
+    },
+    "DB:Skills:263:message1": {
+      "zh": " 放出了恶魔刻印！",
+      "status": "reviewed"
+    },
+    "DB:Skills:264:name": {
+      "zh": "永恒原力暴风雪",
+      "status": "reviewed",
+      "notes": "2ch著名厨二/虚构最强魔法梗「エターナルフォースブリザード」（相手は死ぬ）。"
+    },
+    "DB:Skills:264:message1": {
+      "zh": " 放出了永恒原力暴风雪！",
+      "status": "reviewed"
+    },
+    "DB:Skills:265:name": {
+      "zh": "消除器00100",
+      "status": "reviewed",
+      "notes": "疑恶搞《魔界塔士Sa・Ga》「イレイサー99」（needs_check）。"
+    },
+    "DB:Skills:265:message1": {
+      "zh": " 使用了消除器00100！",
+      "status": "reviewed"
+    },
+    "DB:Skills:266:name": {
+      "zh": "幸运星",
+      "status": "reviewed"
+    },
+    "DB:Skills:266:description": {
+      "zh": "幸运星",
+      "status": "reviewed"
+    },
+    "DB:Skills:266:message1": {
+      "zh": " 放出了幸运星！",
+      "status": "reviewed"
+    },
+    "DB:Skills:267:name": {
+      "zh": "幸运星",
+      "status": "reviewed"
+    },
+    "DB:Skills:267:description": {
+      "zh": "四人集结的幸运星！",
+      "status": "reviewed"
+    },
+    "DB:Skills:268:name": {
+      "zh": "幸运星",
+      "status": "reviewed"
+    },
+    "DB:Skills:268:description": {
+      "zh": "幸运星！",
+      "status": "reviewed"
+    },
+    "DB:Skills:268:message1": {
+      "zh": " 放出了幸运星！",
+      "status": "reviewed"
+    },
+    "DB:Skills:269:name": {
+      "zh": "幸运星",
+      "status": "reviewed"
+    },
+    "DB:Skills:269:description": {
+      "zh": "幸运星！",
+      "status": "reviewed"
+    },
+    "DB:Skills:269:message1": {
+      "zh": " 放出了幸运星！",
+      "status": "reviewed"
+    },
+    "DB:Skills:270:name": {
+      "zh": "幸运星",
+      "status": "reviewed"
+    },
+    "DB:Skills:270:description": {
+      "zh": "幸运星！",
+      "status": "reviewed"
+    },
+    "DB:Skills:270:message1": {
+      "zh": " 放出了幸运星！",
+      "status": "reviewed"
+    },
+    "DB:Skills:271:name": {
+      "zh": "幸运星",
+      "status": "reviewed"
+    },
+    "DB:Skills:271:description": {
+      "zh": "幸运星！",
+      "status": "reviewed"
+    },
+    "DB:Skills:271:message1": {
+      "zh": " 放出了幸运星！",
+      "status": "reviewed"
+    },
+    "DB:Skills:272:name": {
+      "zh": "没用没用没用没用",
+      "status": "reviewed"
+    },
+    "DB:Skills:272:message1": {
+      "zh": "「没用没用没用没用没用没用没用没用啊！！」",
+      "status": "reviewed"
+    },
+    "DB:Skills:273:name": {
+      "zh": "击槌妙尔尼约尔",
+      "status": "reviewed",
+      "notes": "同 Skills:190，原文作「撃槌ミヨルニヨル」（original_typo）。"
+    },
+    "DB:Skills:273:message1": {
+      "zh": " 放出了击槌妙尔尼约尔！",
+      "status": "reviewed"
+    },
+    "DB:Skills:274:name": {
+      "zh": "刚针线",
+      "status": "reviewed"
+    },
+    "DB:Skills:274:message1": {
+      "zh": " 放出了刚针线！",
+      "status": "reviewed"
+    },
+    "DB:Skills:275:name": {
+      "zh": "吸血",
+      "status": "reviewed"
+    },
+    "DB:Skills:275:description": {
+      "zh": "吸收敌方单体的HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:275:message1": {
+      "zh": " 发动吸血攻击！",
+      "status": "reviewed"
+    },
+    "DB:Skills:276:name": {
+      "zh": "闪电空烈刃",
+      "status": "reviewed"
+    },
+    "DB:Skills:276:message1": {
+      "zh": " 放出了闪电空烈刃！",
+      "status": "reviewed"
+    },
+    "DB:Skills:277:name": {
+      "zh": "闪电十字空烈刃",
+      "status": "reviewed"
+    },
+    "DB:Skills:277:message1": {
+      "zh": " 放出了闪电十字空烈刃！",
+      "status": "reviewed"
+    },
+    "DB:Skills:278:name": {
+      "zh": "世界",
+      "status": "reviewed"
+    },
+    "DB:Skills:278:message1": {
+      "zh": "「世界！」",
+      "status": "reviewed",
+      "notes": "英文原梗 The World 移至批注，不混入战斗喊话。"
+    },
+    "DB:Skills:279:name": {
+      "zh": "吸血迪奥",
+      "status": "reviewed",
+      "notes": "original_typo：原作误写「吸血デイお」（应为吸血ディオ / DIO）。"
+    },
+    "DB:Skills:279:description": {
+      "zh": "吸收敌方单体的HP。",
+      "status": "reviewed"
+    },
+    "DB:Skills:279:message1": {
+      "zh": " 发动吸血攻击！",
+      "status": "reviewed"
+    },
+    "DB:Skills:280:name": {
+      "zh": "死亡之舞",
+      "status": "reviewed"
+    },
+    "DB:Skills:280:message1": {
+      "zh": " 发动攻击！没想到吧！居然是头发！",
+      "status": "reviewed",
+      "notes": "《JoJo》第一部布拉福德名台词「意外！それは髪の毛ッ！」。"
+    },
+    "DB:Skills:281:name": {
+      "zh": "巨浪",
+      "status": "reviewed"
+    },
+    "DB:Skills:281:description": {
+      "zh": "对敌方全体造成水属性伤害。",
+      "status": "reviewed"
+    },
+    "DB:Skills:281:message1": {
+      "zh": " 掀起了海啸！",
+      "status": "reviewed"
+    },
+    "DB:Skills:282:name": {
+      "zh": "ﾄｪｪｪｲ",
+      "status": "reviewed",
+      "notes": "2ch やる夫系改图AA口型嘲讽拟声，原样保留「ﾄｪｪｪｲ」。"
+    },
+    "DB:Skills:282:message1": {
+      "zh": "「ﾄｪｪｪｲ」",
+      "status": "reviewed",
+      "notes": "原样保留「ﾄｪｪｪｲ」。"
+    },
+    "DB:States:1:name": {
+      "zh": "无法战斗",
+      "status": "reviewed"
+    },
+    "DB:States:1:message1": {
+      "zh": "「已经动不了了……」",
+      "status": "reviewed"
+    },
+    "DB:States:1:message2": {
+      "zh": " 被击败了！",
+      "status": "reviewed"
+    },
+    "DB:States:1:message4": {
+      "zh": " 站了起来！",
+      "status": "reviewed"
+    },
+    "DB:States:2:name": {
+      "zh": "中毒",
+      "status": "reviewed"
+    },
+    "DB:States:2:message1": {
+      "zh": " 中毒了！",
+      "status": "reviewed"
+    },
+    "DB:States:2:message2": {
+      "zh": " 中毒了！",
+      "status": "reviewed"
+    },
+    "DB:States:2:message4": {
+      "zh": " 毒素消退了！",
+      "status": "reviewed"
+    },
+    "DB:States:3:name": {
+      "zh": "黑暗",
+      "status": "reviewed"
+    },
+    "DB:States:3:message1": {
+      "zh": " 陷入了黑暗！",
+      "status": "reviewed"
+    },
+    "DB:States:3:message2": {
+      "zh": " 陷入了黑暗！",
+      "status": "reviewed"
+    },
+    "DB:States:3:message4": {
+      "zh": " 摆脱了黑暗！",
+      "status": "reviewed"
+    },
+    "DB:States:4:name": {
+      "zh": "沉默",
+      "status": "reviewed"
+    },
+    "DB:States:4:message1": {
+      "zh": " 被封印了魔法！",
+      "status": "reviewed"
+    },
+    "DB:States:4:message2": {
+      "zh": " 被封印了魔法！",
+      "status": "reviewed"
+    },
+    "DB:States:4:message4": {
+      "zh": " 魔法封印解除了！",
+      "status": "reviewed"
+    },
+    "DB:States:5:name": {
+      "zh": "混乱",
+      "status": "reviewed"
+    },
+    "DB:States:5:message1": {
+      "zh": " 陷入了混乱！",
+      "status": "reviewed"
+    },
+    "DB:States:5:message2": {
+      "zh": " 陷入了混乱！",
+      "status": "reviewed"
+    },
+    "DB:States:5:message4": {
+      "zh": " 恢复了清醒！",
+      "status": "reviewed"
+    },
+    "DB:States:6:name": {
+      "zh": "睡眠",
+      "status": "reviewed"
+    },
+    "DB:States:6:message1": {
+      "zh": " 睡着了！",
+      "status": "reviewed"
+    },
+    "DB:States:6:message2": {
+      "zh": " 睡着了！",
+      "status": "reviewed"
+    },
+    "DB:States:6:message3": {
+      "zh": " 正在沉睡……",
+      "status": "reviewed"
+    },
+    "DB:States:6:message4": {
+      "zh": " 醒过来了！",
+      "status": "reviewed"
+    },
+    "DB:States:7:name": {
+      "zh": "麻痹",
+      "status": "reviewed"
+    },
+    "DB:States:7:message1": {
+      "zh": " 浑身发麻无法动弹！",
+      "status": "reviewed"
+    },
+    "DB:States:7:message2": {
+      "zh": " 被麻痹了！",
+      "status": "reviewed"
+    },
+    "DB:States:7:message3": {
+      "zh": " 身体发麻无法动弹！",
+      "status": "reviewed"
+    },
+    "DB:States:7:message4": {
+      "zh": " 麻痹解除了！",
+      "status": "reviewed"
+    },
+    "DB:States:8:name": {
+      "zh": "眩晕",
+      "status": "reviewed"
+    },
+    "DB:States:8:message1": {
+      "zh": " 失去了平衡！",
+      "status": "reviewed"
+    },
+    "DB:States:8:message2": {
+      "zh": " 失去了平衡！",
+      "status": "reviewed"
+    },
+    "DB:States:8:message3": {
+      "zh": " 失去了平衡……",
+      "status": "reviewed"
+    },
+    "DB:States:8:message4": {
+      "zh": " 失去了平衡……",
+      "status": "reviewed"
+    },
+    "DB:States:9:name": {
+      "zh": "攻击力上升",
+      "status": "reviewed"
+    },
+    "DB:States:9:message1": {
+      "zh": " 攻击力上升了！",
+      "status": "reviewed"
+    },
+    "DB:States:9:message2": {
+      "zh": " 攻击力上升了！",
+      "status": "reviewed"
+    },
+    "DB:States:9:message4": {
+      "zh": " 攻击力恢复原状！",
+      "status": "reviewed"
+    },
+    "DB:States:10:name": {
+      "zh": "防御力上升",
+      "status": "reviewed"
+    },
+    "DB:States:10:message1": {
+      "zh": " 防御力上升了！",
+      "status": "reviewed"
+    },
+    "DB:States:10:message2": {
+      "zh": " 防御力上升了！",
+      "status": "reviewed"
+    },
+    "DB:States:10:message4": {
+      "zh": " 防御力恢复原状！",
+      "status": "reviewed"
+    },
+    "DB:States:11:name": {
+      "zh": "精神力上升",
+      "status": "reviewed"
+    },
+    "DB:States:11:message1": {
+      "zh": " 精神力上升了！",
+      "status": "reviewed"
+    },
+    "DB:States:11:message2": {
+      "zh": " 精神力上升了！",
+      "status": "reviewed"
+    },
+    "DB:States:11:message4": {
+      "zh": " 精神力恢复原状！",
+      "status": "reviewed"
+    },
+    "DB:States:12:name": {
+      "zh": "敏捷性上升",
+      "status": "reviewed"
+    },
+    "DB:States:12:message1": {
+      "zh": " 敏捷性上升了！",
+      "status": "reviewed"
+    },
+    "DB:States:12:message2": {
+      "zh": " 敏捷性上升了！",
+      "status": "reviewed"
+    },
+    "DB:States:12:message4": {
+      "zh": " 敏捷性恢复原状！",
+      "status": "reviewed"
+    },
+    "DB:States:13:name": {
+      "zh": "攻击力下降",
+      "status": "reviewed"
+    },
+    "DB:States:13:message1": {
+      "zh": " 攻击力下降了！",
+      "status": "reviewed"
+    },
+    "DB:States:13:message2": {
+      "zh": " 攻击力下降了！",
+      "status": "reviewed"
+    },
+    "DB:States:13:message4": {
+      "zh": " 攻击力恢复原状！",
+      "status": "reviewed"
+    },
+    "DB:States:14:name": {
+      "zh": "防御力下降",
+      "status": "reviewed"
+    },
+    "DB:States:14:message1": {
+      "zh": " 防御力下降了！",
+      "status": "reviewed"
+    },
+    "DB:States:14:message2": {
+      "zh": " 防御力下降了！",
+      "status": "reviewed"
+    },
+    "DB:States:14:message4": {
+      "zh": " 防御力恢复原状！",
+      "status": "reviewed"
+    },
+    "DB:States:15:name": {
+      "zh": "精神力下降",
+      "status": "reviewed"
+    },
+    "DB:States:15:message1": {
+      "zh": " 精神力下降了！",
+      "status": "reviewed"
+    },
+    "DB:States:15:message2": {
+      "zh": " 精神力下降了！",
+      "status": "reviewed"
+    },
+    "DB:States:15:message4": {
+      "zh": " 精神力恢复原状！",
+      "status": "reviewed"
+    },
+    "DB:States:16:name": {
+      "zh": "敏捷性下降",
+      "status": "reviewed"
+    },
+    "DB:States:16:message1": {
+      "zh": " 敏捷性下降了！",
+      "status": "reviewed"
+    },
+    "DB:States:16:message2": {
+      "zh": " 敏捷性下降了！",
+      "status": "reviewed"
+    },
+    "DB:States:16:message4": {
+      "zh": " 敏捷性恢复原状！",
+      "status": "reviewed"
+    },
+    "DB:States:17:name": {
+      "zh": "ＳＥＥＤ",
+      "status": "reviewed"
+    },
+    "DB:States:17:message4": {
+      "zh": " 能力恢复了原状",
+      "status": "reviewed"
+    },
+    "DB:States:18:name": {
+      "zh": "束缚",
+      "status": "reviewed"
+    },
+    "DB:States:18:message1": {
+      "zh": " 被陷阱抓住了！",
+      "status": "reviewed"
+    },
+    "DB:States:18:message2": {
+      "zh": " 被陷阱抓住了！",
+      "status": "reviewed"
+    },
+    "DB:States:18:message3": {
+      "zh": " 陷在陷阱里动弹不得……",
+      "status": "reviewed"
+    },
+    "DB:States:18:message4": {
+      "zh": " 从陷阱中脱身了！",
+      "status": "reviewed"
+    },
+    "DB:States:19:name": {
+      "zh": "堕落",
+      "status": "reviewed"
+    },
+    "DB:States:19:message1": {
+      "zh": " 放松下来了！",
+      "status": "reviewed"
+    },
+    "DB:States:19:message2": {
+      "zh": " 放松下来了！",
+      "status": "reviewed"
+    },
+    "DB:States:19:message3": {
+      "zh": " 放松过头啦！",
+      "status": "reviewed"
+    },
+    "DB:States:19:message4": {
+      "zh": " 找回了干劲",
+      "status": "reviewed"
+    },
+    "DB:States:20:name": {
+      "zh": "T5",
+      "status": "reviewed",
+      "notes": "2008ニコニコ《幸运星》第5话「つかさ症候群末期症状（T5）」。"
+    },
+    "DB:States:20:message1": {
+      "zh": " 患上了T5！",
+      "status": "reviewed"
+    },
+    "DB:States:20:message2": {
+      "zh": " 患上了T5！",
+      "status": "reviewed"
+    },
+    "DB:States:20:message3": {
+      "zh": "「巴萨米克醋——」",
+      "status": "reviewed"
+    },
+    "DB:States:20:message4": {
+      "zh": " 恢复了神智！",
+      "status": "reviewed"
+    },
+    "DB:States:21:name": {
+      "zh": "觉醒",
+      "status": "reviewed"
+    },
+    "DB:States:21:message4": {
+      "zh": " 能力恢复了原状",
+      "status": "reviewed"
+    },
+    "DB:States:22:name": {
+      "zh": "魔法屏障",
+      "status": "reviewed"
+    },
+    "DB:States:22:message1": {
+      "zh": " 对所有属性的耐性提升了！",
+      "status": "reviewed"
+    },
+    "DB:States:22:message2": {
+      "zh": " 对所有属性的耐性提升了！",
+      "status": "reviewed"
+    },
+    "DB:States:22:message4": {
+      "zh": " 屏障消失了！",
+      "status": "reviewed"
+    },
+    "DB:States:23:name": {
+      "zh": "加护",
+      "status": "reviewed"
+    },
+    "DB:States:23:message4": {
+      "zh": " 能力恢复了原状",
+      "status": "reviewed"
+    },
+    "DB:States:24:name": {
+      "zh": "美wiki",
+      "status": "reviewed",
+      "notes": "《幸运星》高良美幸「みwiki」。"
+    },
+    "DB:States:24:message1": {
+      "zh": " 精神力上升了！",
+      "status": "reviewed"
+    },
+    "DB:States:24:message4": {
+      "zh": " 精神力恢复了原状！",
+      "status": "reviewed"
+    },
+    "DB:States:25:name": {
+      "zh": "无双壁垒",
+      "status": "reviewed",
+      "notes": "original_typo：原作作「アンラインヴァルド」，较技能111「アンライヴァルド」多一「ン」。"
+    },
+    "DB:States:25:message1": {
+      "zh": " 防御力上升了！",
+      "status": "reviewed"
+    },
+    "DB:States:25:message4": {
+      "zh": " 防御力恢复了原状！",
+      "status": "reviewed"
+    },
+    "DB:States:26:name": {
+      "zh": "炼成",
+      "status": "reviewed"
+    },
+    "DB:States:26:message4": {
+      "zh": " 能力恢复了原状",
+      "status": "reviewed"
+    },
+    "DB:States:27:name": {
+      "zh": "汽油",
+      "status": "reviewed"
+    },
+    "DB:States:27:message1": {
+      "zh": " 浑身沾满了油！",
+      "status": "reviewed"
+    },
+    "DB:States:27:message2": {
+      "zh": " 浑身沾满了油！",
+      "status": "reviewed"
+    },
+    "DB:States:27:message3": {
+      "zh": " 浑身沾满了油！",
+      "status": "reviewed"
+    },
+    "DB:States:27:message4": {
+      "zh": " 把油彻底洗掉了！",
+      "status": "reviewed"
+    },
+    "DB:States:28:name": {
+      "zh": "反射",
+      "status": "reviewed"
+    },
+    "DB:States:28:message1": {
+      "zh": " 面前出现了魔法之壁！",
+      "status": "reviewed"
+    },
+    "DB:States:28:message2": {
+      "zh": " 面前出现了魔法之壁！",
+      "status": "reviewed"
+    },
+    "DB:States:28:message4": {
+      "zh": " 魔法之壁消失了！",
+      "status": "reviewed"
+    },
+    "DB:States:29:name": {
+      "zh": "易燃",
+      "status": "reviewed"
+    },
+    "DB:States:29:message1": {
+      "zh": " 变得容易起火了！",
+      "status": "reviewed"
+    },
+    "DB:States:29:message2": {
+      "zh": " 变得容易起火了！",
+      "status": "reviewed"
+    },
+    "DB:States:29:message3": {
+      "zh": " 正处于易燃状态！",
+      "status": "reviewed"
+    },
+    "DB:States:29:message4": {
+      "zh": " 耐火性能恢复了原状！",
+      "status": "reviewed"
+    },
+    "DB:States:30:name": {
+      "zh": "缠绕",
+      "status": "reviewed"
+    },
+    "DB:States:30:message1": {
+      "zh": " 被抓住了！",
+      "status": "reviewed"
+    },
+    "DB:States:30:message2": {
+      "zh": " 被抓住了！",
+      "status": "reviewed"
+    },
+    "DB:States:30:message3": {
+      "zh": " 动弹不得！",
+      "status": "reviewed"
+    },
+    "DB:States:30:message4": {
+      "zh": " 脱身了！",
+      "status": "reviewed"
+    },
+    "DB:States:31:name": {
+      "zh": "压扁",
+      "status": "reviewed"
+    },
+    "DB:States:31:message1": {
+      "zh": " 被压在了下面！",
+      "status": "reviewed"
+    },
+    "DB:States:31:message2": {
+      "zh": " 被压在了下面！",
+      "status": "reviewed"
+    },
+    "DB:States:31:message3": {
+      "zh": " 正被压在下面……",
+      "status": "reviewed"
+    },
+    "DB:States:31:message4": {
+      "zh": " 脱身了！",
+      "status": "reviewed"
+    },
+    "DB:States:32:name": {
+      "zh": "装甲解除",
+      "status": "reviewed"
+    },
+    "DB:States:32:message4": {
+      "zh": " 能力恢复了原状",
+      "status": "reviewed"
+    },
+    "DB:States:33:name": {
+      "zh": "暴走",
+      "status": "reviewed"
+    },
+    "DB:States:33:message1": {
+      "zh": " 暴走了！",
+      "status": "reviewed"
+    },
+    "DB:States:33:message2": {
+      "zh": " 暴走了！",
+      "status": "reviewed"
+    },
+    "DB:States:33:message3": {
+      "zh": " 正在暴走！",
+      "status": "reviewed"
+    },
+    "DB:States:33:message4": {
+      "zh": " 恢复了冷静！",
+      "status": "reviewed"
+    },
+    "DB:States:34:name": {
+      "zh": "触电",
+      "status": "reviewed"
+    },
+    "DB:States:34:message1": {
+      "zh": " 对电击的耐性下降了！",
+      "status": "reviewed"
+    },
+    "DB:States:34:message2": {
+      "zh": " 对电击的耐性下降了！",
+      "status": "reviewed"
+    },
+    "DB:States:34:message4": {
+      "zh": " 电击耐性恢复了原状！",
+      "status": "reviewed"
+    },
+    "DB:States:35:name": {
+      "zh": "时间停止",
+      "status": "reviewed"
+    },
+    "DB:States:35:message1": {
+      "zh": " 时间停止了！",
+      "status": "reviewed"
+    },
+    "DB:States:35:message4": {
+      "zh": " 时间开始流动……",
+      "status": "reviewed"
+    },
+    "DB:States:36:name": {
+      "zh": "ＳＥＥＤ2",
+      "status": "reviewed"
+    },
+    "DB:States:36:message4": {
+      "zh": " 能力恢复了原状",
+      "status": "reviewed"
+    },
+    "DB:States:37:name": {
+      "zh": "闭眼",
+      "status": "reviewed"
+    },
+    "DB:States:38:name": {
+      "zh": "护盾",
+      "status": "reviewed"
+    },
+    "DB:States:38:message1": {
+      "zh": " 面前展开了光束盾！",
+      "status": "reviewed"
+    },
+    "DB:States:38:message4": {
+      "zh": " 护盾消散了！",
+      "status": "reviewed"
+    },
+    "DB:States:39:name": {
+      "zh": "气势",
+      "status": "reviewed"
+    },
+    "DB:States:39:message1": {
+      "zh": " 精神力上升了！",
+      "status": "reviewed"
+    },
+    "DB:States:39:message4": {
+      "zh": " 能力恢复了原状！",
+      "status": "reviewed"
+    },
+    "DB:States:40:name": {
+      "zh": "气势2",
+      "status": "reviewed"
+    },
+    "DB:States:40:message1": {
+      "zh": " 防御力上升了！",
+      "status": "reviewed"
+    },
+    "DB:States:40:message4": {
+      "zh": " 能力恢复了原状！",
+      "status": "reviewed"
+    }
+  }
+}

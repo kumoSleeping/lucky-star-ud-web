@@ -1,0 +1,3085 @@
+{
+  "version": "1.0.0",
+  "game": "Lucky☆Star Universe Destiny",
+  "total_entries": 138,
+  "conventions": {
+    "punctuation_note": "完整保留控制符（\\N[1]、\\V[2]、\\C[3]、\\G、\\.、\\|、\\!、\\>、\\<、\\^、\\$）与颜文字本体。",
+    "deliberate_typo_policy": "保留官方恶搞词（トルアーカ、ファイルナファタンジー）与原声/颜文字梗（ﾄｪｪｪｲ）；「勝つる」「おＫ」在正文中自然译为中文（如「稳赢」「OK」），原误打形式记于对应批注中；仅修正确定手滑错字（CE012『1』、アンラインヴァルド、リフレくテスト、吸血デイお、ブリザードⅢ→Ⅱ、Armors:48助词と→を等）。",
+    "cross_check_note": "已合并子代理1（part1_findings.json）交接疑点；『チュン』已统一为「阿纯」，『ゆたか』统一为「优」。贴图 sin384x192-2 等混入柊镜头像，勿仅凭文件名判说话人。"
+  },
+  "entries": [
+    {
+      "id": "GL-0001",
+      "jp": "シン（シン・アスカ）",
+      "reading": "しん・あすか",
+      "zh_recommended": "真（飞鸟真）",
+      "zh_alt": [
+        "真・飞鸟"
+      ],
+      "zh_forbidden": [
+        "辛",
+        "新"
+      ],
+      "category": "character",
+      "origin_work": "『機動戦士ガンダムSEED DESTINY』",
+      "era_year": "2004",
+      "sample_refs": [
+        "DB:Actors:1:name",
+        "Map019:E001:P0:C0000"
+      ],
+      "note": "全篇主角，原扎夫特红衣；注意与女装名「あすか」区分。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "【ニコニコ】RPGツクールで作ってみた まとめ Wiki* - Lucky Star Universe Destiny",
+          "url": "https://wikiwiki.jp/nico_tkool/Lucky%20Star%20Universe%20Destiny",
+          "note": "wikiwiki.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0002",
+      "jp": "かがみ（柊かがみ）",
+      "reading": "ひいらぎ かがみ",
+      "zh_recommended": "镜（柊镜）",
+      "zh_alt": [
+        "小镜"
+      ],
+      "zh_forbidden": [
+        "加贺美"
+      ],
+      "category": "character",
+      "origin_work": "『らき☆すた』",
+      "era_year": "2004",
+      "sample_refs": [
+        "DB:Actors:2:name"
+      ],
+      "note": "双胞胎姐姐，傲娇毒舌。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "Wikipedia：らき☆すた（泉こなた「伝説の少女A」）",
+          "url": "https://ja.wikipedia.org/wiki/%E3%82%89%E3%81%8D%E2%98%86%E3%81%99%E3%81%9F%E3%81%AE%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9",
+          "note": "ja.wikipedia.org（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0003",
+      "jp": "こなた（泉こなた）",
+      "reading": "いずみ こなた",
+      "zh_recommended": "此方（泉此方）",
+      "zh_alt": [
+        "小此"
+      ],
+      "zh_forbidden": [
+        "可娜塔"
+      ],
+      "category": "character",
+      "origin_work": "『らき☆すた』",
+      "era_year": "2004",
+      "sample_refs": [
+        "DB:Actors:3:name"
+      ],
+      "note": "重度游戏动漫宅。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "Wikipedia：らき☆すた（泉こなた「伝説の少女A」）",
+          "url": "https://ja.wikipedia.org/wiki/%E3%82%89%E3%81%8D%E2%98%86%E3%81%99%E3%81%9F%E3%81%AE%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9",
+          "note": "ja.wikipedia.org（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0004",
+      "jp": "みゆき（高良みゆき）",
+      "reading": "たから みゆき",
+      "zh_recommended": "美幸（高良美幸）",
+      "zh_alt": [
+        "小幸"
+      ],
+      "zh_forbidden": [
+        "美雪"
+      ],
+      "category": "character",
+      "origin_work": "『らき☆すた』",
+      "era_year": "2004",
+      "sample_refs": [
+        "DB:Actors:4:name"
+      ],
+      "note": "天然优等生、「美Wiki」。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0005",
+      "jp": "つかさ（柊つかさ）",
+      "reading": "ひいらぎ つかさ",
+      "zh_recommended": "司（柊司）",
+      "zh_alt": [
+        "小司"
+      ],
+      "zh_forbidden": [
+        "津卡萨"
+      ],
+      "category": "character",
+      "origin_work": "『らき☆すた』",
+      "era_year": "2004",
+      "sample_refs": [
+        "DB:Actors:5:name"
+      ],
+      "note": "双胞胎妹妹，天然治愈、T5病源。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0006",
+      "jp": "みなみ（岩崎みなみ）",
+      "reading": "いわさき みなみ",
+      "zh_recommended": "南（岩崎南）",
+      "zh_alt": [
+        "小南"
+      ],
+      "zh_forbidden": [
+        "美波"
+      ],
+      "category": "character",
+      "origin_work": "『らき☆すた』",
+      "era_year": "2004",
+      "sample_refs": [
+        "DB:Actors:6:name"
+      ],
+      "note": "三无平胸学妹，转职「平胸枪手」。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "atwiki：泉こなた（「貧乳はステータスだ！希少価値だ！」）",
+          "url": "https://w.atwiki.jp/aniwikigalaxystar/pages/133.html",
+          "note": "atwiki.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0007",
+      "jp": "ゆたか（小早川ゆたか）",
+      "reading": "こばやかわ ゆたか",
+      "zh_recommended": "优（小早川优）",
+      "zh_alt": [
+        "优"
+      ],
+      "zh_forbidden": [
+        "丰"
+      ],
+      "category": "character",
+      "origin_work": "『らき☆すた』",
+      "era_year": "2004",
+      "sample_refs": [
+        "DB:Actors:7:name"
+      ],
+      "note": "病弱元气学妹。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0008",
+      "jp": "あすか",
+      "reading": "あすか",
+      "zh_recommended": "飞鸟",
+      "zh_alt": [
+        "小飞鸟",
+        "明日香（女装飞鸟真）"
+      ],
+      "zh_forbidden": [],
+      "category": "character",
+      "origin_work": "『LSUD』Map151",
+      "era_year": "2008",
+      "sample_refs": [
+        "DB:Actors:9:name",
+        "Map151:E007:P0:C0167"
+      ],
+      "note": "双关飞鸟与傲娇双马尾明日香。 原备选/说明记作「明日香（女装飞鸟真）」。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0009",
+      "jp": "ルミナス",
+      "reading": "るみなす",
+      "zh_recommended": "露米娜丝",
+      "zh_alt": [
+        "Luminous"
+      ],
+      "zh_forbidden": [],
+      "category": "character",
+      "origin_work": "『LSUD』GM角色",
+      "era_year": "2008",
+      "sample_refs": [
+        "DB:Actors:12:name",
+        "Map141:E004:P0:C0127"
+      ],
+      "note": "GM专用角色，常睡掉线。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0010",
+      "jp": "コトノハ（桂言葉）",
+      "reading": "かつら ことのは",
+      "zh_recommended": "言叶（桂言叶）",
+      "zh_alt": [
+        "桂言叶"
+      ],
+      "zh_forbidden": [
+        "琴叶"
+      ],
+      "category": "character",
+      "origin_work": "『School Days』",
+      "era_year": "2005",
+      "sample_refs": [
+        "DB:Actors:13:name",
+        "Map050:E001:P0:C0000"
+      ],
+      "note": "未黑化居合达人，持古青江。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "atwiki：桂言葉の愛刀「古青江」（Summer Days）",
+          "url": "https://w.atwiki.jp/nicorpg/pages/518.html",
+          "note": "atwiki.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0011",
+      "jp": "ステラ・ルーシェ",
+      "reading": "すてら・るーしぇ",
+      "zh_recommended": "史黛拉・鲁西耶",
+      "zh_alt": [
+        "丝特拉"
+      ],
+      "zh_forbidden": [],
+      "category": "character",
+      "origin_work": "『機動戦士ガンダムSEED DESTINY』",
+      "era_year": "2004",
+      "sample_refs": [
+        "MAPINFO:126:name",
+        "Map126:E001:P0:C0025"
+      ],
+      "note": "精神世界灵魂登场。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0012",
+      "jp": "レイ・ザ・バレル",
+      "reading": "れい・ざ・ばれる",
+      "zh_recommended": "雷・扎・巴雷尔",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "character",
+      "origin_work": "『機動戦士ガンダムSEED DESTINY』",
+      "era_year": "2004",
+      "sample_refs": [
+        "MAPINFO:127:name",
+        "Map127:E003:P0:C0010"
+      ],
+      "note": "精神世界灵魂登场。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0013",
+      "jp": "マユ（マユ・アスカ）",
+      "reading": "まゆ・あすか",
+      "zh_recommended": "真由（真由・飞鸟）",
+      "zh_alt": [],
+      "zh_forbidden": [
+        "麻由"
+      ],
+      "category": "character",
+      "origin_work": "『機動戦士ガンダムSEED DESTINY』",
+      "era_year": "2004",
+      "sample_refs": [
+        "MAPINFO:128:name",
+        "DB:Enemies:103:name"
+      ],
+      "note": "须用美幸「说服」化解。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0014",
+      "jp": "チュン / チュンＲ",
+      "reading": "ちゅん",
+      "zh_recommended": "阿纯 / 阿纯R",
+      "zh_alt": [
+        "春",
+        "纯",
+        "Chun"
+      ],
+      "zh_forbidden": [
+        "蠢"
+      ],
+      "category": "character",
+      "origin_work": "PS2『らき☆すた 〜陵桜学園 桜藤祭〜』",
+      "era_year": "2008",
+      "sample_refs": [
+        "DB:Enemies:37:name",
+        "DB:Enemies:95:name"
+      ],
+      "note": "CV今野宏美；与子代理1暂译「春」需统一拍板。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "ニコニコ大百科：チュン（らき☆すた）",
+          "url": "https://dic.nicovideo.jp/a/%E3%83%81%E3%83%A5%E3%83%B3%28%E3%82%89%E3%81%8D%E2%98%86%E3%81%99%E3%81%9F%29",
+          "note": "dic.nicovideo.jp（CV：今野宏美）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0015",
+      "jp": "シャドウ",
+      "reading": "しゃどう",
+      "zh_recommended": "夏多",
+      "zh_alt": [
+        "Shadow",
+        "暗影"
+      ],
+      "zh_forbidden": [],
+      "category": "character",
+      "origin_work": "PS2『らき☆すた 〜陵桜学園 桜藤祭〜』",
+      "era_year": "2008",
+      "sample_refs": [
+        "GRAPHIC:Pictures/cast5.png"
+      ],
+      "note": "cast5.png 确认：宫河日影（ひかげ）的剧中代号。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0016",
+      "jp": "サニー",
+      "reading": "さにー",
+      "zh_recommended": "桑尼",
+      "zh_alt": [
+        "Sunny",
+        "晴天"
+      ],
+      "zh_forbidden": [],
+      "category": "character",
+      "origin_work": "PS2『らき☆すた 〜陵桜学園 桜藤祭〜』",
+      "era_year": "2008",
+      "sample_refs": [
+        "GRAPHIC:Pictures/cast5.png"
+      ],
+      "note": "cast5.png 确认：宫河日向（ひなた）的剧中代号。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0017",
+      "jp": "プロヴィデンス教授",
+      "reading": "ぷろゔぃでんすきょうじゅ",
+      "zh_recommended": "神意教授",
+      "zh_alt": [
+        "普罗维登斯教授"
+      ],
+      "zh_forbidden": [],
+      "category": "character",
+      "origin_work": "『LSUD』（名疑取自SEED神意高达）",
+      "era_year": "2008",
+      "sample_refs": [
+        "DB:Enemies:101:name",
+        "Map078:E003:P0:C0142"
+      ],
+      "note": "本作幕后黑手。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0018",
+      "jp": "ナガト",
+      "reading": "ながと",
+      "zh_recommended": "长门",
+      "zh_alt": [
+        "纳加托"
+      ],
+      "zh_forbidden": [],
+      "category": "character",
+      "origin_work": "『涼宮ハルヒの憂鬱』パロ",
+      "era_year": "2006",
+      "sample_refs": [
+        "Map026:E007:P2:C0103"
+      ],
+      "note": "魔王侧近暗黑魔导师。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0019",
+      "jp": "みさきち（日下部みさお）",
+      "reading": "みさきち / くさかべみさお",
+      "zh_recommended": "美咲吉（日下部操）",
+      "zh_alt": [
+        "小操吉"
+      ],
+      "zh_forbidden": [],
+      "category": "character",
+      "origin_work": "『らき☆すた』",
+      "era_year": "2007",
+      "sample_refs": [
+        "Map177:E001:P1:C0078",
+        "Map026:E004:P5:C0061"
+      ],
+      "note": "猫又形态，好物肉丸、口癖「ヴぁ！」。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "atwiki：日下部みさお（「ヴぁ」「ミートボール」「3秒ルール」）",
+          "url": "https://w.atwiki.jp/aniwotawiki/pages/12989.html",
+          "note": "atwiki.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0020",
+      "jp": "峰岸あやの",
+      "reading": "みねぎし あやの",
+      "zh_recommended": "峰岸彩乃",
+      "zh_alt": [
+        "峰岸绫乃"
+      ],
+      "zh_forbidden": [],
+      "category": "character",
+      "origin_work": "『らき☆すた』",
+      "era_year": "2007",
+      "sample_refs": [
+        "Map214:E002:P1:C0027"
+      ],
+      "note": "湖中女神客串。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "atwiki：日下部みさお（「ヴぁ」「ミートボール」「3秒ルール」）",
+          "url": "https://w.atwiki.jp/aniwotawiki/pages/12989.html",
+          "note": "atwiki.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0021",
+      "jp": "宮河ひなた / ひかげ",
+      "reading": "みやかわ ひなた / ひかげ",
+      "zh_recommended": "宫河日向 / 宫河日影",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "character",
+      "origin_work": "『らき☆すた』『宮河家の空腹』",
+      "era_year": "2007",
+      "sample_refs": [
+        "Map078:E003:P0:C0107",
+        "Map141:E004:P0:C0181"
+      ],
+      "note": "GM 内应贫穷姐妹（「三食塩粥」）。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "角川『宮河家の空腹』公式ページ（宮河ひかげ）",
+          "url": "https://store.kadokawa.co.jp/shop/g/g321307000196/",
+          "note": "kadokawa.co.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0022",
+      "jp": "バレ子",
+      "reading": "ばれこ",
+      "zh_recommended": "排球妹（バレ子）",
+      "zh_alt": [
+        "巴蕾子"
+      ],
+      "zh_forbidden": [],
+      "category": "character",
+      "origin_work": "『らき☆すた OVA』",
+      "era_year": "2008",
+      "sample_refs": [
+        "Map163:E009:P0:C0000",
+        "Map261:E023:P0:C0000"
+      ],
+      "note": "OVA 排球配角。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0023",
+      "jp": "ひろゆき",
+      "reading": "ひろゆき",
+      "zh_recommended": "博之",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "character",
+      "origin_work": "『LSUD』ED客串",
+      "era_year": "2008",
+      "sample_refs": [
+        "Map257:E001:P0:C0005",
+        "Map261:E020:P0:C0000"
+      ],
+      "note": "原为无名路人，易联想教授/西村博之。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0024",
+      "jp": "トマルさん",
+      "reading": "とまるさん",
+      "zh_recommended": "都丸先生",
+      "zh_alt": [],
+      "zh_forbidden": [
+        "户丸",
+        "托马鲁"
+      ],
+      "category": "character",
+      "origin_work": "『MMR マガジンミステリー調査班』",
+      "era_year": "1990s",
+      "sample_refs": [
+        "Map029:E003:P1:C0036"
+      ],
+      "note": "MMR存在感最薄成员（原型都丸尚史），与Map078第五之力闭环！",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "Wikipedia：MMR マガジンミステリー調査班（都丸尚史）",
+          "url": "https://ja.wikipedia.org/wiki/%E9%83%BD%E4%B8%B8%E5%B0%9A%E5%8F%B2",
+          "note": "ja.wikipedia.org（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0025",
+      "jp": "ウィル・A・ツェペリ",
+      "reading": "うぃる・えー・つぇぺり",
+      "zh_recommended": "威尔・A・齐贝林",
+      "zh_alt": [
+        "齐贝林男爵"
+      ],
+      "zh_forbidden": [],
+      "category": "cameo",
+      "origin_work": "『ジョジョの奇妙な冒険』第1部",
+      "era_year": "1987",
+      "sample_refs": [
+        "Map153:E001:P0:C0024"
+      ],
+      "note": "波纹师父。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "ジョジョ第1部：77の輝輪（リング）解説",
+          "url": "https://jojolar.com/77ring/",
+          "note": "jojolar.com（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0026",
+      "jp": "スピードワゴン",
+      "reading": "すぴーどわごん",
+      "zh_recommended": "史比特瓦根",
+      "zh_alt": [
+        "斯皮德瓦根"
+      ],
+      "zh_forbidden": [],
+      "category": "cameo",
+      "origin_work": "『ジョジョの奇妙な冒険』第1部",
+      "era_year": "1987",
+      "sample_refs": [
+        "Map047:E025:P0:C0038",
+        "GRAPHIC:Pictures/cast9.png"
+      ],
+      "note": "帅气离场解说王；cast9.png 作 REO スピードワゴン（原型美国摇滚乐队）。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "ジョジョ第1部：77の輝輪（リング）解説",
+          "url": "https://jojolar.com/77ring/",
+          "note": "jojolar.com（search_web 查证）"
+        },
+        {
+          "title": "Wikipedia：REOスピードワゴン（バンド）",
+          "url": "https://ja.wikipedia.org/wiki/%E3%83%AD%E3%83%90%E3%83%BC%E3%83%88%E3%83%BBE%E3%83%BBO%E3%83%BB%E3%82%B9%E3%83%94%E3%83%BC%E3%83%89%E3%83%AF%E3%82%B4%E3%83%B3",
+          "note": "ja.wikipedia.org（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0027",
+      "jp": "ブラフォード",
+      "reading": "ぶらふぉーど",
+      "zh_recommended": "布拉霍",
+      "zh_alt": [],
+      "zh_forbidden": [
+        "布拉福德"
+      ],
+      "category": "cameo",
+      "origin_work": "『ジョジョの奇妙な冒険』第1部",
+      "era_year": "1987",
+      "sample_refs": [
+        "DB:Enemies:153:name",
+        "TR164:P0:C0000"
+      ],
+      "note": "战后托付幸运与勇气之剑。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "ジョジョ第1部：77の輝輪（リング）解説",
+          "url": "https://jojolar.com/77ring/",
+          "note": "jojolar.com（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0028",
+      "jp": "ダイアーさん",
+      "reading": "だいあーさん",
+      "zh_recommended": "旦亚先生",
+      "zh_alt": [],
+      "zh_forbidden": [
+        "戴亚先生",
+        "达亚先生"
+      ],
+      "category": "cameo",
+      "origin_work": "『ジョジョの奇妙な冒険』第1部",
+      "era_year": "1987",
+      "sample_refs": [
+        "DB:Enemies:150:name"
+      ],
+      "note": "「上当了吧蠢货！」",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "ジョジョ第1部：77の輝輪（リング）解説",
+          "url": "https://jojolar.com/77ring/",
+          "note": "jojolar.com（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0029",
+      "jp": "ワイアード・ベック",
+      "reading": "わいあーど・べっく",
+      "zh_recommended": "钢线贝克",
+      "zh_alt": [
+        "有线贝克"
+      ],
+      "zh_forbidden": [],
+      "category": "cameo",
+      "origin_work": "『ジョジョの奇妙な冒険』第2部",
+      "era_year": "1988",
+      "sample_refs": [
+        "DB:Enemies:69:name",
+        "TR067:P0:C0000"
+      ],
+      "note": "第2部吸血鬼门卫（非第1部）。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "ニコニコ大百科：ワイアード・ベック（ジョジョ第2部）",
+          "url": "https://dic.nicovideo.jp/a/%E9%8B%BC%E7%B7%9A%E3%81%AE%E3%83%99%E3%83%83%E3%82%AF",
+          "note": "dic.nicovideo.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0030",
+      "jp": "DIO",
+      "reading": "でぃお",
+      "zh_recommended": "DIO",
+      "zh_alt": [
+        "迪奥"
+      ],
+      "zh_forbidden": [],
+      "category": "cameo",
+      "origin_work": "『ジョジョの奇妙な冒険』第3部",
+      "era_year": "1989",
+      "sample_refs": [
+        "DB:Enemies:138:name"
+      ],
+      "note": "隐藏强敌，保留大写。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0031",
+      "jp": "バオー",
+      "reading": "ばおー",
+      "zh_recommended": "巴欧",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "cameo",
+      "origin_work": "『バオー来訪者』",
+      "era_year": "1984",
+      "sample_refs": [
+        "DB:Enemies:89:name",
+        "TR098:P0:C0003"
+      ],
+      "note": "三招武装现象。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "Wikipedia：バオー来訪者（武装現象一覧）",
+          "url": "https://ja.wikipedia.org/wiki/%E3%83%90%E3%82%AA%E3%83%BC%E6%9D%A5%E8%A8%AA%E8%80%85",
+          "note": "ja.wikipedia.org（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0032",
+      "jp": "アイリン",
+      "reading": "あいりん",
+      "zh_recommended": "爱琳",
+      "zh_alt": [
+        "华丽爱琳"
+      ],
+      "zh_forbidden": [],
+      "category": "cameo",
+      "origin_work": "『ゴージャス☆アイリン』",
+      "era_year": "1985",
+      "sample_refs": [
+        "DB:Enemies:96:name",
+        "TR103:P0:C0000"
+      ],
+      "note": "「人家很残忍的哟」。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "ニコニコ大百科：ゴージャス☆アイリン（「わたし……残酷ですわよ」）",
+          "url": "https://dic.nicovideo.jp/a/%E3%82%B4%E3%83%BC%E3%82%B8%E3%83%A3%E3%82%B9%E2%98%85%E3%82%A2%E3%82%A4%E3%83%AA%E3%83%B3%20%E8%8D%92%E6%9C%A8%E9%A3%9B%E5%91%82%E5%BD%A6%E7%9F%AD%E7%B7%A8%E9%9B%86",
+          "note": "dic.nicovideo.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0033",
+      "jp": "日高（日高良司）/ モヒカン",
+      "reading": "ひだか りょうじ",
+      "zh_recommended": "日高 / 莫西干男",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "cameo",
+      "origin_work": "山川純一『男狩り』＋JOJO第3部",
+      "era_year": "1980s",
+      "sample_refs": [
+        "DB:Enemies:119:name",
+        "DB:Enemies:151:name",
+        "TR119:P0:C0000"
+      ],
+      "note": "双重梗：男狩日高良司＋拉巴索尔帅哥脸。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0034",
+      "jp": "阿部高和",
+      "reading": "あべ たかかず",
+      "zh_recommended": "阿部高和",
+      "zh_alt": [
+        "阿部先生"
+      ],
+      "zh_forbidden": [],
+      "category": "cameo",
+      "origin_work": "山川純一『くそみそテクニック』",
+      "era_year": "1987",
+      "sample_refs": [
+        "Map080:E014:P0:C0038"
+      ],
+      "note": "发展镇修理工。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "Wikipedia：くそみそテクニック（山川純一・阿部高和）",
+          "url": "https://ja.wikipedia.org/wiki/%E3%81%8F%E3%81%9D%E3%81%BF%E3%81%9D%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF",
+          "note": "ja.wikipedia.org（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0035",
+      "jp": "張飛",
+      "reading": "ちょうひ",
+      "zh_recommended": "张飞",
+      "zh_alt": [
+        "张翼德"
+      ],
+      "zh_forbidden": [],
+      "category": "cameo",
+      "origin_work": "『三国志演義』『天地を喰らう』",
+      "era_year": "1989",
+      "sample_refs": [
+        "DB:Enemies:154:name",
+        "Map206:E009:P0:C0000"
+      ],
+      "note": "长坂坡单挑大军。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0036",
+      "jp": "タクアン和尚",
+      "reading": "たくあんおしょう",
+      "zh_recommended": "泽庵和尚",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "cameo",
+      "origin_work": "『MUSASHI -GUN道-』",
+      "era_year": "2006",
+      "sample_refs": [
+        "Map221:E002:P0:C0000"
+      ],
+      "note": "传授「枪道」。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "Wikipedia：MUSASHI -GUN道-（ガッダイ・テッジョウ）",
+          "url": "https://ja.wikipedia.org/wiki/MUSASHI_-GUN%E9%81%93-",
+          "note": "ja.wikipedia.org（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0037",
+      "jp": "盗人ジョージ / マリポーサ",
+      "reading": "ぬすっとじょーじ / まりぽーさ",
+      "zh_recommended": "盗贼乔治 / 马里波萨",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "cameo",
+      "origin_work": "『キン肉マン』王位争奪編",
+      "era_year": "1984",
+      "sample_refs": [
+        "DB:Enemies:76:name",
+        "DB:Enemies:51:name",
+        "TR083:P0:C0004"
+      ],
+      "note": "飞翔队首领。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "東映アニメーション：アノアロの杖 / 盗人ジョージ（キン肉マン王位争奪編）",
+          "url": "https://lineup.toei-anim.co.jp/ja/tv/kinniku_soudatsu/episode/3/",
+          "note": "toei-anim.co.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0038",
+      "jp": "キング・ザ・100㌧",
+      "reading": "きんぐざひゃくとん",
+      "zh_recommended": "百吨王",
+      "zh_alt": [
+        "100吨王",
+        "百吨之王"
+      ],
+      "zh_forbidden": [],
+      "category": "cameo",
+      "origin_work": "『キン肉マン』王位争奪編",
+      "era_year": "1984",
+      "sample_refs": [
+        "DB:Enemies:127:name"
+      ],
+      "note": "飞翔队副将。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0039",
+      "jp": "白い悪魔（なのは）",
+      "reading": "しろいあくま",
+      "zh_recommended": "白色恶魔",
+      "zh_alt": [
+        "高町奈叶"
+      ],
+      "zh_forbidden": [],
+      "category": "cameo",
+      "origin_work": "『魔法少女リリカルなのは』",
+      "era_year": "2004",
+      "sample_refs": [
+        "DB:Enemies:157:name"
+      ],
+      "note": "隐藏Boss。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0040",
+      "jp": "金色の閃光（フェイト）",
+      "reading": "きんいろのせんこう",
+      "zh_recommended": "金色闪光",
+      "zh_alt": [
+        "菲特"
+      ],
+      "zh_forbidden": [],
+      "category": "cameo",
+      "origin_work": "『魔法少女リリカルなのは』",
+      "era_year": "2004",
+      "sample_refs": [
+        "DB:Enemies:158:name"
+      ],
+      "note": "隐藏Boss。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "魔法少女リリカルなのは バルディッシュ・アサルト（ザンバーフォーム）公式",
+          "url": "https://www.nanoha.com/archive2/chara/cha_711.html",
+          "note": "nanoha.com（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0041",
+      "jp": "ワードナ / トレボー",
+      "reading": "わーどな / とれぼー",
+      "zh_recommended": "沃德纳 / 特雷博",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "cameo",
+      "origin_work": "『Wizardry 1』",
+      "era_year": "1981",
+      "sample_refs": [
+        "Map251:E003:P0:C0000",
+        "Map144:E013:P0:C0000"
+      ],
+      "note": "友好版沃德纳与暴君特雷博。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "ウィザードリィ用語（カント寺院・おおっとどくばり等）",
+          "url": "https://www.1999.co.jp/eng/blog/1209042",
+          "note": "1999.co.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0042",
+      "jp": "クチイヌ",
+      "reading": "くちいぬ",
+      "zh_recommended": "腐狗",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "cameo",
+      "origin_work": "手塚治虫『火の鳥 太陽編』",
+      "era_year": "1986",
+      "sample_refs": [
+        "DB:Enemies:80:name"
+      ],
+      "note": "火之鸟经典蔑称。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "手塚治虫公式：火の鳥 太陽編（クチイヌ）",
+          "url": "https://tezukaosamu.net/jp/manga/391.html",
+          "note": "tezukaosamu.net（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0043",
+      "jp": "デス13",
+      "reading": "ですさーてぃーん",
+      "zh_recommended": "死神13",
+      "zh_alt": [
+        "Death 13"
+      ],
+      "zh_forbidden": [],
+      "category": "cameo",
+      "origin_work": "『ジョジョの奇妙な冒険』第3部",
+      "era_year": "1989",
+      "sample_refs": [
+        "DB:Enemies:117:name"
+      ],
+      "note": "梦境死神替身。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0044",
+      "jp": "物体X",
+      "reading": "ぶったいえっくす",
+      "zh_recommended": "物体X",
+      "zh_alt": [
+        "怪形"
+      ],
+      "zh_forbidden": [],
+      "category": "cameo",
+      "origin_work": "映画『遊星からの物体X』",
+      "era_year": "1982",
+      "sample_refs": [
+        "DB:Enemies:120:name"
+      ],
+      "note": "科幻恐怖经典。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0045",
+      "jp": "アウドムラ",
+      "reading": "あうどむら",
+      "zh_recommended": "奥多姆拉",
+      "zh_alt": [
+        "奥特姆拉"
+      ],
+      "zh_forbidden": [],
+      "category": "cameo",
+      "origin_work": "『機動戦士Ζガンダム』/ 北欧神話",
+      "era_year": "1985",
+      "sample_refs": [
+        "DB:Enemies:116:name"
+      ],
+      "note": "Z高达运输机兼北欧神牛。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "Wikipedia：アウズンブラ（北欧神話の雌牛）",
+          "url": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%82%A6%E3%83%89%E3%83%A0%E3%83%A9",
+          "note": "ja.wikipedia.org（search_web 查证）"
+        },
+        {
+          "title": "ガンダム公式：アウドムラ（機動戦士Ζガンダム）",
+          "url": "https://gundam-official.com/mecha/ak28n3ex3gtz2ncub1aw814n",
+          "note": "gundam-official.com（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0046",
+      "jp": "ゴーギマイラ",
+      "reading": "ごーぎまいら",
+      "zh_recommended": "豪奇美拉",
+      "zh_alt": [
+        "戈奇美拉"
+      ],
+      "zh_forbidden": [],
+      "category": "cameo",
+      "origin_work": "『FF2 / FF5』（原名ゴーキマイラ）",
+      "era_year": "1988",
+      "sample_refs": [
+        "DB:Enemies:164:name"
+      ],
+      "note": "清浊音变体。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0047",
+      "jp": "鈴村ソルジャー",
+      "reading": "すずむらそるじゃー",
+      "zh_recommended": "铃村战士",
+      "zh_alt": [
+        "铃村神罗战士"
+      ],
+      "zh_forbidden": [],
+      "category": "class",
+      "origin_work": "鈴村健一×FF7CC",
+      "era_year": "2007",
+      "sample_refs": [
+        "DB:Classes:1:name"
+      ],
+      "note": "真职业。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "atwiki：ザックス・フェア「いらっしゃいませー！」（CCFF7 / 鈴村健一）",
+          "url": "https://w.atwiki.jp/aniwotawiki/pages/919.html",
+          "note": "atwiki.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0048",
+      "jp": "ツンデレ魔導士",
+      "reading": "つんでれまどうし",
+      "zh_recommended": "傲娇魔导师",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "class",
+      "origin_work": "『らき☆すた』柊かがみ",
+      "era_year": "2007",
+      "sample_refs": [
+        "DB:Classes:2:name"
+      ],
+      "note": "镜职业。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0049",
+      "jp": "どんだけ神官",
+      "reading": "どんだけしんかん",
+      "zh_recommended": "至于嘛神官",
+      "zh_alt": [],
+      "zh_forbidden": [
+        "何等神官"
+      ],
+      "category": "class",
+      "origin_work": "IKKO×柊つかさ",
+      "era_year": "2007",
+      "sample_refs": [
+        "DB:Classes:3:name"
+      ],
+      "note": "司职业。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0050",
+      "jp": "つるぺたガンナー",
+      "reading": "つるぺたがんなー",
+      "zh_recommended": "贫乳枪手",
+      "zh_alt": [
+        "平胸枪手"
+      ],
+      "zh_forbidden": [],
+      "category": "class",
+      "origin_work": "『らき☆すた』岩崎みなみ",
+      "era_year": "2007",
+      "sample_refs": [
+        "DB:Classes:4:name"
+      ],
+      "note": "枪道修行后转职。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0051",
+      "jp": "巨乳騎士",
+      "reading": "きょにゅうきし",
+      "zh_recommended": "巨乳骑士",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "class",
+      "origin_work": "『らき☆すた』高良みゆき",
+      "era_year": "2007",
+      "sample_refs": [
+        "DB:Classes:5:name"
+      ],
+      "note": "美幸职业。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0052",
+      "jp": "つるぺた狩人",
+      "reading": "つるぺたかりうど",
+      "zh_recommended": "贫乳猎人",
+      "zh_alt": [
+        "平胸猎人"
+      ],
+      "zh_forbidden": [],
+      "category": "class",
+      "origin_work": "『らき☆すた』岩崎みなみ",
+      "era_year": "2007",
+      "sample_refs": [
+        "DB:Classes:6:name"
+      ],
+      "note": "南初期职业。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0053",
+      "jp": "ミニマムヒーラー",
+      "reading": "みにまむひーらー",
+      "zh_recommended": "迷你治疗师",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "class",
+      "origin_work": "『らき☆すた』小早川ゆたか",
+      "era_year": "2007",
+      "sample_refs": [
+        "DB:Classes:7:name"
+      ],
+      "note": "优职业。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0054",
+      "jp": "萌えオタシーフ",
+      "reading": "もえおたしーふ",
+      "zh_recommended": "萌宅盗贼",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "class",
+      "origin_work": "『らき☆すた』泉こなた",
+      "era_year": "2007",
+      "sample_refs": [
+        "DB:Classes:8:name"
+      ],
+      "note": "此方职业。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0055",
+      "jp": "女装",
+      "reading": "じょそう",
+      "zh_recommended": "女装",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "class",
+      "origin_work": "『LSUD』Map151",
+      "era_year": "2008",
+      "sample_refs": [
+        "DB:Classes:9:name"
+      ],
+      "note": "明日香专用职业。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0056",
+      "jp": "アザディスタン",
+      "reading": "あざでぃすたん",
+      "zh_recommended": "阿扎迪斯坦",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "location",
+      "origin_work": "『機動戦士ガンダム00』",
+      "era_year": "2007",
+      "sample_refs": [
+        "MAPINFO:5:name"
+      ],
+      "note": "起始村。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0057",
+      "jp": "マージーサイド",
+      "reading": "まーじーさいど",
+      "zh_recommended": "默西赛德",
+      "zh_alt": [
+        "玛吉赛德"
+      ],
+      "zh_forbidden": [],
+      "category": "location",
+      "origin_work": "英国利物浦一带地名（Merseyside）",
+      "era_year": null,
+      "sample_refs": [
+        "MAPINFO:15:name"
+      ],
+      "note": "疑似单纯借用英国地名呼应《JOJO》英国镇。",
+      "confidence": "partial",
+      "sources": [
+        {
+          "title": "Wikipedia：マージーサイド（Merseyside）",
+          "url": "https://ja.wikipedia.org/wiki/%E3%83%9E%E3%83%BC%E3%82%B8%E3%83%BC%E3%82%B5%E3%82%A4%E3%83%89",
+          "note": "ja.wikipedia.org（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0058",
+      "jp": "ウインドナイツロット",
+      "reading": "ういんどないつろっと",
+      "zh_recommended": "风骑士镇",
+      "zh_alt": [
+        "风骑士镇",
+        "温德奈茨罗特"
+      ],
+      "zh_forbidden": [],
+      "category": "location",
+      "origin_work": "『ジョジョの奇妙な冒険』第1部",
+      "era_year": "1987",
+      "sample_refs": [
+        "MAPINFO:45:name"
+      ],
+      "note": "骑士修行镇。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "ジョジョ第1部：77の輝輪（リング）解説",
+          "url": "https://jojolar.com/77ring/",
+          "note": "jojolar.com（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0059",
+      "jp": "カオスの神殿",
+      "reading": "かおすのしんでん",
+      "zh_recommended": "混沌神殿",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "location",
+      "origin_work": "『FF』系列等",
+      "era_year": "1987",
+      "sample_refs": [
+        "MAPINFO:51:name"
+      ],
+      "note": "超长多分支迷宫。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0060",
+      "jp": "サウスタウン",
+      "reading": "さうすたうん",
+      "zh_recommended": "南镇",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "location",
+      "origin_work": "SNK『龍虎の拳』『餓狼伝説』",
+      "era_year": "1992",
+      "sample_refs": [
+        "MAPINFO:72:name"
+      ],
+      "note": "霸王翔吼拳梗出处。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0061",
+      "jp": "ハッテンタウン",
+      "reading": "はってんたうん",
+      "zh_recommended": "发展镇",
+      "zh_alt": [
+        "哈顿镇"
+      ],
+      "zh_forbidden": [
+        "发展场镇"
+      ],
+      "category": "location",
+      "origin_work": "『くそみそテクニック』",
+      "era_year": "2007",
+      "sample_refs": [
+        "MAPINFO:80:name"
+      ],
+      "note": "阿部高和居住城镇。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "Wikipedia：くそみそテクニック（山川純一・阿部高和）",
+          "url": "https://ja.wikipedia.org/wiki/%E3%81%8F%E3%81%9D%E3%81%BF%E3%81%9D%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF",
+          "note": "ja.wikipedia.org（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0062",
+      "jp": "チュンの塔",
+      "reading": "ちゅんのとう",
+      "zh_recommended": "阿纯之塔",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "location",
+      "origin_work": "PS2『陵桜学園 桜藤祭』",
+      "era_year": "2008",
+      "sample_refs": [
+        "MAPINFO:136:name"
+      ],
+      "note": "配乐用 OVA 托鲁阿卡之塔。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "ニコニコ大百科：チュン（らき☆すた）",
+          "url": "https://dic.nicovideo.jp/a/%E3%83%81%E3%83%A5%E3%83%B3%28%E3%82%89%E3%81%8D%E2%98%86%E3%81%99%E3%81%9F%29",
+          "note": "dic.nicovideo.jp（CV：今野宏美）"
+        },
+        {
+          "title": "Wikipedia：らき☆すたOVA OST（トルアーカ 〜塔〜等）",
+          "url": "https://ja.wikipedia.org/wiki/%E3%82%89%E3%81%8D%E2%98%86%E3%81%99%E3%81%9F%E3%81%AE%E3%83%87%E3%82%A3%E3%82%B9%E3%82%B3%E3%82%B0%E3%83%A9%E3%83%95%E3%82%A3",
+          "note": "ja.wikipedia.org（2008年9月 OVA 原声带）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0063",
+      "jp": "リルガミン",
+      "reading": "りるがみん",
+      "zh_recommended": "利尔加明",
+      "zh_alt": [
+        "里尔加明"
+      ],
+      "zh_forbidden": [],
+      "category": "location",
+      "origin_work": "『Wizardry 1』",
+      "era_year": "1981",
+      "sample_refs": [
+        "MAPINFO:144:name"
+      ],
+      "note": "巫术主城。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "ウィザードリィ用語（カント寺院・おおっとどくばり等）",
+          "url": "https://www.1999.co.jp/eng/blog/1209042",
+          "note": "1999.co.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0064",
+      "jp": "カント寺院",
+      "reading": "かんとじいん",
+      "zh_recommended": "坎特寺院",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "location",
+      "origin_work": "『Wizardry 1』",
+      "era_year": "1981",
+      "sample_refs": [
+        "MAPINFO:222:name"
+      ],
+      "note": "复活可能变灰/失踪。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "ウィザードリィ用語（カント寺院・おおっとどくばり等）",
+          "url": "https://www.1999.co.jp/eng/blog/1209042",
+          "note": "1999.co.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0065",
+      "jp": "ボルタック商店",
+      "reading": "ぼるたっくしょうてん",
+      "zh_recommended": "波尔塔克商店",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "location",
+      "origin_work": "『Wizardry 1』",
+      "era_year": "1981",
+      "sample_refs": [
+        "Map223:E001:P0:C0000"
+      ],
+      "note": "反讽「合理价格」。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "ウィザードリィ用語（カント寺院・おおっとどくばり等）",
+          "url": "https://www.1999.co.jp/eng/blog/1209042",
+          "note": "1999.co.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0066",
+      "jp": "狂王の試練場",
+      "reading": "きょうおうのしれんじょう",
+      "zh_recommended": "狂王试炼场",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "location",
+      "origin_work": "『Wizardry 1』",
+      "era_year": "1981",
+      "sample_refs": [
+        "MAPINFO:225:name"
+      ],
+      "note": "巫术1副标题。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "ウィザードリィ用語（カント寺院・おおっとどくばり等）",
+          "url": "https://www.1999.co.jp/eng/blog/1209042",
+          "note": "1999.co.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0067",
+      "jp": "77のリング",
+      "reading": "ななじゅうななのりんぐ",
+      "zh_recommended": "77之环",
+      "zh_alt": [
+        "77之辉轮"
+      ],
+      "zh_forbidden": [],
+      "category": "location",
+      "origin_work": "『ジョジョ』第1部",
+      "era_year": "1987",
+      "sample_refs": [
+        "MAPINFO:166:name"
+      ],
+      "note": "77人死斗试炼地。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "ジョジョ第1部：77の輝輪（リング）解説",
+          "url": "https://jojolar.com/77ring/",
+          "note": "jojolar.com（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0068",
+      "jp": "長坂",
+      "reading": "ながさか",
+      "zh_recommended": "长坂坡",
+      "zh_alt": [
+        "长坂"
+      ],
+      "zh_forbidden": [],
+      "category": "location",
+      "origin_work": "『三国志演義』",
+      "era_year": null,
+      "sample_refs": [
+        "MAPINFO:206:name"
+      ],
+      "note": "张飞守桥。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0069",
+      "jp": "陵桜学園 / 桜藤祭 / 糟日部",
+      "reading": "りょうおうがくえん / おうとうさい / かすかべ",
+      "zh_recommended": "陵樱学园 / 樱藤祭 / 糟日部",
+      "zh_alt": [],
+      "zh_forbidden": [
+        "凌樱",
+        "春日部(勿改糟日部)"
+      ],
+      "category": "location",
+      "origin_work": "『らき☆すた』",
+      "era_year": "2004",
+      "sample_refs": [
+        "Map019:E001:P0:C0000",
+        "Map019:E001:P0:C0023",
+        "Map019:E001:P0:C0070"
+      ],
+      "note": "糟日部系原作刻意异写。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "Wikipedia：らき☆すた 〜陵桜学園 桜藤祭〜",
+          "url": "https://ja.wikipedia.org/wiki/%E3%82%89%E3%81%8D%E2%98%86%E3%81%99%E3%81%9F_%E3%80%9C%E9%99%B5%E6%A1%9C%E5%AD%A6%E5%9C%92_%E6%A1%9C%E8%97%A4%E7%A5%AD%E3%80%9C",
+          "note": "ja.wikipedia.org（2008年1月发售 PS2 游戏）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0070",
+      "jp": "ティーク",
+      "reading": "てぃーく",
+      "zh_recommended": "提克",
+      "zh_alt": [
+        "Teek"
+      ],
+      "zh_forbidden": [
+        "金币",
+        "G"
+      ],
+      "category": "term",
+      "origin_work": "PS2『らき☆すた 〜陵桜学園 桜藤祭〜』",
+      "era_year": "2008",
+      "sample_refs": [
+        "SYS:term:gold"
+      ],
+      "note": "官方货币单位（1日元=100提克）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0071",
+      "jp": "クラスアビリティ",
+      "reading": "くらすあびりてぃ",
+      "zh_recommended": "职业能力",
+      "zh_alt": [],
+      "zh_forbidden": [
+        "职业技能"
+      ],
+      "category": "term",
+      "origin_work": "PS2『らき☆すた 〜陵桜学園 桜藤祭〜』",
+      "era_year": "2008",
+      "sample_refs": [
+        "SYS:term:skill"
+      ],
+      "note": "DB 系统技能栏。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0072",
+      "jp": "Ｔ５",
+      "reading": "てぃーご",
+      "zh_recommended": "T5",
+      "zh_alt": [
+        "T5综合征"
+      ],
+      "zh_forbidden": [
+        "T5病毒"
+      ],
+      "category": "state",
+      "origin_work": "ニコニコ動画『らき☆すた』タグ",
+      "era_year": "2007",
+      "sample_refs": [
+        "DB:States:20:name",
+        "SYS:element:18"
+      ],
+      "note": "「つかさ症候群末期症状」。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "ニコニコ動画 タグ：T5（つかさ症候群末期症状）",
+          "url": "https://www.nicovideo.jp/tag/%E3%83%90%E3%83%AB%E3%82%B5%E3%83%9F%E3%82%B3%E9%85%A2%20%E3%81%A4%E3%81%8B%E3%81%95%E5%A5%BD%E3%81%8D%E3%81%AF%E5%84%AA%E7%A7%80%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA",
+          "note": "nicovideo.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0073",
+      "jp": "パルマフィオキーナ",
+      "reading": "ぱるまふぃおきーな",
+      "zh_recommended": "掌中枪",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "『機動戦士ガンダムSEED DESTINY』",
+      "era_year": "2005",
+      "sample_refs": [
+        "DB:Skills:86:name"
+      ],
+      "note": "意大利语「掌之枪」。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "wikiwiki：パルマフィオキーナ（デスティニーガンダム）",
+          "url": "https://wikiwiki.jp/nicoura/%E3%83%91%E3%83%AB%E3%83%9E%E3%83%95%E3%82%A3%E3%82%AA%E3%82%AD%E3%83%BC%E3%83%8A",
+          "note": "wikiwiki.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0074",
+      "jp": "ソリドゥスフルゴール",
+      "reading": "そりどぅすふるごーる",
+      "zh_recommended": "隔绝光",
+      "zh_alt": [
+        "索利杜斯光盾"
+      ],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "『機動戦士ガンダムSEED DESTINY』",
+      "era_year": "2005",
+      "sample_refs": [
+        "DB:Skills:80:name"
+      ],
+      "note": "命运高达光束盾。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0075",
+      "jp": "人間賛歌",
+      "reading": "にんげんさんか",
+      "zh_recommended": "人类赞歌",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "『ジョジョ』第1部",
+      "era_year": "1987",
+      "sample_refs": [
+        "DB:Skills:79:name"
+      ],
+      "note": "勇气之赞歌。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "ジョジョ第1部：77の輝輪（リング）解説",
+          "url": "https://jojolar.com/77ring/",
+          "note": "jojolar.com（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0076",
+      "jp": "山吹色の波紋疾走",
+      "reading": "やまぶきいろのおーばーどらいぶ",
+      "zh_recommended": "山吹色波纹疾走",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "『ジョジョ』第1部",
+      "era_year": "1987",
+      "sample_refs": [
+        "DB:Skills:82:name"
+      ],
+      "note": "乔纳森招牌技。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "ジョジョ第1部：77の輝輪（リング）解説",
+          "url": "https://jojolar.com/77ring/",
+          "note": "jojolar.com（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0077",
+      "jp": "ワイルドショット",
+      "reading": "わいるどしょっと",
+      "zh_recommended": "狂野射击",
+      "zh_alt": [
+        "狂野射击（龙塔罗斯梗）"
+      ],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "『仮面ライダー電王』",
+      "era_year": "2007",
+      "sample_refs": [
+        "DB:Skills:85:name",
+        "DB:Skills:85:message1"
+      ],
+      "note": "确认为龙塔罗斯名句（CV铃村健一）。 原备选/说明记作「狂野射击（龙塔罗斯梗）」。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "atwiki：ザックス・フェア「いらっしゃいませー！」（CCFF7 / 鈴村健一）",
+          "url": "https://w.atwiki.jp/aniwotawiki/pages/919.html",
+          "note": "atwiki.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0078",
+      "jp": "太鼓鳴る雲",
+      "reading": "たいこなるくも",
+      "zh_recommended": "雷鼓鸣云",
+      "zh_alt": [
+        "鼓鸣之云"
+      ],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "柊かがみ キャラソン",
+      "era_year": "2007",
+      "sample_refs": [
+        "DB:Skills:99:name"
+      ],
+      "note": "《ケンカ予報の時間だよ》歌词。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0079",
+      "jp": "しすたー・うぉーず",
+      "reading": "しすたーうぉーず",
+      "zh_recommended": "姐妹大战",
+      "zh_alt": [
+        "姐妹战争"
+      ],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "柊つかさ キャラソン",
+      "era_year": "2007",
+      "sample_refs": [
+        "DB:Skills:247:name"
+      ],
+      "note": "姐妹合体技。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "歌ネット：しすたー・うぉーず（柊つかさ）",
+          "url": "https://www.uta-net.com/song/69567/",
+          "note": "uta-net.com（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0080",
+      "jp": "鷹宮神通力",
+      "reading": "たかみやじんつうりき",
+      "zh_recommended": "鹰宫神通力",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "『らき☆すた』鷹宮神社",
+      "era_year": "2007",
+      "sample_refs": [
+        "DB:Skills:101:name"
+      ],
+      "note": "作者原创组合。",
+      "confidence": "partial",
+      "sources": [
+        {
+          "title": "角川『らき☆すた』公式ページ（鷹宮神社）",
+          "url": "https://group.kadokawa.co.jp/sustainability/project/animetourism.html",
+          "note": "kadokawa.co.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0081",
+      "jp": "アンライヴァルド",
+      "reading": "あんらいゔぁるど",
+      "zh_recommended": "无双壁垒",
+      "zh_alt": [
+        "无敌架势"
+      ],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "PS2『陵桜学園 桜藤祭』",
+      "era_year": "2008",
+      "sample_refs": [
+        "DB:Skills:111:name",
+        "DB:States:25:name"
+      ],
+      "note": "States:25 误拼アンラインヴァルド。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0082",
+      "jp": "シーケンシャル・マジック",
+      "reading": "しーけんしゃるまじっく",
+      "zh_recommended": "连续魔法",
+      "zh_alt": [
+        "序列魔法"
+      ],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "PS2『陵桜学園 桜藤祭』",
+      "era_year": "2008",
+      "sample_refs": [
+        "DB:Skills:94:name"
+      ],
+      "note": "镜 LSU 技。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0083",
+      "jp": "みwiki",
+      "reading": "みうぃき",
+      "zh_recommended": "美wiki",
+      "zh_alt": [
+        "美幸百科",
+        "美Wiki"
+      ],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "『らき☆すた』ファン愛称",
+      "era_year": "2007",
+      "sample_refs": [
+        "DB:Skills:112:name"
+      ],
+      "note": "美幸豆知识 Buff。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0084",
+      "jp": "どこでも体育館",
+      "reading": "どこでもたいいくかん",
+      "zh_recommended": "任意体育馆",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": null,
+      "era_year": null,
+      "sample_refs": [
+        "DB:Skills:114:name"
+      ],
+      "note": "【待查】似捏他任意门原创。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "needs_check",
+      "sources": []
+    },
+    {
+      "id": "GL-0085",
+      "jp": "スターライトブレイカー",
+      "reading": "すたーらいとぶれいかー",
+      "zh_recommended": "星光爆裂",
+      "zh_alt": [
+        "SLB",
+        "星光爆裂炮"
+      ],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "『魔法少女リリカルなのは』",
+      "era_year": "2004",
+      "sample_refs": [
+        "DB:Skills:116:name"
+      ],
+      "note": "「全力全坏」。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "ニコニコ大百科：スターライトブレイカー（魔法少女リリカルなのは）",
+          "url": "https://dic.nicovideo.jp/a/%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%88%E3%83%96%E3%83%AC%E3%82%A4%E3%82%AB%E3%83%BC"
+        }
+      ]
+    },
+    {
+      "id": "GL-0086",
+      "jp": "ライオットザンバー",
+      "reading": "らいおっとざんばー",
+      "zh_recommended": "雷刃圣剑",
+      "zh_alt": [
+        "Riot Zanber",
+        "雷霆圣刃"
+      ],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "『魔法少女リリカルなのは』",
+      "era_year": "2005",
+      "sample_refs": [
+        "DB:Skills:260:name"
+      ],
+      "note": "菲特巴尔迪修斩剑模式。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "魔法少女リリカルなのは バルディッシュ・アサルト（ザンバーフォーム）公式",
+          "url": "https://www.nanoha.com/archive2/chara/cha_711.html",
+          "note": "nanoha.com（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0087",
+      "jp": "ここにある彼方",
+      "reading": "ここにあるかなた",
+      "zh_recommended": "此处的彼方",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "『らき☆すた』第22話",
+      "era_year": "2007",
+      "sample_refs": [
+        "DB:Skills:126:name"
+      ],
+      "note": "双关亡母彼方。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "らき☆すた 第22話「ここにある彼方」感想・記録",
+          "url": "https://yuuutuna.seesaa.net/article/54498518.html",
+          "note": "seesaa.net（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0088",
+      "jp": "爆裂疾風弾",
+      "reading": "ばくれつしっぷうだん",
+      "zh_recommended": "爆裂疾风弹",
+      "zh_alt": [
+        "毁灭的爆裂疾风弹"
+      ],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "『遊☆戯☆王』",
+      "era_year": "1998",
+      "sample_refs": [
+        "DB:Skills:146:name"
+      ],
+      "note": "青眼白龙绝招。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0089",
+      "jp": "caramelldansen",
+      "reading": "きゃらめるだんせん",
+      "zh_recommended": "caramelldansen",
+      "zh_alt": [
+        "Umauma",
+        "caramelldansen（焦糖舞）"
+      ],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "Caramell",
+      "era_year": "2008",
+      "sample_refs": [
+        "DB:Skills:182:name"
+      ],
+      "note": "无视魔反。 原备选/说明记作「caramelldansen（焦糖舞）」。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "Wikipedia：キャラメルダンセン（ウッーウッーウマウマ）",
+          "url": "https://ja.wikipedia.org/wiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%A1%E3%83%AB%E3%83%80%E3%83%B3%E3%82%BB%E3%83%B3",
+          "note": "ja.wikipedia.org（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0090",
+      "jp": "寝逃げでリセット！",
+      "reading": "ねにげでりせっと",
+      "zh_recommended": "睡遁重置！",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "柊つかさ キャラソン",
+      "era_year": "2007",
+      "sample_refs": [
+        "DB:Skills:183:name"
+      ],
+      "note": "解除单体能力下降。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "HMV：らき☆すた キャラクターソング Vol.003 柊つかさ『寝・逃・げでリセット！』",
+          "url": "https://www.hmv.co.jp/artist_%E6%9F%8A%E3%81%A4%E3%81%8B%E3%81%95-Cv-%E7%A6%8F%E5%8E%9F%E9%A6%99%E7%B9%94_000000000429455/item_TV%E3%82%A2%E3%83%8B%E3%83%A1%E3%80%8E%E3%82%89%E3%81%8D%E2%98%86%E3%81%99%E3%81%9F%E3%80%8F%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E3%82%BD%E3%83%B3%E3%82%B0-Vol-003-%E6%9F%8A%E3%81%A4%E3%81%8B%E3%81%95_2582531",
+          "note": "hmv.co.jp（2007年9月5日发售）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0091",
+      "jp": "アトゴフンダケ",
+      "reading": "あとごふんだけ",
+      "zh_recommended": "再睡五分钟",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "『らき☆すた』第11話",
+      "era_year": "2007",
+      "sample_refs": [
+        "DB:Skills:184:name"
+      ],
+      "note": "睡眠＋沉默。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "らき☆すた第11話セリフ記録（あと5分だけー。ホントニー）",
+          "url": "https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q1129378766",
+          "note": "yahoo.co.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0092",
+      "jp": "バルサミコ酢",
+      "reading": "ばるさみこす",
+      "zh_recommended": "巴萨米克醋",
+      "zh_alt": [
+        "意大利黑醋"
+      ],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "『らき☆すた』第5話",
+      "era_year": "2007",
+      "sample_refs": [
+        "DB:Skills:185:name"
+      ],
+      "note": "施加 T5 状态。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "ニコニコ大百科：バルサミコ酢（らき☆すた第5話）",
+          "url": "https://dic.nicovideo.jp/a/%E3%83%90%E3%83%AB%E3%82%B5%E3%83%9F%E3%82%B3%E9%85%A2",
+          "note": "dic.nicovideo.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0093",
+      "jp": "劣化ウラン",
+      "reading": "れっかうらん",
+      "zh_recommended": "贫铀",
+      "zh_alt": [
+        "贫化铀"
+      ],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "『らき☆すた』第5話",
+      "era_year": "2007",
+      "sample_refs": [
+        "DB:Skills:186:name"
+      ],
+      "note": "与死亡绯红Ⅱ联动×2。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "らき☆すた第5話セリフ記録（劣化ウラン）",
+          "url": "http://danceofeternity.blog76.fc2.com/blog-entry-424.html",
+          "note": "fc2.com（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0094",
+      "jp": "イレイサー99 / 00100",
+      "reading": "いれいさー99",
+      "zh_recommended": "消除器99 / 00100",
+      "zh_alt": [],
+      "zh_forbidden": [
+        "橡皮擦99",
+        "橡皮擦00100"
+      ],
+      "category": "skill",
+      "origin_work": "『魔界塔士Sa・Ga』",
+      "era_year": "1989",
+      "sample_refs": [
+        "DB:Skills:206:name",
+        "DB:Skills:265:name"
+      ],
+      "note": "00100 版疑似恶搞改名。",
+      "confidence": "partial",
+      "sources": [
+        {
+          "title": "wikiwiki：イレイサー99（魔界塔士Sa・Ga）",
+          "url": "https://wikiwiki.jp/sagadic/%E3%80%90%E3%82%A4%E3%83%AC%E3%82%A4%E3%82%B5%E3%83%BC99%E3%80%91",
+          "note": "wikiwiki.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0095",
+      "jp": "ティルトウェイト",
+      "reading": "てぃるとうぇいと",
+      "zh_recommended": "蒂尔特韦特",
+      "zh_alt": [
+        "蒂尔特威特"
+      ],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "『Wizardry 1』",
+      "era_year": "1981",
+      "sample_refs": [
+        "DB:Skills:212:name"
+      ],
+      "note": "最强核爆咒文。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0096",
+      "jp": "マッスルリベンジャー",
+      "reading": "まっするりべんじゃー",
+      "zh_recommended": "肌肉复仇者",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "『キン肉マン』",
+      "era_year": "1984",
+      "sample_refs": [
+        "DB:Skills:211:name"
+      ],
+      "note": "飞翔队大招。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "東映アニメーション：アノアロの杖 / 盗人ジョージ（キン肉マン王位争奪編）",
+          "url": "https://lineup.toei-anim.co.jp/ja/tv/kinniku_soudatsu/episode/3/",
+          "note": "toei-anim.co.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0097",
+      "jp": "最強トンガリコーン",
+      "reading": "さいきょうとんがりこーん",
+      "zh_recommended": "最强尖角脆",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "ガチムチレスリング / JAM Project空耳",
+      "era_year": "2007",
+      "sample_refs": [
+        "DB:Skills:216:name"
+      ],
+      "note": "双重经典空耳。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "Wikipedia：本格的 ガチムチパンツレスリング（最強とんがりコーン空耳）",
+          "url": "https://ja.wikipedia.org/wiki/%E3%83%93%E3%83%AA%E3%83%BC%E3%83%BB%E3%83%98%E3%83%AA%E3%83%B3%E3%83%88%E3%83%B3",
+          "note": "ja.wikipedia.org（search_web 查证）"
+        },
+        {
+          "title": "ニコニコ大百科：史上空前最強トンガリコーン（JAM Project SKILL 空耳）",
+          "url": "https://dic.nicovideo.jp/a/%E5%8F%B2%E4%B8%8A%E7%A9%BA%E5%89%8D%E6%9C%80%E5%BC%B7%E3%83%88%E3%83%B3%E3%82%AC%E3%83%AA%E3%82%B3%E3%83%BC%E3%83%B3",
+          "note": "dic.nicovideo.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0098",
+      "jp": "メタミドホス",
+      "reading": "めたみどほす",
+      "zh_recommended": "甲胺磷",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "2008年冷凍ギョウザ事件",
+      "era_year": "2008",
+      "sample_refs": [
+        "DB:Skills:198:name"
+      ],
+      "note": "时事梗。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0099",
+      "jp": "メラミン",
+      "reading": "めらみん",
+      "zh_recommended": "三聚氰胺",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "2008年粉ミルク汚染事件",
+      "era_year": "2008",
+      "sample_refs": [
+        "DB:Skills:221:name"
+      ],
+      "note": "时事梗。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0100",
+      "jp": "中華キャノン",
+      "reading": "ちゅうかきゃのん",
+      "zh_recommended": "中华加农炮",
+      "zh_alt": [
+        "中华加农"
+      ],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "侍魂『先行者』",
+      "era_year": "2000",
+      "sample_refs": [
+        "DB:Skills:220:name"
+      ],
+      "note": "股间光炮梗。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0101",
+      "jp": "アカバン",
+      "reading": "あかばん",
+      "zh_recommended": "封号",
+      "zh_alt": [
+        "垢BAN",
+        "封号（Account Ban）"
+      ],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "MMORPG / 2ch",
+      "era_year": "2000s",
+      "sample_refs": [
+        "DB:Skills:224:name"
+      ],
+      "note": "GM武器。 原备选/说明记作「封号（Account Ban）」。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0102",
+      "jp": "エターナルフォースブリザード",
+      "reading": "えたーなるふぉーすぶりざーど",
+      "zh_recommended": "永恒原力暴风雪",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "2ch 中二技",
+      "era_year": "2006",
+      "sample_refs": [
+        "DB:Skills:264:name"
+      ],
+      "note": "「相手は死ぬ」。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "ニコニコ大百科：エターナルフォースブリザード",
+          "url": "https://dic.nicovideo.jp/a/%E7%9B%B8%E6%89%8B%E3%81%AF%E6%AD%BB%E3%81%AC",
+          "note": "dic.nicovideo.jp（2006年5月 2ch）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0103",
+      "jp": "撃槌ミヨルニヨル",
+      "reading": "げきついみよるによる",
+      "zh_recommended": "击槌妙尔尼约尔",
+      "zh_alt": [
+        "击锤妙尔尼约尔"
+      ],
+      "zh_forbidden": [],
+      "category": "skill",
+      "origin_work": "『からくりサーカス』",
+      "era_year": "1997",
+      "sample_refs": [
+        "DB:Skills:190:name"
+      ],
+      "note": "标准为ミョルニル，本作多一ヨ且大写。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "からくりサーカス：ミヨルニヨルのおっさん言及ブログ",
+          "url": "https://news23vip.livedoor.blog/lite/archives/1498075/comments/78/?p=7",
+          "note": "livedoor.blog（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0104",
+      "jp": "デュートリオン",
+      "reading": "でゅーとりおん",
+      "zh_recommended": "氘核能量剂",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "item",
+      "origin_work": "『SEED DESTINY』",
+      "era_year": "2004",
+      "sample_refs": [
+        "DB:Items:4:name"
+      ],
+      "note": "MP回复药。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0105",
+      "jp": "スモークチーズ",
+      "reading": "すもーくちーず",
+      "zh_recommended": "烟熏奶酪",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "item",
+      "origin_work": "『にょろーん☆ちゅるやさん』",
+      "era_year": "2007",
+      "sample_refs": [
+        "DB:Items:39:name"
+      ],
+      "note": "说明「にょろーん」。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "ニコニコ大百科：にょろーん☆ちゅるやさん（スモークチーズ）",
+          "url": "https://dic.nicovideo.jp/a/%E3%82%B9%E3%83%A2%E3%83%BC%E3%82%AF%E3%83%81%E3%83%BC%E3%82%BA",
+          "note": "dic.nicovideo.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0106",
+      "jp": "ミートボール",
+      "reading": "みーとぼーる",
+      "zh_recommended": "肉丸子",
+      "zh_alt": [
+        "肉丸"
+      ],
+      "zh_forbidden": [],
+      "category": "item",
+      "origin_work": "『らき☆すた』日下部みさお",
+      "era_year": "2007",
+      "sample_refs": [
+        "DB:Items:38:name"
+      ],
+      "note": "诱捕猫又道具。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "atwiki：日下部みさお（「ヴぁ」「ミートボール」「3秒ルール」）",
+          "url": "https://w.atwiki.jp/aniwotawiki/pages/12989.html",
+          "note": "atwiki.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0107",
+      "jp": "古青江",
+      "reading": "こあおえ",
+      "zh_recommended": "古青江",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "weapon",
+      "origin_work": "『Summer Days』桂言葉",
+      "era_year": "2006",
+      "sample_refs": [
+        "DB:Items:36:name",
+        "DB:Weapons:8:name"
+      ],
+      "note": "桂家宝刀。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "atwiki：桂言葉の愛刀「古青江」（Summer Days）",
+          "url": "https://w.atwiki.jp/nicorpg/pages/518.html",
+          "note": "atwiki.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0108",
+      "jp": "アイスソード",
+      "reading": "あいすそーど",
+      "zh_recommended": "冰之剑",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "weapon",
+      "origin_work": "『ロマサガ1』",
+      "era_year": "1992",
+      "sample_refs": [
+        "DB:Weapons:6:name"
+      ],
+      "note": "「梦寐以求的冰之剑」。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "atwiki：ねんがんのアイスソード（ロマンシング サ・ガ）",
+          "url": "https://w.atwiki.jp/aniwotawiki/pages/12505.html",
+          "note": "atwiki.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0109",
+      "jp": "カシナート",
+      "reading": "かしなーと",
+      "zh_recommended": "卡西纳特",
+      "zh_alt": [
+        "卡西纳特之剑"
+      ],
+      "zh_forbidden": [],
+      "category": "weapon",
+      "origin_work": "『Wizardry 1』",
+      "era_year": "1981",
+      "sample_refs": [
+        "DB:Weapons:7:name"
+      ],
+      "note": "原型 Cuisinart 料理机。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0110",
+      "jp": "いかづちの杖",
+      "reading": "いかづちのつえ",
+      "zh_recommended": "雷电之杖",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "weapon",
+      "origin_work": "『ドラゴンクエストII』",
+      "era_year": "1987",
+      "sample_refs": [
+        "DB:Weapons:21:name"
+      ],
+      "note": "恶魔神官（あくましんかん）掉落梗。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0111",
+      "jp": "アロンダイト",
+      "reading": "あろんだいと",
+      "zh_recommended": "阿隆戴特",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "weapon",
+      "origin_work": "『SEED DESTINY』",
+      "era_year": "2005",
+      "sample_refs": [
+        "DB:Weapons:14:name"
+      ],
+      "note": "命运高达大剑。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0112",
+      "jp": "ラック＆プラック",
+      "reading": "らっくあんどぷらっく",
+      "zh_recommended": "幸运与勇气",
+      "zh_alt": [
+        "幸运与勇气（Luck & Pluck）"
+      ],
+      "zh_forbidden": [],
+      "category": "weapon",
+      "origin_work": "『ジョジョ』第1部",
+      "era_year": "1987",
+      "sample_refs": [
+        "DB:Weapons:17:name"
+      ],
+      "note": "布拉福德托付之剑。 原备选/说明记作「幸运与勇气（Luck & Pluck）」。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "ジョジョ第1部：77の輝輪（リング）解説",
+          "url": "https://jojolar.com/77ring/",
+          "note": "jojolar.com（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0113",
+      "jp": "ゴッドクラッシュ",
+      "reading": "ごっどくらっしゅ",
+      "zh_recommended": "神之碎击",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "weapon",
+      "origin_work": "『行け！ゴッドマン』",
+      "era_year": "1972",
+      "sample_refs": [
+        "DB:Weapons:25:name"
+      ],
+      "note": "易掉刺流星锤。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0114",
+      "jp": "蒼き歌姫の杖",
+      "reading": "あおきうたひめのつえ",
+      "zh_recommended": "苍蓝歌姬之杖",
+      "zh_alt": [
+        "大葱杖"
+      ],
+      "zh_forbidden": [],
+      "category": "weapon",
+      "origin_work": "初音ミク（ネギ）",
+      "era_year": "2007",
+      "sample_refs": [
+        "DB:Weapons:27:name"
+      ],
+      "note": "怎么看都是大葱。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "Wikipedia：みくみくにしてあげる♪【してやんよ】（2007 初音ミク）",
+          "url": "https://ja.wikipedia.org/wiki/%E3%81%BF%E3%81%8F%E3%81%BF%E3%81%8F%E3%81%AB%E3%81%97%E3%81%A6%E3%81%82%E3%81%92%E3%82%8B%E2%99%AA%E3%80%90%E3%81%97%E3%81%A6%E3%82%84%E3%82%93%E3%82%88%E3%80%91",
+          "note": "ja.wikipedia.org（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0115",
+      "jp": "デスクリムゾン / Ⅱ",
+      "reading": "ですくりむぞん",
+      "zh_recommended": "死亡绯红 / 死亡绯红Ⅱ",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "weapon",
+      "origin_work": "『デスクリムゾン』",
+      "era_year": "1996",
+      "sample_refs": [
+        "DB:Weapons:42:name",
+        "DB:Weapons:46:name"
+      ],
+      "note": "Ⅱ代对贫化铀敌人×2。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "Wikipedia：デスクリムゾン（エコールソフトウェア 1996）",
+          "url": "https://ja.wikipedia.org/wiki/%E3%83%87%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%A0%E3%82%BE%E3%83%B3",
+          "note": "ja.wikipedia.org（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0116",
+      "jp": "レバ剣",
+      "reading": "ればけん",
+      "zh_recommended": "莱瓦剑",
+      "zh_alt": [],
+      "zh_forbidden": [
+        "肝剑"
+      ],
+      "category": "weapon",
+      "origin_work": "『レーヴァテイン』略称",
+      "era_year": "2000s",
+      "sample_refs": [
+        "DB:Weapons:57:name"
+      ],
+      "note": "非正版雷瓦汀。 原备选/说明记作「肝剑（雷瓦剑）」。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "atwiki：レーヴァテイン（略称「レバ剣」）",
+          "url": "https://w.atwiki.jp/nicorpg/pages/371.html",
+          "note": "atwiki.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0117",
+      "jp": "ＶＰＳ装甲",
+      "reading": "ぶいぴーえすそうこう",
+      "zh_recommended": "VPS装甲",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "armor",
+      "origin_work": "『SEED DESTINY』",
+      "era_year": "2004",
+      "sample_refs": [
+        "DB:Armors:6:name"
+      ],
+      "note": "说明带（ｒｙ。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0118",
+      "jp": "御神体",
+      "reading": "ごしんたい",
+      "zh_recommended": "御神体",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "armor",
+      "origin_work": "2ch 永川勝浩AA（ﾄｪｪｪｲ）",
+      "era_year": "2008",
+      "sample_refs": [
+        "DB:Armors:46:name"
+      ],
+      "note": "说明「ﾄｪｪｪｲ」。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "wikiwiki：ﾄｪｪｪｲ（永川勝浩AA・2008年5月）",
+          "url": "https://wikiwiki.jp/livejupiter/%E3%83%88%E3%82%A7%E3%82%A7%E3%82%A7%E3%82%A7%E3%82%A4",
+          "note": "wikiwiki.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0119",
+      "jp": "スタープラチナ",
+      "reading": "すたーぷらちな",
+      "zh_recommended": "白金之星",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "armor",
+      "origin_work": "『ジョジョ』第3・6部",
+      "era_year": "1989",
+      "sample_refs": [
+        "DB:Armors:48:name"
+      ],
+      "note": "白蛇DISC梗；原文助词と→を误植。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0120",
+      "jp": "ヤタノカガミ",
+      "reading": "やたのかがみ",
+      "zh_recommended": "八咫镜",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "armor",
+      "origin_work": "『SEED DESTINY』",
+      "era_year": "2005",
+      "sample_refs": [
+        "DB:Armors:75:name"
+      ],
+      "note": "拂晓装甲改反魔法。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0121",
+      "jp": "Ａの称号",
+      "reading": "えーのしょうごう",
+      "zh_recommended": "A之称号",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "armor",
+      "origin_work": "『らき☆すた』（双关A罩杯）",
+      "era_year": "2007",
+      "sample_refs": [
+        "DB:Armors:85:name"
+      ],
+      "note": "传说中的少女A。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "Wikipedia：らき☆すた（泉こなた「伝説の少女A」）",
+          "url": "https://ja.wikipedia.org/wiki/%E3%82%89%E3%81%8D%E2%98%86%E3%81%99%E3%81%9F%E3%81%AE%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9",
+          "note": "ja.wikipedia.org（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0122",
+      "jp": "ＰＡＤ",
+      "reading": "ぱっど",
+      "zh_recommended": "胸垫",
+      "zh_alt": [
+        "胸垫（PAD）"
+      ],
+      "zh_forbidden": [],
+      "category": "armor",
+      "origin_work": "東方Project /『らき☆すた』",
+      "era_year": "2007",
+      "sample_refs": [
+        "DB:Armors:86:name"
+      ],
+      "note": "目标尺寸 C。 原备选/说明记作「胸垫（PAD）」。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0123",
+      "jp": "Ｅ-ＣＡＰ",
+      "reading": "いーきゃっぷ",
+      "zh_recommended": "E-CAP",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "armor",
+      "origin_work": "『機動戦士ガンダム』",
+      "era_year": "1979",
+      "sample_refs": [
+        "DB:Armors:92:name"
+      ],
+      "note": "能源弹匣。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "atwiki：E-CAP（機動戦士ガンダム 宇宙世紀）",
+          "url": "https://w.atwiki.jp/aniwotawiki/pages/4067.html",
+          "note": "atwiki.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0124",
+      "jp": "koolな指輪",
+      "reading": "くーるなゆびわ",
+      "zh_recommended": "kool戒指",
+      "zh_alt": [
+        "kool之戒"
+      ],
+      "zh_forbidden": [
+        "酷之戒"
+      ],
+      "category": "armor",
+      "origin_work": null,
+      "era_year": null,
+      "sample_refs": [
+        "DB:Armors:93:name"
+      ],
+      "note": "【待查】非 cool。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "needs_check",
+      "sources": []
+    },
+    {
+      "id": "GL-0125",
+      "jp": "Nice boat.",
+      "reading": "ないすぼーと",
+      "zh_recommended": "Nice boat.",
+      "zh_alt": [],
+      "zh_forbidden": [
+        "好船(正文不直译)"
+      ],
+      "category": "meme",
+      "origin_work": "『School Days』停播事件",
+      "era_year": "2007",
+      "sample_refs": [
+        "Map045:E014:P0:C0003",
+        "Map246:E010:P0:C0041"
+      ],
+      "note": "正文保持英文。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "ニコニコ大百科：Nice boat.（School Days 2007）",
+          "url": "https://dic.nicovideo.jp/a/nice%20boat.",
+          "note": "dic.nicovideo.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0126",
+      "jp": "sneg",
+      "reading": "それなんてえろげ",
+      "zh_recommended": "sneg",
+      "zh_alt": [
+        "这啥黄油剧情"
+      ],
+      "zh_forbidden": [],
+      "category": "meme",
+      "origin_work": "2ちゃんねる",
+      "era_year": "2000s",
+      "sample_refs": [
+        "Map029:E003:P1:C0051"
+      ],
+      "note": "「それなんてエロゲ？」缩写。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0127",
+      "jp": "ﾄｪｪｪｲ",
+      "reading": "とぇぇぇい",
+      "zh_recommended": "ﾄｪｪｪｲ",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "meme",
+      "origin_work": "2ch 永川勝浩AA",
+      "era_year": "2008",
+      "sample_refs": [
+        "DB:Skills:282:name",
+        "DB:Armors:46:description"
+      ],
+      "note": "保持半角。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "wikiwiki：ﾄｪｪｪｲ（永川勝浩AA・2008年5月）",
+          "url": "https://wikiwiki.jp/livejupiter/%E3%83%88%E3%82%A7%E3%82%A7%E3%82%A7%E3%82%A7%E3%82%A4",
+          "note": "wikiwiki.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0128",
+      "jp": "トルアーカの塔",
+      "reading": "とるあーかのとう",
+      "zh_recommended": "托鲁阿卡之塔",
+      "zh_alt": [],
+      "zh_forbidden": [
+        "德鲁阿加之塔"
+      ],
+      "category": "meme",
+      "origin_work": "『らき☆すた OVA』OST",
+      "era_year": "2008",
+      "sample_refs": [
+        "MAPINFO:136:name"
+      ],
+      "note": "官方恶搞名，非错字！",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "Wikipedia：らき☆すたOVA OST（トルアーカ 〜塔〜等）",
+          "url": "https://ja.wikipedia.org/wiki/%E3%82%89%E3%81%8D%E2%98%86%E3%81%99%E3%81%9F%E3%81%AE%E3%83%87%E3%82%A3%E3%82%B9%E3%82%B3%E3%82%B0%E3%83%A9%E3%83%95%E3%82%A3",
+          "note": "ja.wikipedia.org（2008年9月 OVA 原声带）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0129",
+      "jp": "ファイルナファタンジー",
+      "reading": "ふぁいるなふぁたんじー",
+      "zh_recommended": "文件幻想（ファイルナファタンジー）",
+      "zh_alt": [
+        "最中幻想"
+      ],
+      "zh_forbidden": [
+        "最终幻想"
+      ],
+      "category": "meme",
+      "origin_work": "『らき☆すた』OST",
+      "era_year": "2007",
+      "sample_refs": [
+        "MAPINFO:1:name"
+      ],
+      "note": "BGM官方恶搞名，非错字！",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0130",
+      "jp": "ぬわーーっっ！！",
+      "reading": "ぬわー",
+      "zh_recommended": "奴哇————！？",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "meme",
+      "origin_work": "『ドラゴンクエストV』パパス",
+      "era_year": "1992",
+      "sample_refs": [
+        "TR103:P0:C0020"
+      ],
+      "note": "帕帕斯断末魔。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "ニコニコ大百科：ぬわーーっっ!!（DQ5 パパス）",
+          "url": "https://dic.nicovideo.jp/a/%E3%81%AC%E3%82%8F%E3%83%BC%E3%83%BC%E3%81%A3%E3%81%A3%21%21",
+          "note": "dic.nicovideo.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0131",
+      "jp": "ウッーウッーウマウマ(ﾟ∀ﾟ)",
+      "reading": "うっーうっーうまうま",
+      "zh_recommended": "ウッーウッーウマウマ(ﾟ∀ﾟ)",
+      "zh_alt": [
+        "焦糖舞",
+        "Caramelldansen",
+        "ｳｯｰｳｯｰｳﾏｳﾏ(ﾟ∀ﾟ)"
+      ],
+      "zh_forbidden": [],
+      "category": "meme",
+      "origin_work": "Caramell / ニコニコ動画",
+      "era_year": "2008",
+      "sample_refs": [
+        "GRAPHIC:Animations/tukasaset.png"
+      ],
+      "note": "Botan 放大复核确认两个小「ッ」红蓝两组；保留颜文字。 已修正此前误写「马呜马呜」（ウマ 读 u-ma）；与技能 182/248 保持原梗一致，不再强行译为倒序空耳。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "Wikipedia：キャラメルダンセン（ウッーウッーウマウマ）",
+          "url": "https://ja.wikipedia.org/wiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%A1%E3%83%AB%E3%83%80%E3%83%B3%E3%82%BB%E3%83%B3",
+          "note": "ja.wikipedia.org（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0132",
+      "jp": "らき☆すけ",
+      "reading": "らきすけ",
+      "zh_recommended": "幸运☆色狼",
+      "zh_alt": [
+        "幸运☆色"
+      ],
+      "zh_forbidden": [
+        "幸运☆助"
+      ],
+      "category": "meme",
+      "origin_work": "『らき☆すた』×「ラッキースケベ」",
+      "era_year": "2008",
+      "sample_refs": [
+        "Map044:E014:P1:C0135",
+        "Map044:E014:P1:C0138",
+        "GRAPHIC:Pictures/lsuded22.png"
+      ],
+      "note": "非シン・アスカ合成词！Map044 镜直呼ラッキースケベ后颁此称号；2+☆+2 完美对称原图。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "【ニコニコ】RPGツクールで作ってみた まとめ Wiki* - Lucky Star Universe Destiny",
+          "url": "https://wikiwiki.jp/nico_tkool/Lucky%20Star%20Universe%20Destiny",
+          "note": "wikiwiki.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0133",
+      "jp": "覚えてていいよ",
+      "reading": "おぼえてていいよ",
+      "zh_recommended": "覚えてていいよ（记住就好）",
+      "zh_alt": [],
+      "zh_forbidden": [],
+      "category": "meta",
+      "origin_work": "KOTOKO 出道单曲",
+      "era_year": "2004",
+      "sample_refs": [
+        "GRAPHIC:Parallaxes/edroll.png"
+      ],
+      "note": "edroll.png 记载之本作片尾曲（2004-08-11）。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "Wikipedia：覚えてていいよ / DuDiDuWa＊lalala（KOTOKO 2004）",
+          "url": "https://ja.wikipedia.org/wiki/%E8%A6%9A%E3%81%88%E3%81%A6%E3%81%A6%E3%81%84%E3%81%84%E3%82%88/DuDiDuWa*lalala",
+          "note": "ja.wikipedia.org（2004年8月11日发售）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0134",
+      "jp": "ニコ厨",
+      "reading": "にこちゅう",
+      "zh_recommended": "N站厨（ニコ厨）",
+      "zh_alt": [
+        "Nico厨"
+      ],
+      "zh_forbidden": [],
+      "category": "meme",
+      "origin_work": "ニコニコ動画",
+      "era_year": "2007",
+      "sample_refs": [
+        "GRAPHIC:Parallaxes/edroll.png"
+      ],
+      "note": "edroll.png Special Thanks 对象，带爱好者自嘲意味。",
+      "confidence": "verified",
+      "sources": [
+        {
+          "title": "ニコニコ大百科：ニコ厨",
+          "url": "https://dic.nicovideo.jp/a/%E3%83%8B%E3%82%B3%E5%8E%A8",
+          "note": "dic.nicovideo.jp（search_web 查证）"
+        }
+      ]
+    },
+    {
+      "id": "GL-0135",
+      "jp": "ジェットストリームアタックアタック",
+      "reading": "じぇっとすとりーむあたっく",
+      "zh_recommended": "喷射气流攻击",
+      "zh_alt": [
+        "喷射气流攻击（重复词手滑）"
+      ],
+      "zh_forbidden": [
+        "喷射气流攻击攻击"
+      ],
+      "category": "typo",
+      "origin_work": "『機動戦士ガンダム』黑色三连星",
+      "era_year": "1979",
+      "sample_refs": [
+        "DB:Skills:235:name"
+      ],
+      "note": "对比 237 号单次「アタック」，疑为复制/手滑。 原备选/说明记作「喷射气流攻击（重复词手滑）」。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0136",
+      "jp": "アンラインヴァルド",
+      "reading": "あんらいんゔぁるど",
+      "zh_recommended": "无双壁垒",
+      "zh_alt": [
+        "无双壁垒（拼写修正）"
+      ],
+      "zh_forbidden": [
+        "安莱恩瓦尔德"
+      ],
+      "category": "typo",
+      "origin_work": "PS2『陵桜学園 桜藤祭』",
+      "era_year": "2008",
+      "sample_refs": [
+        "DB:States:25:name"
+      ],
+      "note": "多打一个「ン」，应为アンライヴァルド（Unrivaled）。 原备选/说明记作「无双壁垒（拼写修正）」。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0137",
+      "jp": "リフレくテスト",
+      "reading": "りふれくてすと",
+      "zh_recommended": "反射测试",
+      "zh_alt": [
+        "反射测试（平假名手滑）"
+      ],
+      "zh_forbidden": [],
+      "category": "typo",
+      "origin_work": "LSUD 原作测试敌怪",
+      "era_year": "2008",
+      "sample_refs": [
+        "DB:Enemies:175:name"
+      ],
+      "note": "平假名「く」未转片假名「ク」。 原备选/说明记作「反射测试（平假名手滑）」。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    },
+    {
+      "id": "GL-0138",
+      "jp": "吸血デイお",
+      "reading": "きゅうけつでぃお",
+      "zh_recommended": "吸血迪奥",
+      "zh_alt": [
+        "吸血迪奥（误变换）"
+      ],
+      "zh_forbidden": [],
+      "category": "typo",
+      "origin_work": "『ジョジョの奇妙な冒険』DIO",
+      "era_year": "2008",
+      "sample_refs": [
+        "DB:Skills:279:name"
+      ],
+      "note": "应为「吸血ディオ」，输入法误变换。 原备选/说明记作「吸血迪奥（误变换）」。 依据本地解包 Data/*.rvdata / lsud説明書.txt 一手核查，无外部网页出处（原误引作者博客首页）。",
+      "confidence": "partial",
+      "sources": []
+    }
+  ]
+}

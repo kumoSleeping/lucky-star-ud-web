@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "lang": "zh-CN",
+  "scope": "Map158 (ボスの屋敷別ルート4 / Boss公馆别路线4，P3 宝箱)",
+  "entries": {
+    "Map158:E009:P0:C0009": {
+      "zh": [
+        "获得了圣灵药！"
+      ],
+      "status": "draft"
+    }
+  }
+}

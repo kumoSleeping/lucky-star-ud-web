@@ -1,0 +1,34 @@
+{
+  "version": "1.0.0",
+  "lang": "zh-CN",
+  "scope": "Map053 (高原への道2 / 通往高原之路2)",
+  "entries": {
+    "Map053:E004:P0:C0000": {
+      "zh": [
+        "锁着了。"
+      ],
+      "status": "draft"
+    },
+    "Map053:E006:P0:C0009": {
+      "zh": [
+        "获得了强力伤药！"
+      ],
+      "status": "draft",
+      "notes": "对齐 DB:Items:2:name。"
+    },
+    "Map053:E007:P0:C0009": {
+      "zh": [
+        "获得了超级氘核能量剂！"
+      ],
+      "status": "draft",
+      "notes": "对齐 DB:Items:23:name。"
+    },
+    "Map053:E008:P0:C0009": {
+      "zh": [
+        "获得了紫水晶！"
+      ],
+      "status": "draft",
+      "notes": "对齐 DB:Items:28:name。"
+    }
+  }
+}

@@ -1,0 +1,2065 @@
+{
+  "version": "1.0.0",
+  "lang": "zh-CN",
+  "scope": "common_events.json (130) + troops.json (116) + scripts_strings.json 玩家可见文本（Vocab 44 + 自定义脚本 9 + Main 可选 1）",
+  "do_not_translate": [
+    {
+      "id": "SCRIPT:95:L48",
+      "script_name": "連係スキル",
+      "literal": "\"AVG_LEVEL|平均レベル\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:95:L49",
+      "script_name": "連係スキル",
+      "literal": "\"(?:MAX_)?LEVEL|(?:最[大高])?レベル\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:95:L54",
+      "script_name": "連係スキル",
+      "literal": "\"ATTACK_ELEMENT|攻撃属性\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:95:L55",
+      "script_name": "連係スキル",
+      "literal": "\"STATE|ステート\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:95:L68",
+      "script_name": "連係スキル",
+      "literal": "'OVER|UNDER|以上|以下'",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:97:L162",
+      "script_name": "プラグイン式ダメージ特殊効果用",
+      "literal": "\"ＭＰダメージ\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:97:L166",
+      "script_name": "プラグイン式ダメージ特殊効果用",
+      "literal": "\"ダメージ吸収\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:98:L37",
+      "script_name": "一時的に能力値が上下するスキル",
+      "literal": "\"攻撃力変化\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:98:L42",
+      "script_name": "一時的に能力値が上下するスキル",
+      "literal": "\"防御力変化\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:98:L47",
+      "script_name": "一時的に能力値が上下するスキル",
+      "literal": "\"敏捷性変化\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:98:L52",
+      "script_name": "一時的に能力値が上下するスキル",
+      "literal": "\"精神力変化\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:98:L265",
+      "script_name": "一時的に能力値が上下するスキル",
+      "literal": "\"攻撃力変化\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:98:L266",
+      "script_name": "一時的に能力値が上下するスキル",
+      "literal": "\"防御力変化\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:98:L267",
+      "script_name": "一時的に能力値が上下するスキル",
+      "literal": "\"敏捷性変化\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:98:L268",
+      "script_name": "一時的に能力値が上下するスキル",
+      "literal": "\"精神力変化\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:99:L22",
+      "script_name": "弱点属性設定",
+      "literal": "\"弱属性\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:99:L41",
+      "script_name": "弱点属性設定",
+      "literal": "\"弱属性\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:99:L71",
+      "script_name": "弱点属性設定",
+      "literal": "\"弱属性\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:99:L76",
+      "script_name": "弱点属性設定",
+      "literal": "\"弱属性\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:99:L100",
+      "script_name": "弱点属性設定",
+      "literal": "\"弱属性\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:100:L28",
+      "script_name": "魔法反射ステート＆装備",
+      "literal": "\"魔法反射\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:100:L46",
+      "script_name": "魔法反射ステート＆装備",
+      "literal": "\"魔法反射\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:100:L51",
+      "script_name": "魔法反射ステート＆装備",
+      "literal": "\"魔反射無視\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:100:L107",
+      "script_name": "魔法反射ステート＆装備",
+      "literal": "\"魔法反射\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:100:L120",
+      "script_name": "魔法反射ステート＆装備",
+      "literal": "\"魔法反射\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:100:L135",
+      "script_name": "魔法反射ステート＆装備",
+      "literal": "\"魔反射無視\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:100:L147",
+      "script_name": "魔法反射ステート＆装備",
+      "literal": "\"魔法反射\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:100:L148",
+      "script_name": "魔法反射ステート＆装備",
+      "literal": "\"魔反射無視\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:101:L13",
+      "script_name": "ものまねスキル",
+      "literal": "\"ものまね\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:101:L40",
+      "script_name": "ものまねスキル",
+      "literal": "\"ものまね\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:101:L49",
+      "script_name": "ものまねスキル",
+      "literal": "\"ものまね\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:102:L13",
+      "script_name": "敵キャラの複数回行動",
+      "literal": "\"行動回数\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:102:L45",
+      "script_name": "敵キャラの複数回行動",
+      "literal": "\"行動回数\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:104:L20",
+      "script_name": "武器属性依存ダメージ ",
+      "literal": "\"武器属性依存\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:104:L27",
+      "script_name": "武器属性依存ダメージ ",
+      "literal": "\"武器属性含有\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:104:L55",
+      "script_name": "武器属性依存ダメージ ",
+      "literal": "\"武器属性依存\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:104:L57",
+      "script_name": "武器属性依存ダメージ ",
+      "literal": "\"武器属性含有\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:105:L83",
+      "script_name": "カウンター",
+      "literal": "\"物理\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    },
+    {
+      "id": "SCRIPT:105:L85",
+      "script_name": "カウンター",
+      "literal": "\"魔法\"",
+      "reason": "DO NOT TRANSLATE（内部 @note 标签/正则关键字，翻译会破坏战斗与技能脚本逻辑）"
+    }
+  ],
+  "entries": {
+    "CE003:C0002": {
+      "zh": [
+        "乘船期间无法调整编队！",
+        "这是系统设定！"
+      ],
+      "status": "reviewed",
+      "notes": "原作者打破第四面墙的经典吐槽「仕様です！」。"
+    },
+    "CE005:C0003": {
+      "zh": [
+        "\\>真 全能力上升了！\\.\\.\\^"
+      ],
+      "status": "reviewed"
+    },
+    "CE006:C0003": {
+      "zh": [
+        "\\>此方的防御力上升了！",
+        "\\>此方对所有属性的耐性提升了！\\.\\.\\^"
+      ],
+      "status": "reviewed"
+    },
+    "CE007:C0003": {
+      "zh": [
+        "\\>全员的异常状态解除了！\\.\\.\\^"
+      ],
+      "status": "reviewed"
+    },
+    "CE010:C0002": {
+      "zh": [
+        "\\>此方的攻击力上升了！",
+        "\\>此方的敏捷性上升了！",
+        "\\>此方的防御力下降了！",
+        "\\.\\.\\^"
+      ],
+      "status": "reviewed"
+    },
+    "CE012:C0000": {
+      "zh": [
+        "谁呀！"
+      ],
+      "status": "reviewed",
+      "notes": "original_typo：原作误作「誰だッ！1」（疑似松开 Shift 误按 1）。"
+    },
+    "CE012:C0002": {
+      "zh": [
+        "切，先退回去重整一下吧……"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0001": {
+      "zh": [
+        "我来劝说她，大家请先",
+        "退后吧。"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0009": {
+      "zh": [
+        "美、美幸同学！卸掉装备太危险了啊！"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0011": {
+      "zh": [
+        "没关系的。"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0014": {
+      "zh": [
+        "…………。"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0020": {
+      "zh": [
+        "小幸！？"
+      ],
+      "status": "reviewed",
+      "notes": "原工程误用 sin384x192-2 idx 7 贴图作为柊镜立绘；此处称呼美幸昵称「小幸（ゆきちゃん）」。"
+    },
+    "CE013:C0022": {
+      "zh": [
+        "……没关系的。"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0025": {
+      "zh": [
+        "真由小姐，方便聊几句吗？"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0027": {
+      "zh": [
+        "…………。"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0029": {
+      "zh": [
+        "现在，真由小姐的哥哥正处于危险之中。",
+        "能请您帮我们救救他吗？"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0032": {
+      "zh": [
+        "…………！！"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0035": {
+      "zh": [
+        "不要。哥哥要和真由待在一起。"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0037": {
+      "zh": [
+        "……真是没办法。"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0039": {
+      "zh": [
+        "美、美幸同学！？你想做什么呀！"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0041": {
+      "zh": [
+        "大家请先退后。"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0047": {
+      "zh": [
+        "！！"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0049": {
+      "zh": [
+        "一个人……很寂寞吧？"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0051": {
+      "zh": [
+        "…………。"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0053": {
+      "zh": [
+        "是不想让真先生把你忘掉吗？"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0055": {
+      "zh": [
+        "……嗯。"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0057": {
+      "zh": [
+        "没关系的。真先生他",
+        "绝不会忘记你的哦。"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0060": {
+      "zh": [
+        "我也看到了和真由小姐的回忆。",
+        "感情真好呢。"
+      ],
+      "status": "reviewed",
+      "notes": "已按原文「私もマユさんとの思い出を見ました。仲がよろしかったんですね。」逐字修正，删除此前误加的「不，和你哥哥的」。说话人为美幸，对象为真由。"
+    },
+    "CE013:C0063": {
+      "zh": [
+        "嗯……\\.\\.我最喜欢哥哥了……",
+        "本来还想……\\.再和他一起玩、一起说",
+        "好多好多话的……"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0067": {
+      "zh": [
+        "可是却只有真由一个人死掉了……\\.\\.",
+        "好寂寞，而且总觉得好冷……"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0070": {
+      "zh": [
+        "这么想着的时候，忽然就能动了……\\.眼前",
+        "站着哥哥，还有各位大姐姐们……"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0073": {
+      "zh": [
+        "所以你才呼唤了真先生，对吗？"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0075": {
+      "zh": [
+        "嗯……\\.\\.我其实明白的，自己已经死了，",
+        "哥哥还活着。真由的声音已经",
+        "传不到他耳边了……"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0079": {
+      "zh": [
+        "可是一看到哥哥的身影……\\.\\.就忍不住……"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0081": {
+      "zh": [
+        "那个居然真的是幽灵啊……"
+      ],
+      "status": "reviewed",
+      "notes": "原工程误用 sin384x192-2 idx 7 作为柊镜立绘。"
+    },
+    "CE013:C0083": {
+      "zh": [
+        "对不起……\\.\\.给大家添麻烦了，对不起……"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0085": {
+      "zh": [
+        "都怪我叫了他，哥哥才会被什么东西",
+        "给附身了……"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0088": {
+      "zh": [
+        "没关系的。我们一定会想办法救他的。"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0090": {
+      "zh": [
+        "嗯……\\.拜托你们了……"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0092": {
+      "zh": [
+        "那个啊，我们想继续往里走，",
+        "但真这家伙好像闹别扭了……",
+        "真由能不能帮我们跟他说两句？"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0096": {
+      "zh": [
+        "我知道了。我也来帮忙。"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0098": {
+      "zh": [
+        "哦哦！太好了～！"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0101": {
+      "zh": [
+        "……已经不觉得冷了吗？"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0103": {
+      "zh": [
+        "嗯，觉得非常暖和。"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0105": {
+      "zh": [
+        "这样啊。太好了呢。"
+      ],
+      "status": "reviewed"
+    },
+    "CE013:C0107": {
+      "zh": [
+        "那么，待会儿见……"
+      ],
+      "status": "reviewed"
+    },
+    "CE019:C0006": {
+      "zh": [
+        "与镜交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE019:C0008": {
+      "zh": [
+        "好好休息着啊？剩下的交给我！"
+      ],
+      "status": "reviewed"
+    },
+    "CE019:C0024": {
+      "zh": [
+        "与此方交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE019:C0026": {
+      "zh": [
+        "包在我身上吧——！！"
+      ],
+      "status": "reviewed"
+    },
+    "CE019:C0042": {
+      "zh": [
+        "与美幸交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE019:C0044": {
+      "zh": [
+        "请退后！这里交给我来上！"
+      ],
+      "status": "reviewed"
+    },
+    "CE019:C0060": {
+      "zh": [
+        "与司交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE019:C0062": {
+      "zh": [
+        "没关系！我会好好掩护大家的！"
+      ],
+      "status": "reviewed"
+    },
+    "CE019:C0078": {
+      "zh": [
+        "与南交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE019:C0080": {
+      "zh": [
+        "剩下的请交给我……！"
+      ],
+      "status": "reviewed"
+    },
+    "CE019:C0096": {
+      "zh": [
+        "与优交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE019:C0098": {
+      "zh": [
+        "没关系，我也会加油的！"
+      ],
+      "status": "reviewed"
+    },
+    "CE020:C0006": {
+      "zh": [
+        "与真交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE020:C0008": {
+      "zh": [
+        "别勉强自己啊！剩下的交给我！"
+      ],
+      "status": "reviewed"
+    },
+    "CE020:C0024": {
+      "zh": [
+        "与此方交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE020:C0026": {
+      "zh": [
+        "包在我身上吧——！！"
+      ],
+      "status": "reviewed"
+    },
+    "CE020:C0042": {
+      "zh": [
+        "与美幸交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE020:C0044": {
+      "zh": [
+        "请退后！这里交给我来上！"
+      ],
+      "status": "reviewed"
+    },
+    "CE020:C0060": {
+      "zh": [
+        "与司交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE020:C0062": {
+      "zh": [
+        "没关系！我会好好掩护大家的！"
+      ],
+      "status": "reviewed"
+    },
+    "CE020:C0078": {
+      "zh": [
+        "与南交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE020:C0080": {
+      "zh": [
+        "剩下的请交给我……！"
+      ],
+      "status": "reviewed"
+    },
+    "CE020:C0096": {
+      "zh": [
+        "与优交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE020:C0098": {
+      "zh": [
+        "我、我会加油的！！"
+      ],
+      "status": "reviewed"
+    },
+    "CE021:C0006": {
+      "zh": [
+        "与真交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE021:C0008": {
+      "zh": [
+        "真・飞鸟！出击！"
+      ],
+      "status": "reviewed",
+      "notes": "捏他《高达》出击台词格式「〇〇、行きます！」。"
+    },
+    "CE021:C0024": {
+      "zh": [
+        "与镜交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE021:C0026": {
+      "zh": [
+        "剩下的交给我！"
+      ],
+      "status": "reviewed"
+    },
+    "CE021:C0042": {
+      "zh": [
+        "与美幸交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE021:C0044": {
+      "zh": [
+        "请退后！这里交给我来上！"
+      ],
+      "status": "reviewed"
+    },
+    "CE021:C0060": {
+      "zh": [
+        "与司交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE021:C0062": {
+      "zh": [
+        "没关系！我会好好掩护大家的！"
+      ],
+      "status": "reviewed"
+    },
+    "CE021:C0078": {
+      "zh": [
+        "与南交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE021:C0080": {
+      "zh": [
+        "剩下的请交给我……！"
+      ],
+      "status": "reviewed"
+    },
+    "CE021:C0096": {
+      "zh": [
+        "与优交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE021:C0098": {
+      "zh": [
+        "我、我会加油的！！"
+      ],
+      "status": "reviewed"
+    },
+    "CE022:C0006": {
+      "zh": [
+        "与真交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE022:C0008": {
+      "zh": [
+        "真・飞鸟！出击！"
+      ],
+      "status": "reviewed",
+      "notes": "捏他《高达》出击台词格式「〇〇、行きます！」。"
+    },
+    "CE022:C0024": {
+      "zh": [
+        "与镜交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE022:C0026": {
+      "zh": [
+        "剩下的交给我！"
+      ],
+      "status": "reviewed"
+    },
+    "CE022:C0042": {
+      "zh": [
+        "与此方交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE022:C0044": {
+      "zh": [
+        "包在我身上吧——！！"
+      ],
+      "status": "reviewed"
+    },
+    "CE022:C0060": {
+      "zh": [
+        "与司交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE022:C0062": {
+      "zh": [
+        "没关系！我会好好掩护大家的！"
+      ],
+      "status": "reviewed"
+    },
+    "CE022:C0078": {
+      "zh": [
+        "与南交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE022:C0080": {
+      "zh": [
+        "剩下的请交给我……！"
+      ],
+      "status": "reviewed"
+    },
+    "CE022:C0096": {
+      "zh": [
+        "与优交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE022:C0098": {
+      "zh": [
+        "我、我会加油的！！"
+      ],
+      "status": "reviewed"
+    },
+    "CE023:C0006": {
+      "zh": [
+        "与真交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE023:C0008": {
+      "zh": [
+        "别勉强自己啊！剩下的由我来解决！"
+      ],
+      "status": "reviewed"
+    },
+    "CE023:C0024": {
+      "zh": [
+        "与镜交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE023:C0026": {
+      "zh": [
+        "剩下的交给我！"
+      ],
+      "status": "reviewed"
+    },
+    "CE023:C0042": {
+      "zh": [
+        "与此方交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE023:C0044": {
+      "zh": [
+        "包在我身上吧——！！"
+      ],
+      "status": "reviewed"
+    },
+    "CE023:C0060": {
+      "zh": [
+        "与美幸交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE023:C0062": {
+      "zh": [
+        "请退后！这里交给我来上！"
+      ],
+      "status": "reviewed"
+    },
+    "CE023:C0078": {
+      "zh": [
+        "与南交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE023:C0080": {
+      "zh": [
+        "剩下的请交给我……！"
+      ],
+      "status": "reviewed"
+    },
+    "CE023:C0096": {
+      "zh": [
+        "与优交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE023:C0098": {
+      "zh": [
+        "我、我会加油的！！"
+      ],
+      "status": "reviewed"
+    },
+    "CE024:C0006": {
+      "zh": [
+        "与真交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE024:C0008": {
+      "zh": [
+        "真・飞鸟！出击！"
+      ],
+      "status": "reviewed",
+      "notes": "捏他《高达》出击台词格式「〇〇、行きます！」。"
+    },
+    "CE024:C0024": {
+      "zh": [
+        "与镜交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE024:C0026": {
+      "zh": [
+        "剩下的交给我！"
+      ],
+      "status": "reviewed"
+    },
+    "CE024:C0042": {
+      "zh": [
+        "与此方交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE024:C0044": {
+      "zh": [
+        "包在我身上吧——！！"
+      ],
+      "status": "reviewed"
+    },
+    "CE024:C0060": {
+      "zh": [
+        "与美幸交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE024:C0062": {
+      "zh": [
+        "请退后！这里交给我来上！"
+      ],
+      "status": "reviewed"
+    },
+    "CE024:C0078": {
+      "zh": [
+        "与司交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE024:C0080": {
+      "zh": [
+        "没关系！我会好好掩护大家的！"
+      ],
+      "status": "reviewed"
+    },
+    "CE024:C0096": {
+      "zh": [
+        "与优交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE024:C0098": {
+      "zh": [
+        "剩下的交给我！这次换我来帮大家！"
+      ],
+      "status": "reviewed"
+    },
+    "CE025:C0006": {
+      "zh": [
+        "与真交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE025:C0008": {
+      "zh": [
+        "剩下的交给我！你就放心一直休息吧！"
+      ],
+      "status": "reviewed"
+    },
+    "CE025:C0024": {
+      "zh": [
+        "与镜交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE025:C0026": {
+      "zh": [
+        "剩下的交给我！"
+      ],
+      "status": "reviewed"
+    },
+    "CE025:C0042": {
+      "zh": [
+        "与此方交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE025:C0044": {
+      "zh": [
+        "小优你就好好休息吧！"
+      ],
+      "status": "reviewed"
+    },
+    "CE025:C0060": {
+      "zh": [
+        "与美幸交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE025:C0062": {
+      "zh": [
+        "请退后！这里交给我来上！"
+      ],
+      "status": "reviewed"
+    },
+    "CE025:C0078": {
+      "zh": [
+        "与司交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE025:C0080": {
+      "zh": [
+        "没关系！包在姐姐身上～！"
+      ],
+      "status": "reviewed"
+    },
+    "CE025:C0096": {
+      "zh": [
+        "与南交换",
+        "下一个"
+      ],
+      "status": "reviewed"
+    },
+    "CE025:C0098": {
+      "zh": [
+        "欺负小优的人……绝不原谅……！"
+      ],
+      "status": "reviewed"
+    },
+    "TR029:P0:C0000": {
+      "zh": [
+        "怎么啦！你们几个就这点本事吗！"
+      ],
+      "status": "reviewed",
+      "notes": "魔王关西腔。"
+    },
+    "TR029:P0:C0002": {
+      "zh": [
+        "就算你这么说，对面可是最终Boss啊……",
+        "而且外形还本能地让人发怵。"
+      ],
+      "status": "reviewed"
+    },
+    "TR029:P0:C0005": {
+      "zh": [
+        "哼……你小子，还藏着力量没使出来吧？"
+      ],
+      "status": "reviewed"
+    },
+    "TR029:P0:C0007": {
+      "zh": [
+        "我？要有那种东西我早就用上了！"
+      ],
+      "status": "reviewed"
+    },
+    "TR029:P0:C0009": {
+      "zh": [
+        "……不是指SEED吗？"
+      ],
+      "status": "reviewed"
+    },
+    "TR029:P0:C0011": {
+      "zh": [
+        "啊，原来那个东西叫这个名字啊。"
+      ],
+      "status": "reviewed"
+    },
+    "TR029:P0:C0013": {
+      "zh": [
+        "是有所保留？还是说……控制不住？"
+      ],
+      "status": "reviewed"
+    },
+    "TR029:P0:C0015": {
+      "zh": [
+        "可恶，虽然很不甘心，但你说得没错……"
+      ],
+      "status": "reviewed"
+    },
+    "TR029:P0:C0017": {
+      "zh": [
+        "可没工夫让你慢悠悠摆架势啦！"
+      ],
+      "status": "reviewed"
+    },
+    "TR029:P0:C0023": {
+      "zh": [
+        "呀啊！"
+      ],
+      "status": "reviewed",
+      "notes": "原工程误用 sinkagami4 贴图作为柊镜受击表情。"
+    },
+    "TR029:P0:C0025": {
+      "zh": [
+        "不愧是……真的很强呢……"
+      ],
+      "status": "reviewed"
+    },
+    "TR029:P0:C0028": {
+      "zh": [
+        "镜！美幸！你们没事吧！？"
+      ],
+      "status": "reviewed"
+    },
+    "TR029:P0:C0030": {
+      "zh": [
+        "嗯、嗯。勉强还行……"
+      ],
+      "status": "reviewed"
+    },
+    "TR029:P0:C0032": {
+      "zh": [
+        "可是再这样耗下去就越来越不利了！",
+        "得想个决定性的办法才行！"
+      ],
+      "status": "reviewed"
+    },
+    "TR029:P0:C0036": {
+      "zh": [
+        "怎么样？照这样下去，你和你的同伴",
+        "可都要完蛋了哦……？"
+      ],
+      "status": "reviewed"
+    },
+    "TR029:P0:C0039": {
+      "zh": [
+        "我绝不会让这种事发生！绝对不会！"
+      ],
+      "status": "reviewed"
+    },
+    "TR029:P0:C0047": {
+      "zh": [
+        "…………。"
+      ],
+      "status": "reviewed"
+    },
+    "TR029:P0:C0049": {
+      "zh": [
+        "真、真！难道说……？"
+      ],
+      "status": "reviewed"
+    },
+    "TR029:P0:C0051": {
+      "zh": [
+        "哦……终于驾驭住那股力量了吗。",
+        "接下来才是重头戏呢！"
+      ],
+      "status": "reviewed"
+    },
+    "TR029:P0:C0054": {
+      "zh": [
+        "…………！"
+      ],
+      "status": "reviewed"
+    },
+    "TR033:P0:C0000": {
+      "zh": [
+        "可恶……怎么接二连三没完没了！"
+      ],
+      "status": "reviewed"
+    },
+    "TR033:P0:C0003": {
+      "zh": [
+        "真！快闪开啊啊啊！"
+      ],
+      "status": "reviewed"
+    },
+    "TR033:P0:C0005": {
+      "zh": [
+        "怎么了，镜……"
+      ],
+      "status": "reviewed"
+    },
+    "TR033:P0:C0009": {
+      "zh": [
+        "看招！"
+      ],
+      "status": "reviewed"
+    },
+    "TR033:P0:C0012": {
+      "zh": [
+        "哇啊！？刚才那是什么啊！"
+      ],
+      "status": "reviewed"
+    },
+    "TR033:P0:C0014": {
+      "zh": [
+        "我都叫你快闪开了不是吗！"
+      ],
+      "status": "reviewed"
+    },
+    "TR033:P0:C0016": {
+      "zh": [
+        "什……刚才那是你干的吗！？"
+      ],
+      "status": "reviewed"
+    },
+    "TR033:P0:C0018": {
+      "zh": [
+        "虽然不太明白，但我好像做得到！",
+        "这样的话我也能一起战斗了！"
+      ],
+      "status": "reviewed"
+    },
+    "TR033:P0:C0021": {
+      "zh": [
+        "不是，我是真的完全搞不明白啊！"
+      ],
+      "status": "reviewed"
+    },
+    "TR033:P0:C0023": {
+      "zh": [
+        "少废话！你的背后由我来守护，",
+        "尽管放心吧！"
+      ],
+      "status": "reviewed"
+    },
+    "TR033:P0:C0026": {
+      "zh": [
+        "哇啊啊啊——！！！",
+        "拜托你别太勉强了啊！！！"
+      ],
+      "status": "reviewed"
+    },
+    "TR067:P0:C0000": {
+      "zh": [
+        "ＣＨＥＹＹＹ！！真难缠的啦！",
+        "稍微认真一点，好好收拾你们的啦！"
+      ],
+      "status": "reviewed",
+      "notes": "《JoJo》第二部钢线贝克（ワイアード・ベック）恶搞；保留原句「ズラ」乡音滑稽感与喊叫。"
+    },
+    "TR067:P0:C0011": {
+      "zh": [
+        "ＷＯＯＦＨＯＯＦＨＯＯＯ！！",
+        "抱紧你们～～～～～～～",
+        "给你们来个拥抱惩罚的啦——————！！"
+      ],
+      "status": "reviewed",
+      "notes": "原作台词「だきしめのお仕置きズラーッ！」。"
+    },
+    "TR082:P0:C0001": {
+      "zh": [
+        "总觉得打起来超级别扭啊！"
+      ],
+      "status": "reviewed"
+    },
+    "TR082:P0:C0003": {
+      "zh": [
+        "不如说我眼睛都不知道该往哪儿放了！"
+      ],
+      "status": "reviewed"
+    },
+    "TR082:P0:C0006": {
+      "zh": [
+        "……\\|嘿！"
+      ],
+      "status": "reviewed"
+    },
+    "TR082:P0:C0012": {
+      "zh": [
+        "呜哇啊啊啊啊！？\\.",
+        "我的眼睛！\\.我的眼睛啊～～～！！"
+      ],
+      "status": "reviewed",
+      "notes": "捏他《天空之城》穆斯卡名台词「目が！目がぁ〜！」。"
+    },
+    "TR083:P0:C0000": {
+      "zh": [
+        "可恶，到此为止了吗……"
+      ],
+      "status": "reviewed"
+    },
+    "TR083:P0:C0004": {
+      "zh": [
+        "盗贼乔治啊……",
+        "就由我这飞翔之神来借给你力量吧……"
+      ],
+      "status": "reviewed",
+      "notes": "《筋肉人》马里波萨（盗贼乔治）宿命设定梗。"
+    },
+    "TR083:P0:C0013": {
+      "zh": [
+        "诶诶诶诶诶诶诶诶诶诶诶诶！！？"
+      ],
+      "status": "reviewed"
+    },
+    "TR083:P0:C0015": {
+      "zh": [
+        "还有这种操作的吗———！！！"
+      ],
+      "status": "reviewed"
+    },
+    "TR098:P0:C0000": {
+      "zh": [
+        "总觉得冒出个“一看就是那种货色”的家伙了！"
+      ],
+      "status": "reviewed"
+    },
+    "TR098:P0:C0003": {
+      "zh": [
+        "巴鲁巴鲁巴鲁巴鲁！"
+      ],
+      "status": "reviewed",
+      "notes": "荒木飞吕彦漫画《巴欧来访者》拟声「バルバルバル」。"
+    },
+    "TR098:P0:C0005": {
+      "zh": [
+        "巴、巴鲁巴鲁巴鲁……\\.巴萨米克醋——！"
+      ],
+      "status": "reviewed",
+      "notes": "司将「バルバル」错接成《幸运星》第5话「バルサミコ酢」。"
+    },
+    "TR098:P0:C0007": {
+      "zh": [
+        "别跟着较劲啊！"
+      ],
+      "status": "reviewed"
+    },
+    "TR103:P0:C0000": {
+      "zh": [
+        "好华丽！！"
+      ],
+      "status": "reviewed",
+      "notes": "原词「ゴージャス！！」。"
+    },
+    "TR103:P0:C0002": {
+      "zh": [
+        "那、那个……已经走光了呢……"
+      ],
+      "status": "reviewed"
+    },
+    "TR103:P0:C0004": {
+      "zh": [
+        "哇啊，这个套路是！"
+      ],
+      "status": "reviewed"
+    },
+    "TR103:P0:C0008": {
+      "zh": [
+        "呼哈哈，接招吧！"
+      ],
+      "status": "reviewed"
+    },
+    "TR103:P0:C0011": {
+      "zh": [
+        "别以为每次都能这么轻松得逞啊——！"
+      ],
+      "status": "reviewed",
+      "notes": "捏他真・飞鸟名台词「いっつもそうやって…やれると思うな！」。"
+    },
+    "TR103:P0:C0013": {
+      "zh": [
+        "哦哦，躲开了！？"
+      ],
+      "status": "reviewed"
+    },
+    "TR103:P0:C0015": {
+      "zh": [
+        "再来一发啊啊啊啊！！"
+      ],
+      "status": "reviewed"
+    },
+    "TR103:P0:C0020": {
+      "zh": [
+        "唔哇—————！？"
+      ],
+      "status": "reviewed",
+      "notes": "疑似捏他《勇者斗恶龙5》帕帕斯名台词「ぬわーーっっ！！」（needs_check）。"
+    },
+    "TR103:P0:C0023": {
+      "zh": [
+        "……果然还是这种收尾啊。"
+      ],
+      "status": "reviewed"
+    },
+    "TR108:P0:C0000": {
+      "zh": [
+        "也没什么了不起的嘛。",
+        "差不多该认命了吧？"
+      ],
+      "status": "reviewed"
+    },
+    "TR108:P0:C0003": {
+      "zh": [
+        "您可真会开玩笑。",
+        "差不多该让您见识这股力量的真髓了。"
+      ],
+      "status": "reviewed"
+    },
+    "TR108:P0:C0013": {
+      "zh": [
+        "哦，模样倒是挺唬人，不知道实力如何呢？"
+      ],
+      "status": "reviewed"
+    },
+    "TR108:P0:C0015": {
+      "zh": [
+        "您要是太轻敌，可是会吃苦头的哦？",
+        "这东西可以说是力量的结晶……",
+        "毕竟里面当然也包含了神之力。"
+      ],
+      "status": "reviewed"
+    },
+    "TR109:P0:C0005": {
+      "zh": [
+        "真恢复了 500 点 HP！",
+        "真恢复了 15 点 MP！\\.\\."
+      ],
+      "status": "reviewed"
+    },
+    "TR109:P1:C0001": {
+      "zh": [
+        "虽然惊讶于你打破了防御力场，",
+        "但光凭那样是打不倒我的！"
+      ],
+      "status": "reviewed"
+    },
+    "TR109:P1:C0004": {
+      "zh": [
+        "谁管那种事啊！我只是把全部力量",
+        "都砸到你身上罢了！"
+      ],
+      "status": "reviewed"
+    },
+    "TR109:P1:C0007": {
+      "zh": [
+        "那我就让你尝尝地狱的滋味吧！"
+      ],
+      "status": "reviewed"
+    },
+    "TR109:P1:C0009": {
+      "zh": [
+        "明明你连什么是地狱都没见过！"
+      ],
+      "status": "reviewed"
+    },
+    "TR109:P2:C0000": {
+      "zh": [
+        "为什么……为什么倒不下！"
+      ],
+      "status": "reviewed"
+    },
+    "TR109:P2:C0002": {
+      "zh": [
+        "你大概永远不会明白吧！",
+        "支撑着我的力量究竟是什么！"
+      ],
+      "status": "reviewed"
+    },
+    "TR109:P2:C0005": {
+      "zh": [
+        "因为有想要守护的人……我绝不会倒下！"
+      ],
+      "status": "reviewed"
+    },
+    "TR114:P0:C0014": {
+      "zh": [
+        "又冒出新的来了！？"
+      ],
+      "status": "reviewed"
+    },
+    "TR114:P0:C0016": {
+      "zh": [
+        "这是吸收了「真」内心黑暗面的产物呢。",
+        "差不多算是斗争本能的集合体吧？"
+      ],
+      "status": "reviewed",
+      "notes": "原工程误用 sinkagami4 贴图作为柊镜立绘。"
+    },
+    "TR114:P0:C0019": {
+      "zh": [
+        "感受得到呢……愤怒、悲伤、罪恶感……",
+        "各种情绪都混杂在里面。"
+      ],
+      "status": "reviewed"
+    },
+    "TR114:P0:C0022": {
+      "zh": [
+        "打倒这个的话，小真也会醒过来吗？"
+      ],
+      "status": "reviewed"
+    },
+    "TR114:P0:C0024": {
+      "zh": [
+        "不知道……但只能上了！",
+        "要是继续被它束缚着，真这家伙可就没法前进了啊！"
+      ],
+      "status": "reviewed"
+    },
+    "TR114:P0:C0027": {
+      "zh": [
+        "就算用强硬手段也要把他揍醒！",
+        "我还有好多话没跟那家伙说完呢！"
+      ],
+      "status": "reviewed"
+    },
+    "TR115:P0:C0000": {
+      "zh": [
+        "诶？等、等下，干嘛袭击我们啊！？"
+      ],
+      "status": "reviewed"
+    },
+    "TR115:P0:C0002": {
+      "zh": [
+        "难道是被敌人操纵了不成！？"
+      ],
+      "status": "reviewed"
+    },
+    "TR115:P0:C0004": {
+      "zh": [
+        "真希望能想办法让她听我们说话……"
+      ],
+      "status": "reviewed"
+    },
+    "TR115:P0:C0006": {
+      "zh": [
+        "难、难道非打不可吗？"
+      ],
+      "status": "reviewed"
+    },
+    "TR115:P1:C0000": {
+      "zh": [
+        "……这样下去根本没完没了啊。"
+      ],
+      "status": "reviewed"
+    },
+    "TR115:P1:C0002": {
+      "zh": [
+        "话说回来，这真的是真由妹妹吗？"
+      ],
+      "status": "reviewed"
+    },
+    "TR115:P1:C0004": {
+      "zh": [
+        "还、还是不能跟她打啦～！"
+      ],
+      "status": "reviewed"
+    },
+    "TR115:P1:C0006": {
+      "zh": [
+        "司同学……"
+      ],
+      "status": "reviewed"
+    },
+    "TR115:P1:C0008": {
+      "zh": [
+        "有没有别的办法呢？"
+      ],
+      "status": "reviewed"
+    },
+    "TR115:P1:C0011": {
+      "zh": [
+        "……我明白了。我就用我的方式试试看吧。"
+      ],
+      "status": "reviewed"
+    },
+    "TR115:P1:C0013": {
+      "zh": [
+        "美幸？"
+      ],
+      "status": "reviewed"
+    },
+    "TR115:P1:C0015": {
+      "zh": [
+        "（……再确认一次「我能做到的事」",
+        "吧）"
+      ],
+      "status": "reviewed",
+      "notes": "呼应战斗指令「说服」（Skill 232）。"
+    },
+    "TR116:P0:C0000": {
+      "zh": [
+        "不可能……区区一个人类，",
+        "竟然能把我逼到这种地步……！"
+      ],
+      "status": "reviewed"
+    },
+    "TR116:P0:C0003": {
+      "zh": [
+        "别小看人类啊！那种没寄托任何感情的",
+        "浅薄力量，以为能一直行得通吗！"
+      ],
+      "status": "reviewed"
+    },
+    "TR116:P0:C0009": {
+      "zh": [
+        "掌中枪已可使用！"
+      ],
+      "status": "reviewed"
+    },
+    "TR116:P1:C0005": {
+      "zh": [
+        "真恢复了 500 点 HP！",
+        "真恢复了 15 点 MP！\\.\\."
+      ],
+      "status": "reviewed"
+    },
+    "TR116:P2:C0000": {
+      "zh": [
+        "怎么……怎么可能……！！",
+        "我明明被赐予了神之力才对！！"
+      ],
+      "status": "reviewed"
+    },
+    "TR116:P2:C0003": {
+      "zh": [
+        "别人施舍的力量很快就会生锈的！",
+        "人类可是能靠努力变强的！",
+        "那样换来的强大才不会轻易折断！"
+      ],
+      "status": "reviewed"
+    },
+    "TR116:P2:C0007": {
+      "zh": [
+        "好——真！用必杀技解决掉他吧！"
+      ],
+      "status": "reviewed"
+    },
+    "TR116:P2:C0009": {
+      "zh": [
+        "也请把我们的心意，一并托付在那只手掌上吧。"
+      ],
+      "status": "reviewed"
+    },
+    "TR116:P2:C0011": {
+      "zh": [
+        "上啊——————！！真！！"
+      ],
+      "status": "reviewed"
+    },
+    "TR116:P2:C0013": {
+      "zh": [
+        "这就结束了！"
+      ],
+      "status": "reviewed"
+    },
+    "TR119:P0:C0000": {
+      "zh": [
+        "这就是我本体的英俊脸庞！"
+      ],
+      "status": "reviewed",
+      "notes": "捏他《JoJo》第三部橡胶灵魂台词「これがおれの本体のハンサム顔だ！」。"
+    },
+    "TR119:P0:C0002": {
+      "zh": [
+        "这也太惨不忍睹了……！"
+      ],
+      "status": "reviewed",
+      "notes": "2ch/ニコニコ名吐槽句「これはひどい」。"
+    },
+    "TR119:P0:C0004": {
+      "zh": [
+        "…………。"
+      ],
+      "status": "reviewed"
+    },
+    "TR119:P0:C0006": {
+      "zh": [
+        "…………。"
+      ],
+      "status": "reviewed"
+    },
+    "TR119:P0:C0008": {
+      "zh": [
+        "…………。"
+      ],
+      "status": "reviewed"
+    },
+    "TR119:P0:C0010": {
+      "zh": [
+        "也是啊，确实没法直视呢。",
+        "这里只能由我顶上了吗……"
+      ],
+      "status": "reviewed"
+    },
+    "TR119:P0:C0013": {
+      "zh": [
+        "既要保护同伴，",
+        "又要保护贞操。",
+        "两边都必须兼顾，",
+        "这正是当主角的辛苦之处呢。"
+      ],
+      "status": "reviewed",
+      "notes": "捏他《JoJo》第五部布加拉提台词「任務は遂行する、部下も守る。両方やらなくっちゃあならないってのが幹部のつらいところだな」。"
+    },
+    "TR164:P0:C0000": {
+      "zh": [
+        "真强啊……年轻人。"
+      ],
+      "status": "reviewed",
+      "notes": "《JoJo》第一部黑骑士布拉福德（Bruford）。"
+    },
+    "TR164:P0:C0002": {
+      "zh": [
+        "氛围变了？"
+      ],
+      "status": "reviewed"
+    },
+    "TR164:P0:C0004": {
+      "zh": [
+        "表情……变得温和起来了呢。"
+      ],
+      "status": "reviewed"
+    },
+    "TR164:P0:C0006": {
+      "zh": [
+        "我在愤怒与哀伤的尽头堕落为吸血鬼。",
+        "然而能被你们击败，让我找回了骑士的荣耀，",
+        "得以作为人类死去。"
+      ],
+      "status": "reviewed"
+    },
+    "TR164:P0:C0010": {
+      "zh": [
+        "年轻的勇者啊。切勿沉溺于",
+        "由愤怒而生的爆发力。那会化作双刃剑，",
+        "反过来毁灭你自己。"
+      ],
+      "status": "reviewed"
+    },
+    "TR164:P0:C0014": {
+      "zh": [
+        "不要忘记荣耀。寄宿于高洁灵魂中的力量，",
+        "才是真正的最强之力。"
+      ],
+      "status": "reviewed"
+    },
+    "TR164:P0:C0017": {
+      "zh": [
+        "……嗯，那句话……我不会忘记的。"
+      ],
+      "status": "reviewed"
+    },
+    "TR164:P0:C0019": {
+      "zh": [
+        "勇者啊！带着它前往你的未来吧！"
+      ],
+      "status": "reviewed"
+    },
+    "TR164:P0:C0021": {
+      "zh": [
+        "“Luck”　愿你幸运！"
+      ],
+      "status": "reviewed",
+      "notes": "保留 JoJo 原典英文双关。"
+    },
+    "TR164:P0:C0023": {
+      "zh": [
+        "“Pluck”　愿你勇敢！"
+      ],
+      "status": "reviewed",
+      "notes": "保留 JoJo 原典英文双关。"
+    },
+    "TR164:P0:C0027": {
+      "zh": [
+        "获得了幸运与勇气！"
+      ],
+      "status": "reviewed"
+    },
+    "TR189:P0:C0000": {
+      "zh": [
+        "我来助阵了！"
+      ],
+      "status": "reviewed"
+    },
+    "TR189:P1:C0000": {
+      "zh": [
+        "我来助阵了！"
+      ],
+      "status": "reviewed"
+    },
+    "TR189:P2:C0000": {
+      "zh": [
+        "我来助阵了！"
+      ],
+      "status": "reviewed"
+    },
+    "TR189:P3:C0000": {
+      "zh": [
+        "我来助阵了！"
+      ],
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L11": {
+      "zh": "购买",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L12": {
+      "zh": "出售",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L13": {
+      "zh": "取消",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L14": {
+      "zh": "持有数量",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L17": {
+      "zh": "当前经验值",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L18": {
+      "zh": "距下一%s",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L21": {
+      "zh": "要保存到哪个存档？",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L22": {
+      "zh": "要读取哪个存档？",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L23": {
+      "zh": "存档",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L26": {
+      "zh": "%s一行",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L29": {
+      "zh": "%s 出现了！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L30": {
+      "zh": "%s 抢占了先机！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L31": {
+      "zh": "%s 遭到了偷袭！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L32": {
+      "zh": "%s 逃跑了！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L33": {
+      "zh": "但是没能逃掉！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L36": {
+      "zh": "%s 胜利了！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L37": {
+      "zh": "%s 战败了。",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L38": {
+      "zh": "获得了 %s 点经验值！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L39": {
+      "zh": "获得了 %s%s 金钱！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L40": {
+      "zh": "获得了%s！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L41": {
+      "zh": "%s %s升到了 %s！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L42": {
+      "zh": "学会了%s！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L45": {
+      "zh": "%s 发动攻击！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L46": {
+      "zh": "%s 正在防御。",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L47": {
+      "zh": "%s 逃跑了。",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L48": {
+      "zh": "%s 正在观望。",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L49": {
+      "zh": "%s 使用了%s！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L52": {
+      "zh": "会心一击！！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L53": {
+      "zh": "痛恨一击！！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L56": {
+      "zh": "%s 受到了 %s 点伤害！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L57": {
+      "zh": "%s %s减少了 %s！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L58": {
+      "zh": "%s %s被夺走了 %s！",
+      "status": "reviewed",
+      "notes": "严格保持原 sprintf 参数顺序：(对象, 属性, 数值)。"
+    },
+    "SCRIPT:2:L59": {
+      "zh": "%s 没有受到伤害！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L60": {
+      "zh": "失误！%s 没有受到伤害！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L61": {
+      "zh": "%s 闪开了攻击！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L62": {
+      "zh": "%s %s恢复了 %s！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L65": {
+      "zh": "对%s 造成了 %s 点伤害！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L66": {
+      "zh": "%s %s减少了 %s！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L67": {
+      "zh": "%s %s被夺走了 %s！",
+      "status": "reviewed",
+      "notes": "严格保持原 sprintf 参数顺序：(敌人, 属性, 数值)。"
+    },
+    "SCRIPT:2:L68": {
+      "zh": "无法对%s 造成伤害！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L69": {
+      "zh": "失误！无法对%s 造成伤害！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L70": {
+      "zh": "%s 闪开了攻击！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L71": {
+      "zh": "%s %s恢复了 %s！",
+      "status": "reviewed"
+    },
+    "SCRIPT:2:L74": {
+      "zh": "对%s 没有效果！",
+      "status": "reviewed"
+    },
+    "SCRIPT:98:L15": {
+      "zh": "%s %s上升了 %s！",
+      "status": "reviewed"
+    },
+    "SCRIPT:98:L16": {
+      "zh": "%s %s下降了 %s！",
+      "status": "reviewed"
+    },
+    "SCRIPT:98:L17": {
+      "zh": "使%s %s下降了 %s！",
+      "status": "reviewed"
+    },
+    "SCRIPT:100:L15": {
+      "zh": "魔法屏障反弹了魔法！",
+      "status": "reviewed"
+    },
+    "SCRIPT:105:L21": {
+      "zh": "%s 发动反击！",
+      "status": "reviewed"
+    },
+    "SCRIPT:106:L16": {
+      "zh": "%s 什么都没带！",
+      "status": "reviewed"
+    },
+    "SCRIPT:106:L18": {
+      "zh": "没能偷到！",
+      "status": "reviewed"
+    },
+    "SCRIPT:106:L22": {
+      "zh": "从%s 身上偷到了%s！",
+      "status": "reviewed"
+    },
+    "SCRIPT:106:L27": {
+      "zh": "从%s 身上偷到了 %s%s！",
+      "status": "reviewed"
+    },
+    "SCRIPT:109:L8": {
+      "zh": "未找到 UmePlus Gothic 字体。",
+      "status": "reviewed",
+      "notes": "可选 Web 提示：原桌面版检查字体缺失弹窗。"
+    }
+  }
+}

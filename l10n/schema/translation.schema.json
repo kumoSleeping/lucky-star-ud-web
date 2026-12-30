@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LSUD ID-Keyed Translation Patch",
+  "type": "object",
+  "required": ["version", "lang", "scope", "entries"],
+  "properties": {
+    "version": { "type": "string" },
+    "lang": { "type": "string" },
+    "scope": { "type": "string" },
+    "entries": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["zh"],
+        "properties": {
+          "zh": {
+            "oneOf": [
+              { "type": "string" },
+              { "type": "array", "items": { "type": "string" } }
+            ]
+          },
+          "status": { "enum": ["draft", "reviewed", "locked"] },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

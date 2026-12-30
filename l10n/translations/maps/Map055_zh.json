@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "lang": "zh-CN",
+  "scope": "Map055 (高原への道4左 / 通往高原之路4左)",
+  "entries": {
+    "Map055:E002:P0:C0009": {
+      "zh": [
+        "获得了冰之剑！"
+      ],
+      "status": "draft",
+      "notes": "对齐 DB:Weapons:6:name / AN-0054。"
+    }
+  }
+}

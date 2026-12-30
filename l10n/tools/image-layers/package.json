@@ -1,0 +1,12 @@
+{
+  "name": "lsud-image-layers",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs"
+  },
+  "dependencies": {
+    "@fontsource/ma-shan-zheng": "6.0.1",
+    "@fontsource/noto-sans-sc": "6.0.1",
+    "fontkit": "2.0.4"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "lang": "zh-CN",
+  "scope": "Map016 (湖畔の洞窟 / 湖畔洞窟)",
+  "entries": {
+    "Map016:E007:P0:C0009": {
+      "zh": [
+        "获得了kool戒指！"
+      ],
+      "status": "draft"
+    },
+    "Map016:E008:P0:C0009": {
+      "zh": [
+        "获得了板甲！"
+      ],
+      "status": "draft"
+    },
+    "Map016:E016:P0:C0009": {
+      "zh": [
+        "获得了战士服！"
+      ],
+      "status": "draft"
+    },
+    "Map016:E019:P0:C0009": {
+      "zh": [
+        "获得了伤药！"
+      ],
+      "status": "draft"
+    },
+    "Map016:E020:P0:C0009": {
+      "zh": [
+        "获得了500提克！"
+      ],
+      "status": "draft"
+    },
+    "Map016:E021:P0:C0009": {
+      "zh": [
+        "获得了抗生素！"
+      ],
+      "status": "draft"
+    }
+  }
+}

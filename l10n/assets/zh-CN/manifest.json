@@ -1,0 +1,360 @@
+{
+  "version": "0.9.0",
+  "locale": "zh-CN",
+  "entries": {
+    "Graphics/System/Title": {
+      "assetPath": "Graphics/System/Title",
+      "mode": "overlay",
+      "file": "Graphics/System/Title.overlay.svg"
+    },
+    "Graphics/Pictures/Title": {
+      "assetPath": "Graphics/Pictures/Title",
+      "mode": "overlay",
+      "file": "Graphics/Pictures/Title.overlay.svg"
+    },
+    "Graphics/Pictures/fin": {
+      "assetPath": "Graphics/Pictures/fin",
+      "mode": "overlay",
+      "file": "Graphics/Pictures/fin.overlay.svg"
+    },
+    "Graphics/Pictures/lsuded2": {
+      "assetPath": "Graphics/Pictures/lsuded2",
+      "mode": "overlay",
+      "file": "Graphics/Pictures/lsuded2.overlay.svg"
+    },
+    "Graphics/Pictures/lsuded22": {
+      "assetPath": "Graphics/Pictures/lsuded22",
+      "mode": "overlay",
+      "file": "Graphics/Pictures/lsuded22.overlay.svg"
+    },
+    "Graphics/Pictures/lsudopeningevent3a": {
+      "assetPath": "Graphics/Pictures/lsudopeningevent3a",
+      "mode": "overlay",
+      "file": "Graphics/Pictures/lsudopeningevent3a.overlay.svg"
+    },
+    "Graphics/Pictures/cast1": {
+      "assetPath": "Graphics/Pictures/cast1",
+      "mode": "overlay",
+      "file": "Graphics/Pictures/cast1.overlay.svg"
+    },
+    "Graphics/Pictures/cast2": {
+      "assetPath": "Graphics/Pictures/cast2",
+      "mode": "overlay",
+      "file": "Graphics/Pictures/cast2.layer.svg",
+      "eraseRects": [
+        {
+          "x": 124,
+          "y": 183,
+          "width": 380,
+          "height": 30
+        },
+        {
+          "x": 124,
+          "y": 308,
+          "width": 380,
+          "height": 30
+        }
+      ]
+    },
+    "Graphics/Pictures/cast3": {
+      "assetPath": "Graphics/Pictures/cast3",
+      "mode": "overlay",
+      "file": "Graphics/Pictures/cast3.layer.svg",
+      "eraseRects": [
+        {
+          "x": 124,
+          "y": 57,
+          "width": 380,
+          "height": 30
+        },
+        {
+          "x": 124,
+          "y": 183,
+          "width": 380,
+          "height": 30
+        },
+        {
+          "x": 124,
+          "y": 308,
+          "width": 380,
+          "height": 30
+        }
+      ]
+    },
+    "Graphics/Pictures/cast4": {
+      "assetPath": "Graphics/Pictures/cast4",
+      "mode": "overlay",
+      "file": "Graphics/Pictures/cast4.layer.svg",
+      "eraseRects": [
+        {
+          "x": 124,
+          "y": 57,
+          "width": 380,
+          "height": 30
+        },
+        {
+          "x": 124,
+          "y": 183,
+          "width": 380,
+          "height": 30
+        },
+        {
+          "x": 124,
+          "y": 308,
+          "width": 380,
+          "height": 30
+        },
+        {
+          "x": 124,
+          "y": 348,
+          "width": 380,
+          "height": 30
+        }
+      ]
+    },
+    "Graphics/Pictures/cast5": {
+      "assetPath": "Graphics/Pictures/cast5",
+      "mode": "overlay",
+      "file": "Graphics/Pictures/cast5.layer.svg",
+      "eraseRects": [
+        {
+          "x": 124,
+          "y": 57,
+          "width": 380,
+          "height": 30
+        },
+        {
+          "x": 124,
+          "y": 183,
+          "width": 380,
+          "height": 30
+        },
+        {
+          "x": 124,
+          "y": 308,
+          "width": 380,
+          "height": 30
+        }
+      ]
+    },
+    "Graphics/Pictures/cast6": {
+      "assetPath": "Graphics/Pictures/cast6",
+      "mode": "overlay",
+      "file": "Graphics/Pictures/cast6.layer.svg",
+      "eraseRects": [
+        {
+          "x": 124,
+          "y": 57,
+          "width": 380,
+          "height": 30
+        },
+        {
+          "x": 124,
+          "y": 183,
+          "width": 380,
+          "height": 30
+        },
+        {
+          "x": 124,
+          "y": 308,
+          "width": 380,
+          "height": 30
+        }
+      ]
+    },
+    "Graphics/Pictures/cast7": {
+      "assetPath": "Graphics/Pictures/cast7",
+      "mode": "overlay",
+      "file": "Graphics/Pictures/cast7.layer.svg",
+      "eraseRects": [
+        {
+          "x": 124,
+          "y": 141,
+          "width": 380,
+          "height": 30
+        },
+        {
+          "x": 124,
+          "y": 183,
+          "width": 380,
+          "height": 30
+        },
+        {
+          "x": 124,
+          "y": 308,
+          "width": 380,
+          "height": 30
+        }
+      ]
+    },
+    "Graphics/Pictures/cast8": {
+      "assetPath": "Graphics/Pictures/cast8",
+      "mode": "overlay",
+      "file": "Graphics/Pictures/cast8.layer.svg",
+      "eraseRects": [
+        {
+          "x": 213,
+          "y": 240,
+          "width": 135,
+          "height": 28
+        },
+        {
+          "x": 192,
+          "y": 347,
+          "width": 179,
+          "height": 25
+        }
+      ]
+    },
+    "Graphics/Pictures/cast9": {
+      "assetPath": "Graphics/Pictures/cast9",
+      "mode": "overlay",
+      "file": "Graphics/Pictures/cast9.layer.svg",
+      "eraseRects": [
+        {
+          "x": 156,
+          "y": 41,
+          "width": 257,
+          "height": 26
+        },
+        {
+          "x": 126,
+          "y": 145,
+          "width": 325,
+          "height": 27
+        },
+        {
+          "x": 164,
+          "y": 250,
+          "width": 245,
+          "height": 27
+        },
+        {
+          "x": 242,
+          "y": 356,
+          "width": 88,
+          "height": 25
+        }
+      ]
+    },
+    "Graphics/Pictures/castkagami": {
+      "assetPath": "Graphics/Pictures/castkagami",
+      "mode": "overlay",
+      "file": "Graphics/Pictures/castkagami.layer.svg",
+      "eraseRects": [
+        {
+          "x": 100,
+          "y": 65,
+          "width": 237,
+          "height": 54
+        }
+      ]
+    },
+    "Graphics/Pictures/castkonata": {
+      "assetPath": "Graphics/Pictures/castkonata",
+      "mode": "overlay",
+      "file": "Graphics/Pictures/castkonata.layer.svg",
+      "eraseRects": [
+        {
+          "x": 100,
+          "y": 65,
+          "width": 237,
+          "height": 54
+        }
+      ]
+    },
+    "Graphics/Pictures/castminami": {
+      "assetPath": "Graphics/Pictures/castminami",
+      "mode": "overlay",
+      "file": "Graphics/Pictures/castminami.layer.svg",
+      "eraseRects": [
+        {
+          "x": 148,
+          "y": 65,
+          "width": 189,
+          "height": 54
+        }
+      ]
+    },
+    "Graphics/Pictures/castmiyuki": {
+      "assetPath": "Graphics/Pictures/castmiyuki",
+      "mode": "overlay",
+      "file": "Graphics/Pictures/castmiyuki.layer.svg",
+      "eraseRects": [
+        {
+          "x": 148,
+          "y": 65,
+          "width": 189,
+          "height": 54
+        }
+      ]
+    },
+    "Graphics/Pictures/castsin": {
+      "assetPath": "Graphics/Pictures/castsin",
+      "mode": "overlay",
+      "file": "Graphics/Pictures/castsin.layer.svg",
+      "eraseRects": [
+        {
+          "x": 35,
+          "y": 65,
+          "width": 302,
+          "height": 54
+        }
+      ]
+    },
+    "Graphics/Pictures/casttukasa": {
+      "assetPath": "Graphics/Pictures/casttukasa",
+      "mode": "overlay",
+      "file": "Graphics/Pictures/casttukasa.layer.svg",
+      "eraseRects": [
+        {
+          "x": 100,
+          "y": 65,
+          "width": 237,
+          "height": 54
+        }
+      ]
+    },
+    "Graphics/Pictures/castyutaka": {
+      "assetPath": "Graphics/Pictures/castyutaka",
+      "mode": "overlay",
+      "file": "Graphics/Pictures/castyutaka.layer.svg",
+      "eraseRects": [
+        {
+          "x": 196,
+          "y": 65,
+          "width": 141,
+          "height": 54
+        }
+      ]
+    },
+    "Graphics/Parallaxes/edroll": {
+      "assetPath": "Graphics/Parallaxes/edroll",
+      "mode": "overlay",
+      "file": "Graphics/Parallaxes/edroll.overlay.svg"
+    },
+    "Graphics/System/TileE": {
+      "assetPath": "Graphics/System/TileE",
+      "mode": "overlay",
+      "file": "Graphics/System/TileE.overlay.svg"
+    },
+    "Graphics/System/TileEX": {
+      "assetPath": "Graphics/System/TileEX",
+      "mode": "overlay",
+      "file": "Graphics/System/TileEX.overlay.svg"
+    },
+    "Graphics/Animations/lsudsist": {
+      "assetPath": "Graphics/Animations/lsudsist",
+      "mode": "overlay",
+      "file": "Graphics/Animations/lsudsist.layer.svg",
+      "eraseRects": [
+        {
+          "x": 640,
+          "y": 75,
+          "width": 282,
+          "height": 43
+        }
+      ]
+    }
+  }
+}

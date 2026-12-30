@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "lang": "zh-CN",
+  "scope": "Map042 (地下道2 / 地下道2)",
+  "entries": {
+    "Map042:E008:P0:C0009": {
+      "zh": [
+        "获得了强力伤药！"
+      ],
+      "status": "draft",
+      "notes": "对齐 DB:Items:2:name。"
+    }
+  }
+}

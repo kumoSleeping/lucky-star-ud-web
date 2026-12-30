@@ -1,0 +1,22 @@
+# Original game archive, unpacked assets, RTP cache, & internal preview poster (DO NOT COMMIT)
+*.7z
+*.zip
+*.exe
+*.dll
+*.rvdata
+*.rgss2a
+/game/
+/lsud-poster*
+/lsud-annotation-demo.html
+/.work*/
+/l10n/source/
+/l10n/work/
+
+# Build outputs & dependencies
+**/node_modules/
+**/dist/
+**/dist-bundle/
+/lsud-web/local-assets/
+.DS_Store
+**/.cache-rtp/
+**/.lsud-build-tmp*/

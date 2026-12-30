@@ -1,0 +1,26 @@
+{
+  "version": "1.0.0",
+  "lang": "zh-CN",
+  "scope": "Map033 (山越え４ / 翻山越岭４)",
+  "entries": {
+    "Map033:E005:P0:C0009": {
+      "zh": [
+        "获得了2000提克！"
+      ],
+      "status": "draft"
+    },
+    "Map033:E006:P0:C0009": {
+      "zh": [
+        "获得了800提克！"
+      ],
+      "status": "draft"
+    },
+    "Map033:E007:P0:C0009": {
+      "zh": [
+        "获得了伤药！"
+      ],
+      "status": "draft",
+      "notes": "对齐 DB:Items:1:name。"
+    }
+  }
+}

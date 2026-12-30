@@ -1,0 +1,472 @@
+{
+  "version": "0.9.0",
+  "status": "draft_for_botan_and_backend (copy to be locked after Meme Researcher subagent finishes verifying pending terms)",
+  "strategy": "Confirmed per kumo #184/#186: GitHub repo holds no original game assets; distribute SVG overlays / clear-rect metadata per locale, composited onto user-provided original PNGs via the build script or runtime loader (do NOT modify original files under game/Graphics/).",
+  "style_notes": "Replicate original 2008 RPG Maker VX amateur doujin look verbatim: magenta/blue/yellow colors, slight rounded gothic / hand-drawn bold strokes, exact layout/alignment. Do NOT modernize into flat minimalist UI.",
+  "assets": [
+    {
+      "id": "IMG-001",
+      "paths": [
+        "Graphics/System/Title.png",
+        "Graphics/Pictures/Title.png"
+      ],
+      "size": [
+        544,
+        416
+      ],
+      "type": "logo_banner",
+      "jp_text": [
+        "LUCKYSTAR",
+        "ラッキースターユニバース",
+        "UNIVERSE",
+        "DESTINY"
+      ],
+      "zh_copy": [
+        "LUCKYSTAR（保留主Logo）",
+        "幸运星宇宙",
+        "UNIVERSE",
+        "DESTINY"
+      ],
+      "copy_status": "reviewed",
+      "note": "定稿：保留主英文 Logo，仅将中间绿条日文副标替换为「幸运星宇宙」。"
+    },
+    {
+      "id": "IMG-002",
+      "paths": [
+        "Graphics/Pictures/fin.png"
+      ],
+      "size": [
+        544,
+        416
+      ],
+      "type": "ending_card",
+      "jp_text": [
+        "Lucky Star Universe Destiny",
+        "fin..."
+      ],
+      "zh_copy": [
+        "Lucky Star Universe Destiny",
+        "fin...",
+        "完"
+      ],
+      "copy_status": "reviewed",
+      "note": "定稿：保留原英文「Lucky Star Universe Destiny / fin...」，下方加淡雅小字「完」保持留白与斜体气质。"
+    },
+    {
+      "id": "IMG-003",
+      "paths": [
+        "Graphics/Pictures/lsuded2.png"
+      ],
+      "size": [
+        544,
+        416
+      ],
+      "type": "vertical_logo",
+      "jp_text": [
+        "らき☆すた"
+      ],
+      "zh_copy": [
+        "幸运☆星"
+      ],
+      "copy_status": "reviewed",
+      "note": "竖排粗黑描边粉红字。"
+    },
+    {
+      "id": "IMG-004",
+      "paths": [
+        "Graphics/Pictures/lsuded22.png"
+      ],
+      "size": [
+        544,
+        416
+      ],
+      "type": "vertical_logo",
+      "jp_text": [
+        "らき☆すけ"
+      ],
+      "zh_copy": [
+        "幸运☆色狼"
+      ],
+      "copy_status": "reviewed",
+      "note": "经 Map044:E014:P1:C0135–C0138 实证：柊镜刚骂「……このラッキースケベが。」此方紧接授予「らき☆すけ」称号，系 らき☆すた × ラッキースケベ（非シン・アスカ合成词）。「幸-运-☆-色-狼」恰为 2+☆+2 五格竖排对称！"
+    },
+    {
+      "id": "IMG-005",
+      "paths": [
+        "Graphics/Pictures/lsudopeningevent3a.png"
+      ],
+      "size": [
+        544,
+        288
+      ],
+      "type": "event_cg_bubble",
+      "jp_text": [
+        "（この家に）",
+        "住まないか"
+      ],
+      "zh_copy": [
+        "（在这个家）",
+        "住下来吗"
+      ],
+      "copy_status": "reviewed",
+      "note": "竖排气泡，捏他阿部高和「やらないか」句式；采纳 FUC_Ayano #328 建议改为「（在这个家）住下来吗」，更顺口且贴合原句「（この家に）住まないか」。"
+    },
+    {
+      "id": "IMG-006",
+      "paths": [
+        "Graphics/Pictures/cast1.png"
+      ],
+      "size": [
+        544,
+        416
+      ],
+      "type": "cast_card",
+      "jp_text": [
+        "CAST"
+      ],
+      "zh_copy": [
+        "CAST",
+        "登场人物"
+      ],
+      "copy_status": "reviewed",
+      "note": "定稿：保留英文「CAST」，并补充中文「登场人物」。"
+    },
+    {
+      "id": "IMG-007",
+      "paths": [
+        "Graphics/Pictures/cast2.png"
+      ],
+      "size": [
+        544,
+        416
+      ],
+      "type": "cast_card",
+      "jp_text": [
+        "魔王",
+        "ナガト",
+        "ルミナス"
+      ],
+      "zh_copy": [
+        "魔王",
+        "长门",
+        "露米娜丝"
+      ],
+      "copy_status": "reviewed",
+      "note": "已对齐 db_zh.json 与 master_glossary.json。"
+    },
+    {
+      "id": "IMG-008",
+      "paths": [
+        "Graphics/Pictures/cast3.png"
+      ],
+      "size": [
+        544,
+        416
+      ],
+      "type": "cast_card",
+      "jp_text": [
+        "コトノハ",
+        "湖の女神",
+        "ネコマタ"
+      ],
+      "zh_copy": [
+        "言叶",
+        "湖之女神",
+        "猫又"
+      ],
+      "copy_status": "reviewed",
+      "note": "已对齐 DB:Actors:13（言叶）与 DB:Enemies:57（猫又）。"
+    },
+    {
+      "id": "IMG-009",
+      "paths": [
+        "Graphics/Pictures/cast4.png"
+      ],
+      "size": [
+        544,
+        416
+      ],
+      "type": "cast_card",
+      "jp_text": [
+        "ガンダム（自称）",
+        "狙い撃つ店員",
+        "女装店員",
+        "他一名"
+      ],
+      "zh_copy": [
+        "高达（自称）",
+        "狙击店员",
+        "女装店员",
+        "以及另一名"
+      ],
+      "copy_status": "reviewed",
+      "note": "《高达00》刹那/洛克昂/提耶利亚三人客串（原图粉红粗圆体）。"
+    },
+    {
+      "id": "IMG-010",
+      "paths": [
+        "Graphics/Pictures/cast5.png"
+      ],
+      "size": [
+        544,
+        416
+      ],
+      "type": "cast_card",
+      "jp_text": [
+        "シャドウ",
+        "サニー",
+        "チュン"
+      ],
+      "zh_copy": [
+        "夏多",
+        "桑尼",
+        "阿纯"
+      ],
+      "copy_status": "reviewed",
+      "note": "对照头像证实：シャドウ＝宫河日影、サニー＝宫河日向、チュン＝小神晶（PS2《桜藤祭》网游篇角色，CV 今野宏美）；已统一 db_zh.json 与 master_glossary.json 为「阿纯」（避免原暂译「春」误导为 haru）。"
+    },
+    {
+      "id": "IMG-011",
+      "paths": [
+        "Graphics/Pictures/cast6.png"
+      ],
+      "size": [
+        544,
+        416
+      ],
+      "type": "cast_card",
+      "jp_text": [
+        "マユ アスカ",
+        "ステラ ルーシェ",
+        "レイ ザ バレル"
+      ],
+      "zh_copy": [
+        "真由·飞鸟",
+        "史黛拉·鲁西耶",
+        "雷·扎·巴雷尔"
+      ],
+      "copy_status": "reviewed",
+      "note": "采用 2005–2008 年华语圈《机动战士高达 SEED DESTINY》通用译名。"
+    },
+    {
+      "id": "IMG-012",
+      "paths": [
+        "Graphics/Pictures/cast7.png"
+      ],
+      "size": [
+        544,
+        416
+      ],
+      "type": "cast_card",
+      "jp_text": [
+        "教授",
+        "OVAでバレーボール",
+        "やってた人",
+        "アスカちゃん"
+      ],
+      "zh_copy": [
+        "教授",
+        "OVA里打排球的",
+        "那个人",
+        "飞鸟酱"
+      ],
+      "copy_status": "reviewed",
+      "note": "原图确认是「やってた人」；教授对应 Enemies:101「プロヴィデンス教授」（神意教授，怀疑仅借名神意高达，标 partial）。"
+    },
+    {
+      "id": "IMG-013",
+      "paths": [
+        "Graphics/Pictures/cast8.png"
+      ],
+      "size": [
+        544,
+        416
+      ],
+      "type": "cast_card",
+      "jp_text": [
+        "阿部 高和",
+        "日高 良司",
+        "張飛 翼徳",
+        "タクアン和尚",
+        "（背景大字：男）"
+      ],
+      "zh_copy": [
+        "阿部 高和",
+        "日高 良司",
+        "张飞 翼德",
+        "泽庵和尚",
+        "（背景大字：男）"
+      ],
+      "copy_status": "reviewed",
+      "note": "原图毛笔楷书风蓝字＋淡黄「男」水印；统一作「泽庵和尚」（呼应日本僧人泽庵宗彭与腌萝卜双关，注内解释）。"
+    },
+    {
+      "id": "IMG-014",
+      "paths": [
+        "Graphics/Pictures/cast9.png"
+      ],
+      "size": [
+        544,
+        416
+      ],
+      "type": "cast_card",
+      "jp_text": [
+        "ウィル A ツェペリ",
+        "ＲＥＯ スピードワゴン",
+        "ワイアード ベック",
+        "バオー",
+        "（背景拟声：ドドドド）"
+      ],
+      "zh_copy": [
+        "威尔・A・齐贝林",
+        "REO・史比特瓦根",
+        "钢线贝克",
+        "巴欧",
+        "（背景拟声：ドドドド）"
+      ],
+      "copy_status": "reviewed",
+      "note": "JoJo 第1/2部（钢线贝克出自第2部）及《巴欧来访者》；背景拟声建议保留经典「ドドドド」。"
+    },
+    {
+      "id": "IMG-015",
+      "paths": [
+        "Graphics/Pictures/castkagami.png",
+        "Graphics/Pictures/castkonata.png",
+        "Graphics/Pictures/castminami.png",
+        "Graphics/Pictures/castmiyuki.png",
+        "Graphics/Pictures/castsin.png",
+        "Graphics/Pictures/casttukasa.png",
+        "Graphics/Pictures/castyutaka.png"
+      ],
+      "size": [
+        544,
+        416
+      ],
+      "type": "cast_card_main7",
+      "jp_text": [
+        "柊 かがみ / Kagami Hiiragi",
+        "泉 こなた / Konata Izumi",
+        "岩崎 みなみ / Minami Iwasaki",
+        "高良 みゆき / Miyuki Takara",
+        "シン アスカ / Shinn Asuka",
+        "柊 つかさ / Tsukasa Hiiragi",
+        "小早川 ゆたか / Yutaka Kobayakawa"
+      ],
+      "zh_copy": [
+        "柊 镜 / Kagami Hiiragi",
+        "泉 此方 / Konata Izumi",
+        "岩崎 南 / Minami Iwasaki",
+        "高良 美幸 / Miyuki Takara",
+        "真・飞鸟 / Shinn Asuka",
+        "柊 司 / Tsukasa Hiiragi",
+        "小早川 优 / Yutaka Kobayakawa"
+      ],
+      "copy_status": "reviewed",
+      "note": "英文副标原样保留，主名替换并精确复刻原位置与洋红色粗字体。"
+    },
+    {
+      "id": "IMG-016",
+      "paths": [
+        "Graphics/Parallaxes/edroll.png"
+      ],
+      "size": [
+        544,
+        2700
+      ],
+      "type": "ending_credits",
+      "jp_text": [
+        "原作 / らき☆すた / 陵桜学園桜藤祭 / Lucky Star Universe",
+        "Lucky Star Universe Destiny / 製作 / qwer",
+        "スクリプト / KGC Software 様 / TYPE74 RX-T Presents 様 / Space not far 様",
+        "音楽 / チーターマン オーケストラアレンジ sm1424623 / チーターマン メタリカ風アレンジ sm1444331 / らららこっぺぱん オーケストラアレンジ sm389837 / SaGa2 秘宝伝説 アレンジ sm3488144 / OP「もってけ！セーラー服」/ らき☆すた / ED「覚えてていいよ」/ KOTOKO",
+        "参考資料 / 「某MMOでゲームマスターしてた事あるけど質問ある？」スレ",
+        "Special Thanks / 「こなたとシンが知り合いました」スレ住人の皆様 / ニコ厨の皆様"
+      ],
+      "zh_copy": [
+        "原作 / 幸运☆星 / 陵樱学园樱藤祭 / Lucky Star Universe",
+        "Lucky Star Universe Destiny / 制作 / qwer",
+        "脚本 / KGC Software / TYPE74 RX-T Presents / Space not far（保留原URL）",
+        "音乐 / 猎豹人 管弦乐改编 sm1424623 / 猎豹人 Metallica风改编 sm1444331 / 啦啦啦长面包 管弦乐改编 sm389837 / SaGa2 秘宝传说 改编 sm3488144 / OP「拿去吧！水手服」/ 幸运☆星 / ED「覚えてていいよ（记住就好）」/ KOTOKO",
+        "参考资料 / 「我曾在某MMO当过GM，有什么想问的？」串",
+        "Special Thanks / 「此方和真认识了」串的各位住民 / 各位N站厨"
+      ],
+      "copy_status": "reviewed",
+      "note": "实测原图为不透明黄底 #FFFD56（非透明底），SVG 重绘保留 #FFFD56 底色、粉红字、原网址、编号和各行位置。"
+    },
+    {
+      "id": "IMG-017",
+      "paths": [
+        "Graphics/System/TileE.png",
+        "Graphics/System/TileEX.png"
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "type": "system_tileset_menu",
+      "jp_text": [
+        "シンアスカ",
+        "泉こなた",
+        "柊かがみ",
+        "柊つかさ",
+        "高良みゆき",
+        "岩崎みなみ",
+        "小早川ゆたか",
+        "終了",
+        "リセット（仅 TileE）"
+      ],
+      "zh_copy": [
+        "真・飞鸟",
+        "泉此方",
+        "柊镜",
+        "柊司",
+        "高良美幸",
+        "岩崎南",
+        "小早川优",
+        "结束",
+        "重置（仅 TileE）"
+      ],
+      "copy_status": "reviewed",
+      "note": "关键发现！必须保持原 32x32 格子坐标像素对齐（勿移动右侧数字 0-9、星标与底栏图形）。"
+    },
+    {
+      "id": "IMG-018",
+      "paths": [
+        "Graphics/Animations/lsudsist.png"
+      ],
+      "size": [
+        960,
+        230
+      ],
+      "type": "animation_sheet",
+      "jp_text": [
+        "Sister Wars!"
+      ],
+      "zh_copy": [
+        "姐妹大战！"
+      ],
+      "copy_status": "reviewed",
+      "note": "定稿：与 db_zh.json 的 Skill[248]（姐妹大战）保持一致，保留感叹号与原动画爆发感。"
+    },
+    {
+      "id": "IMG-019",
+      "paths": [
+        "Graphics/Animations/tukasaset.png"
+      ],
+      "size": [
+        960,
+        192
+      ],
+      "type": "animation_sheet",
+      "jp_text": [
+        "ウッーウッーウマウマ(ﾟ∀ﾟ)"
+      ],
+      "zh_copy": [
+        "ウッーウッーウマウマ(ﾟ∀ﾟ)"
+      ],
+      "copy_status": "reviewed",
+      "note": "定稿（采纳 FUC_Ayano #328 与 Botan #331）：保留 2008 年原梗「ウッーウッーウマウマ(ﾟ∀ﾟ)」（免除替换/保留原图两组红蓝字及颜文字），与 db_zh.json 技能 182/248 保留「ｳﾏｳﾏ」统一；中文释义「焦糖舞 / Caramelldansen（发音 u-ma-u-ma 近似 乌玛乌玛）」放进批注 AN-0022。",
+      "action": "keep_original"
+    }
+  ]
+}

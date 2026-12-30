@@ -1,0 +1,28 @@
+{
+  "version": "1.0.0",
+  "lang": "zh-CN",
+  "scope": "Map048 (宿屋 / 旅馆)",
+  "entries": {
+    "Map048:E004:P0:C0000": {
+      "zh": [
+        "「住一晚 500提克。要住下吗？」\\G"
+      ],
+      "status": "draft",
+      "notes": "原文末尾缺右引号「」」，对齐 Map020_zh.json 补全；保留 \\G。"
+    },
+    "Map048:E004:P0:C0002": {
+      "zh": [
+        "是",
+        "否"
+      ],
+      "status": "draft"
+    },
+    "Map048:E004:P0:C0019": {
+      "zh": [
+        "「您的钱不够。」"
+      ],
+      "status": "draft",
+      "notes": "对齐 Map020_zh.json。"
+    }
+  }
+}

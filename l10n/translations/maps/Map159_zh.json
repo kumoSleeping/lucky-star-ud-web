@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "lang": "zh-CN",
+  "scope": "Map159 (ボスの屋敷別ルート5 / Boss公馆别路线5，P3 宝箱)",
+  "entries": {
+    "Map159:E003:P0:C0009": {
+      "zh": [
+        "获得了左轮手枪！"
+      ],
+      "status": "draft"
+    }
+  }
+}

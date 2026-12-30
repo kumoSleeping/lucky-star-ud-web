@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "lang": "zh-CN",
+  "scope": "Map043 (地下道3 / 地下道3)",
+  "entries": {
+    "Map043:E006:P0:C0009": {
+      "zh": [
+        "获得了热能剑！"
+      ],
+      "status": "draft",
+      "notes": "对齐 DB:Weapons:5:name。"
+    },
+    "Map043:E007:P0:C0009": {
+      "zh": [
+        "获得了氘核能量剂！"
+      ],
+      "status": "draft",
+      "notes": "对齐 DB:Items:4:name。"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": "1.0.0",
+  "lang": "zh-CN",
+  "scope": "Map030 (宿屋 / 旅馆)",
+  "entries": {
+    "Map030:E004:P0:C0000": {
+      "zh": [
+        "「住一晚 200提克。要住下吗？」\\G"
+      ],
+      "status": "draft",
+      "notes": "对齐 batch1_a Map006/Map020 旅馆句式，补全右引号并保留 \\G。"
+    },
+    "Map030:E004:P0:C0002": {
+      "zh": [
+        "是",
+        "否"
+      ],
+      "status": "draft"
+    },
+    "Map030:E004:P0:C0019": {
+      "zh": [
+        "「您的钱不够。」"
+      ],
+      "status": "draft",
+      "notes": "补全右引号。"
+    }
+  }
+}

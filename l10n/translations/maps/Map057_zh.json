@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "lang": "zh-CN",
+  "scope": "Map057 (高原への道4右 / 通往高原之路4右)",
+  "entries": {
+    "Map057:E003:P0:C0009": {
+      "zh": [
+        "获得了紫水晶！"
+      ],
+      "status": "draft",
+      "notes": "对齐 DB:Items:28:name。"
+    }
+  }
+}

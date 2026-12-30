@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LSUD Annotation Database",
+  "type": "object",
+  "required": ["version", "game", "entries"],
+  "properties": {
+    "version": { "type": "string" },
+    "game": { "type": "string" },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "term_jp", "term_zh", "category", "brief", "detail", "refs", "confidence", "sources"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^AN-[0-9]{4,}$" },
+          "term_jp": { "type": "string" },
+          "reading": { "type": "string" },
+          "term_zh": { "type": "string" },
+          "category": {
+            "enum": [
+              "meme_2ch",
+              "niconico",
+              "gundam_seed",
+              "lucky_star",
+              "anime_game_parody",
+              "cameo",
+              "net_slang_2008",
+              "original_typo",
+              "language_pun",
+              "mechanics_note"
+            ]
+          },
+          "era_year": { "type": ["string", "null"] },
+          "origin_work": { "type": ["string", "null"] },
+          "brief": { "type": "string", "maxLength": 80 },
+          "detail": { "type": "string" },
+          "translation_note": { "type": "string" },
+          "spoiler": { "type": "boolean", "default": false },
+          "refs": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "confidence": { "enum": ["verified", "partial", "needs_check"] },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["title", "url"],
+              "properties": {
+                "title": { "type": "string" },
+                "url": { "type": "string" },
+                "note": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

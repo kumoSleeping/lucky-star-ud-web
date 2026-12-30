@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LSUD Maintainable Style Table",
+  "type": "object",
+  "required": ["version", "era_target", "references", "global_rules", "characters", "banned_modern_slang"],
+  "properties": {
+    "version": { "type": "string" },
+    "era_target": { "type": "string" },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "author_or_source", "principle_adopted"],
+        "properties": {
+          "title": { "type": "string" },
+          "author_or_source": { "type": "string" },
+          "url": { "type": "string" },
+          "principle_adopted": { "type": "string" }
+        }
+      }
+    },
+    "global_rules": { "type": "array", "items": { "type": "string" } },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name_jp", "name_zh", "jp_first_person", "jp_traits", "zh_register", "sample_pairs"],
+        "properties": {
+          "id": { "type": "string" },
+          "name_jp": { "type": "string" },
+          "name_zh": { "type": "string" },
+          "jp_first_person": { "type": "string" },
+          "jp_speech_endings": { "type": "string" },
+          "jp_traits": { "type": "string" },
+          "zh_register": { "type": "string" },
+          "zh_catchphrases": { "type": "array", "items": { "type": "string" } },
+          "avoid": { "type": "array", "items": { "type": "string" } },
+          "sample_pairs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["ref", "jp", "zh"],
+              "properties": {
+                "ref": { "type": "string" },
+                "jp": { "type": "string" },
+                "zh": { "type": "string" },
+                "why": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "banned_modern_slang": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["term", "why", "use_instead"],
+        "properties": {
+          "term": { "type": "string" },
+          "why": { "type": "string" },
+          "use_instead": { "type": "string" }
+        }
+      }
+    }
+  }
+}

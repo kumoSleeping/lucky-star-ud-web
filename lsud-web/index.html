@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN" data-input="keyboard">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Lucky☆Star Universe Destiny</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/ui/styles.css" />
+  </head>
+  <body>
+    <main id="app-main" class="game-shell">
+      <!-- Center Pure Game Stage -->
+      <section class="stage-center" aria-label="游戏主画面">
+        <div class="canvas-frame">
+          <canvas
+            id="rgss-canvas"
+            width="544"
+            height="416"
+            tabindex="0"
+            aria-label="Lucky Star Universe Destiny 544x416 游戏画布"
+          ></canvas>
+          <div id="runtime-status" class="boot-toast" role="status" aria-live="polite" hidden></div>
+        </div>
+
+        <!-- Non-occluding VX Window.png Brief Box -->
+        <div id="active-annotation-bar" class="vx-win annotation-strip" hidden aria-live="polite">
+          <div id="annotation-strip-list" class="annotation-strip-list"></div>
+          <div class="strip-actions">
+            <span id="annotation-more-tag" class="vx-muted-text strip-more-tag" hidden></span>
+            <button type="button" id="note-open-btn" class="vx-btn strip-detail-btn" aria-label="展开当前注记详情">
+              <span id="note-open-label">详情 [N]</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Single Unified Control Set across Desktop, Touch Landscape, & Touch Portrait -->
+      <button type="button" class="vx-btn slot-l" data-key="L" aria-label="左切页 L (Q)">
+        <span class="js-shoulder-l">L/Q</span>
+      </button>
+      <button type="button" class="vx-btn slot-r" data-key="R" aria-label="右切页 R">
+        <span class="js-shoulder-r">R/W</span>
+      </button>
+
+      <button type="button" class="vx-btn slot-locale" data-action="toggle-locale" aria-label="切换简日语言">
+        <span class="js-locale-short">简/日</span>
+      </button>
+      <button type="button" class="vx-btn slot-mode" data-action="cycle-ann-mode" aria-label="切换批注显示模式">
+        <span class="js-ann-mode-label">全批注</span>
+      </button>
+
+      <button
+        type="button"
+        id="desktop-note-btn"
+        class="vx-btn slot-note js-note-badge-btn"
+        data-action="open-note"
+        aria-label="查看当前注记 [N]"
+      >
+        <span class="js-note-badge-text">注 0 [N]</span>
+      </button>
+      <button
+        type="button"
+        id="codex-open"
+        class="vx-btn slot-codex"
+        data-action="open-codex"
+        aria-label="打开考据图鉴 [G]"
+      >
+        <span class="js-codex-open-label">图鉴 (115) [G]</span>
+      </button>
+      <button
+        type="button"
+        id="sys-open"
+        class="vx-btn slot-sys"
+        data-action="open-mount"
+        aria-label="系统设置与存档备份 [F9]"
+      >
+        <span class="js-sys-open-label">设置/存档 [F9]</span>
+      </button>
+      <button
+        type="button"
+        id="disclaimer-open"
+        class="vx-btn slot-help"
+        data-action="open-disclaimer"
+        aria-label="键位与声明 [F1]"
+      >
+        键位/声明 [F1]
+      </button>
+
+      <div class="dpad-slot-wrap slot-dpad">
+        <div
+          id="touch-joystick"
+          class="dpad-joystick"
+          role="group"
+          aria-label="四向虚拟摇杆（可在系统设置中切换为滑动十字键）"
+        ></div>
+        <div id="touch-dpad" class="dpad-cross" role="group" aria-label="滑动十字方向键" hidden>
+          <button type="button" class="vx-btn dpad-up" data-key="ArrowUp" aria-label="上">▲</button>
+          <button type="button" class="vx-btn dpad-left" data-key="ArrowLeft" aria-label="左">◀</button>
+          <button type="button" class="vx-btn dpad-right" data-key="ArrowRight" aria-label="右">▶</button>
+          <button type="button" class="vx-btn dpad-down" data-key="ArrowDown" aria-label="下">▼</button>
+        </div>
+      </div>
+
+      <div class="pad-actions slot-acts" role="group" aria-label="动作按键">
+        <button type="button" class="vx-btn action-primary" data-key="Enter">
+          <span class="js-act-confirm">确定 (Z)</span>
+        </button>
+        <button type="button" class="vx-btn" data-key="Escape">取消 / 菜单 (X)</button>
+        <button type="button" class="vx-btn action-compact" data-key="Shift">加速跑 (Shift)</button>
+      </div>
+    </main>
+
+    <!-- 1. In-Game Window.png Note Detail Modal ([N]) -->
+    <dialog id="note-dialog" class="vx-dialog note-modal" closedby="any" aria-labelledby="note-dialog-heading">
+      <div class="vx-win note-window">
+        <header class="note-header">
+          <div class="note-header-meta">
+            <span id="note-kind-label" class="vx-sys-text">考据注记</span>
+            <span id="note-multi-nav" class="note-multi-nav" hidden>
+              <button type="button" id="note-prev-btn" class="vx-btn mini-nav-btn" aria-label="上一条同屏注记">◀</button>
+              <span id="note-multi-index" class="tabular">1 / 1</span>
+              <button type="button" id="note-next-btn" class="vx-btn mini-nav-btn" aria-label="下一条同屏注记">▶</button>
+            </span>
+          </div>
+          <span id="note-era-cat" class="vx-muted-text tabular"></span>
+        </header>
+
+        <hr class="vx-rule" />
+
+        <div id="note-scroll-body" class="note-scroll-body" tabindex="0" role="region" aria-label="考据正文">
+          <h1 id="note-dialog-heading" class="note-title"></h1>
+          <p id="note-term-jp" class="vx-muted-text note-sub"></p>
+          <p id="note-origin" class="vx-sys-text note-origin"></p>
+          <hr class="vx-rule" />
+          <p id="note-detail-text" class="note-detail-text"></p>
+          <div id="note-extra-block" class="note-extra-block"></div>
+        </div>
+
+        <hr class="vx-rule" />
+
+        <footer class="note-footer">
+          <div class="note-cmd-group">
+            <button type="button" id="note-close-btn" class="vx-btn" autofocus>返回 [Esc]</button>
+            <button type="button" id="note-to-codex-btn" class="vx-btn">总图鉴 [G]</button>
+            <button type="button" id="note-locale-btn" class="vx-btn">简 / 日 [L]</button>
+          </div>
+          <span class="vx-muted-text note-scroll-hint js-scroll-hint">↑↓ 滚动正文</span>
+        </footer>
+      </div>
+    </dialog>
+
+    <!-- 2. RPG Maker VX Native Menu-Style Codex Modal ([G]) -->
+    <dialog id="codex-drawer" class="vx-dialog codex-modal" closedby="any" aria-labelledby="codex-title">
+      <div class="codex-menu-grid">
+        <!-- Top VX Help Window -->
+        <header class="vx-win codex-help-win">
+          <div class="codex-help-top">
+            <h1 id="codex-title" class="vx-sys-text codex-main-title">2008 年代典故与玩梗考据图鉴</h1>
+            <button type="button" id="codex-close" class="vx-btn close-vx-btn" aria-label="关闭考据图鉴">
+              关闭 [Esc]
+            </button>
+          </div>
+          <p id="codex-help-brief" class="codex-help-brief">上下方向键选条，确认键查看完整考据，Tab 切换分类，/ 检索。</p>
+        </header>
+
+        <!-- Left Desktop VX Category Window -->
+        <nav class="vx-win codex-cat-win" aria-label="考据分类列表">
+          <ul id="codex-cat-list" class="codex-cat-list" role="listbox" aria-label="按典故分类筛选"></ul>
+        </nav>
+
+        <!-- Left-Bottom / Compact Top VX System & Settings Command Window -->
+        <section class="vx-win codex-sys-win" aria-label="系统与选项">
+          <button type="button" class="vx-btn sys-cmd-btn" data-action="cycle-ann-mode">
+            <span>注记：<strong class="js-ann-mode-label">全批注</strong></span>
+            <span class="vx-muted-text sys-shortcut">[M]</span>
+          </button>
+          <button type="button" class="vx-btn sys-cmd-btn" data-action="toggle-locale">
+            <span>语言：<strong class="js-locale-full">简体中文</strong></span>
+            <span class="vx-muted-text sys-shortcut">[L]</span>
+          </button>
+          <button type="button" id="mount-open" class="vx-btn sys-cmd-btn" data-action="open-mount">
+            <span>系统设置与存档</span>
+            <span class="vx-muted-text sys-shortcut">[F9]</span>
+          </button>
+          <button type="button" class="vx-btn sys-cmd-btn" data-action="open-disclaimer">
+            <span>键位与声明</span>
+            <span class="vx-muted-text sys-shortcut">[F1]</span>
+          </button>
+          <button type="button" id="soft-reset-btn" class="vx-btn sys-cmd-btn" data-action="soft-reset">
+            <span>安全软重置</span>
+            <span class="vx-muted-text sys-shortcut">[F12]</span>
+          </button>
+        </section>
+
+        <!-- Right VX Entries Window -->
+        <section class="vx-win codex-list-win" aria-label="考据词条列表">
+          <div class="codex-filter-bar">
+            <div class="codex-search-wrap">
+              <input
+                type="search"
+                id="codex-search"
+                placeholder="检索词条、角色、台词、2ch / Niconico 梗... (/)"
+                aria-label="检索考据词条"
+              />
+            </div>
+            <span id="codex-filtered-count" class="vx-sys-text tabular codex-count-label">共 115 条</span>
+          </div>
+
+          <!-- Single Unified Category Button Rail for Compact/Landscape Modals -->
+          <div id="codex-cat-rail" class="codex-cat-rail" role="tablist" tabindex="0" aria-label="分类筛选栏"></div>
+
+          <hr class="vx-rule" />
+
+          <div id="codex-list" class="codex-entries-scroll" role="listbox" aria-label="考据词条"></div>
+        </section>
+
+        <!-- Bottom VX Key Guide Bar -->
+        <footer class="vx-win codex-keybar">
+          <span class="js-codex-keybar-text">↑↓ 选条 · Tab 切分类 · / 检索 · Z/Enter 详情 · M 注记模式 · L 简/日 · X/Esc 返回</span>
+        </footer>
+      </div>
+    </dialog>
+
+    <!-- 3. System Settings & Save Backup VX Modal ([F9] / 主画面「设置/存档」或「系统」) -->
+    <dialog id="mount-dialog" class="vx-dialog utility-modal" closedby="any" aria-labelledby="mount-dialog-title">
+      <div class="vx-win modal-vx-box">
+        <div class="modal-header">
+          <h1 id="mount-dialog-title" class="vx-sys-text">系统设置与游戏存档备份</h1>
+          <form method="dialog">
+            <button type="submit" value="close" class="vx-btn" autofocus>关闭 [Esc]</button>
+          </form>
+        </div>
+
+        <hr class="vx-rule" />
+
+        <div class="modal-body">
+          <section class="modal-section">
+            <h2>操控方案与显示设置</h2>
+            <div class="settings-grid">
+              <button type="button" id="keymap-toggle-btn" class="vx-btn setting-toggle-btn" data-action="toggle-keymap">
+                <span>键盘键位方案</span>
+                <strong class="vx-sys-text js-keymap-label">原版 VX（方向键 + Z/Enter）</strong>
+              </button>
+              <button type="button" id="touch-dir-toggle-btn" class="vx-btn setting-toggle-btn" data-action="toggle-touch-dir">
+                <span>触屏方向操控</span>
+                <strong class="vx-sys-text js-touch-dir-label">4 向摇杆</strong>
+              </button>
+              <button type="button" class="vx-btn setting-toggle-btn" data-action="cycle-ann-mode">
+                <span>考据批注提示 [M]</span>
+                <strong class="vx-sys-text js-ann-mode-label">全批注</strong>
+              </button>
+              <button type="button" class="vx-btn setting-toggle-btn" data-action="toggle-locale">
+                <span>游戏界面与对白语言 [L]</span>
+                <strong class="vx-sys-text js-locale-full">简体中文</strong>
+              </button>
+            </div>
+            <p id="keymap-setting-hint" class="vx-muted-text setting-hint">
+              当前为原版 VX 键位：方向键移动，Z / Enter / Space 确定，X / Esc / 0 取消与换人，Q / W 翻页。
+            </p>
+          </section>
+
+          <hr class="vx-rule" />
+
+          <section class="modal-section">
+            <h2>本地存储说明与存档备份</h2>
+            <p>
+              存档保存在当前浏览器的本地存储中，网页会自动向浏览器申请长期保留权限。请注意两种容易丢档的情况：① 使用无痕／隐私窗口游玩时，关闭无痕窗口后存档通常会立即清空；② 在苹果 Safari 等限制网页存储的浏览器中，若连续 7 天未打开本页，浏览器也可能自动清理存档。建议定期点击下方按钮导出存档备份文件。
+            </p>
+            <p id="storage-persist-status" class="vx-muted-text">正在检查浏览器存档保留状态...</p>
+            <div class="file-inputs">
+              <button type="button" id="export-saves-btn" class="vx-btn">导出全部存档备份</button>
+              <label class="vx-btn file-picker">
+                <span>导入存档备份</span>
+                <input type="file" id="import-saves-input" accept="application/json,.json" />
+              </label>
+            </div>
+          </section>
+
+          <hr class="vx-rule" />
+
+          <section class="modal-section">
+            <h2>键位声明与安全软重置</h2>
+            <div class="file-inputs">
+              <button type="button" class="vx-btn" data-action="open-disclaimer">查看键位与声明协议 [F1]</button>
+              <button type="button" class="vx-btn" data-action="soft-reset">安全软重置回标题 [F12]</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- 4. First-Visit Author Disclaimer, Dual-License & Keymap VX Modal ([F1]) -->
+    <dialog id="disclaimer-dialog" class="vx-dialog utility-modal" closedby="any" aria-labelledby="disclaimer-dialog-title">
+      <div class="vx-win modal-vx-box disclaimer-vx-box">
+        <div class="modal-header">
+          <h1 id="disclaimer-dialog-title" class="vx-sys-text">原作声明、使用协议与操作键位说明</h1>
+          <form method="dialog">
+            <button type="submit" value="close" class="vx-btn">关闭 [Esc]</button>
+          </form>
+        </div>
+
+        <hr class="vx-rule" />
+
+        <div class="modal-body disclaimer-scroll">
+          <section class="modal-section">
+            <h2>一、原作者 qwer 说明书条款（lsud説明書.txt 原文摘录）</h2>
+            <p>原作《Lucky Star Universe Destiny》（2008）由 <strong>qwer</strong>（十姉妹の宿）制作，遵循原附说明书四项声明：</p>
+            <ul class="disclaimer-list">
+              <li>因使用本软件导致的计算机故障、数据损失等，制作者概不负责（このソウフトウェアを使用したことによるコンピュータの故障、データの損失などに関しては制作者は責任を負いません）。</li>
+              <li>请勿对游戏内素材进行二次分发或未经授权使用（素材の二次配布、無断使用はおやめください）。手绘图像素材可以使用，若能告知作者会很高兴（手描き画像素材は使用ＯＫですが報告してくれると嬉しいです）。</li>
+              <li>本作与现实存在的人物、团体、作品一切无关（実在の人物・団体・作品とは一切関係がありません）。</li>
+              <li>运行原作需《RPGツクールVX RTP》官方运行库；脚本致谢 KGC Software、TYPE74 RX-T Presents、Space not far，音乐改编致谢 sm1424623、sm1444331、sm389837、sm3488144。</li>
+            </ul>
+          </section>
+
+          <hr class="vx-rule" />
+
+          <section class="modal-section">
+            <h2>二、本网页重制与汉化考据项目的开源协议与无责声明</h2>
+            <ul class="disclaimer-list">
+              <li><strong>Web 引擎与构建脚本代码（lsud-web/）</strong>：采用 <strong>MIT License</strong> 开源分发。</li>
+              <li><strong>自制简体中文译文、115 条年代考据注记与 26 张 SVG 矢量改图（l10n/）</strong>：采用 <strong>CC BY-NC-SA 4.0</strong>（署名-非商业性使用-相同方式共享 4.0 国际）协议分发。</li>
+              <li><strong>权利边界</strong>：原作游戏本体、音画素材及 Enterbrain《RPG Maker VX RTP》版权仍归原作者 qwer 及各自权利人所有，不适用上述开源协议，开源代码仓库亦不打包任何原作受版权保护素材。</li>
+              <li><strong>本站与重制汉化无责声明</strong>：本网页重制版、汉化译文、考据注记与矢量改图均按「现状（AS IS）」免费提供，仅供同人文化研究与怀旧体验，<strong>不提供任何明示或默示担保</strong>；因访问、运行或使用本项目所产生的任何数据损失、设备故障或其他风险，重制与汉化参与者概不承担任何责任。</li>
+            </ul>
+          </section>
+
+          <hr class="vx-rule" />
+
+          <section class="modal-section">
+            <h2>三、浏览器本地存档提醒与操作快捷键</h2>
+            <p>
+              游戏存档仅保存在当前浏览器的本地存储中，不上传服务器。使用无痕／隐私窗口游玩时，关闭窗口后存档通常会立即清空；在 Safari 等浏览器中若连续 7 天未访问，存档也可能被自动清理。请定期按 <strong>F9</strong> 打开「设置/存档」导出备份文件妥善保存（也可在其中切换「现代 WASD + F」键位与移动端「4 向摇杆／滑动十字键」）。
+            </p>
+            <ul class="disclaimer-list">
+              <li id="keymap-active-desc">
+                <strong>当前游戏操作（原版 VX）</strong>：方向键移动 · <strong>Z / Enter / Space</strong> 确定 · <strong>X / Esc / 0</strong> 取消、菜单与会战换人 · <strong>Shift</strong> 加速跑 · <strong>Q / W（E / PageUp / PageDown）</strong> 左右翻页与会战小地图。
+              </li>
+              <li><strong>考据与系统快捷键</strong>：<strong>N</strong> 展开当前注记详情 · <strong>G</strong> 打开考据总图鉴 · <strong>M</strong> 切换注记模式（全批注／仅首见／关批注） · <strong>L</strong> 简／日即时切换 · <strong>F9</strong> 系统设置与存档备份 · <strong>F1</strong> 键位与声明 · <strong>F12 / Alt+R</strong> 安全软重置。</li>
+            </ul>
+            <form method="dialog" class="disclaimer-actions">
+              <button type="submit" value="ack" class="vx-btn" autofocus>我已阅读并进入游戏 [Enter]</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
