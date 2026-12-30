@@ -237,6 +237,28 @@ button[data-key],
   pointer-events: none;
 }
 
+.autosave-pill {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 15;
+  padding: 0.16rem 0.48rem;
+  background-color: rgba(14, 24, 52, 0.82);
+  border: 1px solid rgba(132, 170, 255, 0.42);
+  color: var(--vx-system);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.92);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms var(--ease-out);
+}
+
+.autosave-pill.is-visible {
+  opacity: 0.94;
+}
+
 .update-banner {
   position: absolute;
   left: 8px;
@@ -1126,7 +1148,8 @@ dialog::backdrop {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vx-btn {
+  .vx-btn,
+  .autosave-pill {
     transition: none;
   }
 }

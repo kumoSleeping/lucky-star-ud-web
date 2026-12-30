@@ -113,6 +113,8 @@ export class SceneMenu extends SceneBase {
     const rt = this.manager.runtime;
     rt.i18n?.notifyActiveContext([], rt.map.mapId);
     this.refreshAll();
+    // Auto-save any item, skill, or equipment changes immediately on return to menu (#1674, #1676)
+    this.manager.triggerCleanAutoSave?.({ reason: 'menu', immediate: true });
   }
 
   private refreshAll(): void {

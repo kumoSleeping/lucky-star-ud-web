@@ -2,7 +2,12 @@ import type { I18nService } from '../i18n/i18nService';
 import type { AnnotationCategory, AnnotationEntry, AnnotationMode, LocaleCode } from '../i18n/types';
 import type { Bitmap } from '../render/bitmap';
 import { type KeymapPreset, resolveRgssButtonForKey } from '../scenes/input';
-import type { SaveSlotHeader } from '../vfs/saveStore';
+import {
+  type AutoSaveEvent,
+  readStoredAutoSaveEnabled,
+  writeStoredAutoSaveEnabled,
+} from '../vfs/autoSave';
+import type { AutoSaveHeaders, AutoSaveKind, SaveSlotHeader } from '../vfs/saveStore';
 import { TouchPadController, type TouchDirMode } from './touchPad';
 import { applyUpdateReload, type BuildMetaPayload, startUpdateChecker } from './updateChecker';
 import { VxUiSkinManager } from './vxSkin';
@@ -10,8 +15,12 @@ import { VxUiSkinManager } from './vxSkin';
 export interface ShellCallbacks {
   onLocaleChange(locale: LocaleCode): void;
   onKeymapPresetChange?(preset: KeymapPreset): void;
+  onAutoSaveEnabledChange?(enabled: boolean): void;
+  onFlushAutoSave?(): void;
   onClearInputs?(): void;
   onGetSaveHeaders?(): Promise<(SaveSlotHeader | null)[]>;
+  onGetAutoSaveHeaders?(): Promise<AutoSaveHeaders>;
+  onLoadAutoSave?(kind: AutoSaveKind): Promise<{ loaded: boolean; reason?: string }>;
   onOpenInGameSave?(): Promise<{ opened: boolean; reason?: string }>;
   onExportSaves(): Promise<void>;
   onImportSaves(file: File): Promise<void>;
@@ -67,11 +76,13 @@ export function readStoredPreferences(): {
   annotationMode: AnnotationMode;
   keymapPreset: KeymapPreset;
   touchDirMode: TouchDirMode;
+  autoSaveEnabled: boolean;
 } {
   let locale: LocaleCode = 'zh-CN';
   let annotationMode: AnnotationMode = 'all';
   let keymapPreset: KeymapPreset = 'classic';
   let touchDirMode: TouchDirMode = 'joystick';
+  const autoSaveEnabled = readStoredAutoSaveEnabled();
   try {
     const l = localStorage.getItem(PREF_LOCALE_KEY);
     if (l === 'ja' || l === 'zh-CN') locale = l;
@@ -84,15 +95,17 @@ export function readStoredPreferences(): {
   } catch {
     // Ignore storage errors
   }
-  return { locale, annotationMode, keymapPreset, touchDirMode };
+  return { locale, annotationMode, keymapPreset, touchDirMode, autoSaveEnabled };
 }
 
 export function initWebShell(i18n: I18nService, callbacks: ShellCallbacks) {
   const skin = new VxUiSkinManager();
   const initialPrefs = readStoredPreferences();
   let currentKeymapPreset: KeymapPreset = initialPrefs.keymapPreset;
+  let currentAutoSaveEnabled: boolean = initialPrefs.autoSaveEnabled;
 
   const statusEl = document.getElementById('runtime-status')!;
+  const autosavePillEl = document.getElementById('autosave-pill')!;
   const activeAnnBar = document.getElementById('active-annotation-bar')!;
   const stripListEl = document.getElementById('annotation-strip-list')!;
   const moreTagEl = document.getElementById('annotation-more-tag')!;
@@ -101,6 +114,8 @@ export function initWebShell(i18n: I18nService, callbacks: ShellCallbacks) {
   const desktopNoteBtn = document.getElementById('desktop-note-btn') as HTMLButtonElement;
   const persistStatusEl = document.getElementById('storage-persist-status')!;
   const saveSlotsSummaryEl = document.getElementById('save-slots-summary')!;
+  const loadAutoLatestBtn = document.getElementById('load-auto-latest-btn') as HTMLButtonElement;
+  const loadAutoCheckpointBtn = document.getElementById('load-auto-checkpoint-btn') as HTMLButtonElement;
   const openInGameSaveBtn = document.getElementById('open-ingame-save-btn') as HTMLButtonElement;
   const checkUpdateBtn = document.getElementById('check-update-btn') as HTMLButtonElement;
   const checkUpdateLabel = document.getElementById('check-update-label')!;
@@ -212,11 +227,58 @@ export function initWebShell(i18n: I18nService, callbacks: ShellCallbacks) {
     }
   };
 
+  let autosavePillTimer: ReturnType<typeof setTimeout> | null = null;
+  let autosaveHideTimer: ReturnType<typeof setTimeout> | null = null;
+
+  const hideAutosavePillImmediate = (): void => {
+    if (autosavePillTimer) {
+      clearTimeout(autosavePillTimer);
+      autosavePillTimer = null;
+    }
+    if (autosaveHideTimer) {
+      clearTimeout(autosaveHideTimer);
+      autosaveHideTimer = null;
+    }
+    autosavePillEl.classList.remove('is-visible');
+    autosavePillEl.hidden = true;
+  };
+
+  const flashAutosavePill = (ev: AutoSaveEvent): void => {
+    if (mountDialog.open) {
+      void refreshSaveSlotsSummary();
+    }
+    // Suppress background overlay pill while any modal dialog is open (`persistent-toast-notifications`)
+    if (allModalDialogs.some((d) => d.open)) {
+      hideAutosavePillImmediate();
+      return;
+    }
+    if (autosavePillTimer) clearTimeout(autosavePillTimer);
+    if (autosaveHideTimer) clearTimeout(autosaveHideTimer);
+    const isJa = i18n.locale === 'ja';
+    autosavePillEl.textContent = isJa
+      ? 'オートセーブ'
+      : ev.reason === 'transfer' || ev.reason === 'pre_battle'
+        ? '已存安全节点'
+        : '已自动存档';
+    autosavePillEl.hidden = false;
+    requestAnimationFrame(() => {
+      autosavePillEl.classList.add('is-visible');
+    });
+    autosavePillTimer = setTimeout(() => {
+      autosavePillEl.classList.remove('is-visible');
+      autosaveHideTimer = setTimeout(() => {
+        autosavePillEl.hidden = true;
+      }, 180);
+    }, 900);
+  };
+
   // Pause game frames, countdown timer & release touch inputs whenever ANY modal overlay is open
   const syncOverlayPauseState = (): void => {
     const anyOpen = allModalDialogs.some((d) => d.open);
     if (anyOpen) {
       touchPad.releaseAll();
+      hideAutosavePillImmediate();
+      callbacks.onFlushAutoSave?.();
     }
     callbacks.onOverlayPauseChange?.(anyOpen);
     syncUpdateBannerVisibility();
@@ -311,6 +373,17 @@ export function initWebShell(i18n: I18nService, callbacks: ShellCallbacks) {
     applyTouchDirMode(next);
   };
 
+  const applyAutoSaveEnabled = (next: boolean): void => {
+    currentAutoSaveEnabled = next;
+    writeStoredAutoSaveEnabled(next);
+    callbacks.onAutoSaveEnabledChange?.(next);
+    syncPreferenceLabels();
+  };
+
+  const toggleAutoSaveEnabled = (): void => {
+    applyAutoSaveEnabled(!currentAutoSaveEnabled);
+  };
+
   const syncPreferenceLabels = (): void => {
     const isZh = i18n.locale === 'zh-CN';
     const isDesktopKeyboard = document.documentElement.dataset.input === 'keyboard';
@@ -333,6 +406,9 @@ export function initWebShell(i18n: I18nService, callbacks: ShellCallbacks) {
     }
     for (const el of document.querySelectorAll<HTMLElement>('.js-touch-dir-label')) {
       el.textContent = TOUCH_DIR_LABELS[touchMode];
+    }
+    for (const el of document.querySelectorAll<HTMLElement>('.js-autosave-label')) {
+      el.textContent = currentAutoSaveEnabled ? '开启（每步自动保存）' : '已关闭（仅手动存档）';
     }
     for (const el of document.querySelectorAll<HTMLElement>('.js-codex-open-label')) {
       el.textContent = isDesktopKeyboard ? `图鉴 (${annTotal}) [G]` : '图鉴';
@@ -794,25 +870,44 @@ export function initWebShell(i18n: I18nService, callbacks: ShellCallbacks) {
     return `${h}:${m}:${r}`;
   };
 
+  const formatSingleHeaderTag = (label: string, h: SaveSlotHeader | null): string => {
+    if (!h) return `${label} [空]`;
+    const lv = h.party?.[0]?.level ? `Lv.${h.party[0].level} ` : '';
+    const mapPart = h.mapName ? `${h.mapName} ` : '';
+    return `${label} [${mapPart}${lv}${formatSlotDuration(h.playtimeSec)}]`;
+  };
+
   async function refreshSaveSlotsSummary(): Promise<void> {
     if (!callbacks.onGetSaveHeaders) {
       saveSlotsSummaryEl.textContent = '';
       return;
     }
     try {
-      const headers = await callbacks.onGetSaveHeaders();
-      const nonNull = headers.filter((h) => h !== null);
-      if (nonNull.length === 0) {
+      const [headers, autos] = await Promise.all([
+        callbacks.onGetSaveHeaders(),
+        callbacks.onGetAutoSaveHeaders ? callbacks.onGetAutoSaveHeaders() : Promise.resolve(null),
+      ]);
+      const hasAnyManual = headers.some((h) => h !== null);
+      const hasAnyAuto = Boolean(autos?.latest || autos?.checkpoint);
+      if (!hasAnyManual && !hasAnyAuto) {
         saveSlotsSummaryEl.textContent =
-          '当前本地存档槽：1~4 号槽均为空（尚未保存游戏进度）。';
+          '当前本地存档：自动槽与 1~4 号手动槽均为空（开始游戏走动后将自动保存）。';
         return;
       }
-      const parts = headers.map((h, idx) => {
+      const autoParts: string[] = [];
+      if (autos) {
+        autoParts.push(formatSingleHeaderTag('自动最新', autos.latest));
+        autoParts.push(formatSingleHeaderTag('切图/战前备份', autos.checkpoint));
+      }
+      const manualParts = headers.map((h, idx) => {
         if (!h) return `槽${idx + 1} [空]`;
         const lv = h.party?.[0]?.level ? `Lv.${h.party[0].level} ` : '';
         return `槽${idx + 1} [${lv}${formatSlotDuration(h.playtimeSec)}]`;
       });
-      saveSlotsSummaryEl.textContent = `当前本地存档槽：${parts.join(' · ')}`;
+      saveSlotsSummaryEl.textContent =
+        autoParts.length > 0
+          ? `${autoParts.join(' · ')} ｜ 手动：${manualParts.join(' · ')}`
+          : `当前本地存档槽：${manualParts.join(' · ')}`;
     } catch {
       saveSlotsSummaryEl.textContent = '读取存档槽状态失败，请稍后重试。';
     }
@@ -908,6 +1003,31 @@ export function initWebShell(i18n: I18nService, callbacks: ShellCallbacks) {
   const exportBtn = document.getElementById('export-saves-btn')!;
   const importInput = document.getElementById('import-saves-input') as HTMLInputElement;
 
+  const handleQuickLoadAuto = (kind: AutoSaveKind): void => {
+    if (!callbacks.onLoadAutoSave) return;
+    void (async () => {
+      const res = await callbacks.onLoadAutoSave!(kind);
+      if (res.loaded) {
+        if (mountDialog.open) mountDialog.close();
+        showStatusToast(
+          kind === 'latest' ? '已读取最新自动存档' : '已回退至切图/战前安全备份',
+          1800,
+        );
+      } else if (res.reason) {
+        showStatusToast(res.reason, 3200);
+        window.alert(res.reason);
+      }
+    })();
+  };
+
+  loadAutoLatestBtn.addEventListener('click', () => {
+    handleQuickLoadAuto('latest');
+  });
+
+  loadAutoCheckpointBtn.addEventListener('click', () => {
+    handleQuickLoadAuto('checkpoint');
+  });
+
   openInGameSaveBtn.addEventListener('click', () => {
     if (!callbacks.onOpenInGameSave) return;
     void (async () => {
@@ -953,6 +1073,7 @@ export function initWebShell(i18n: I18nService, callbacks: ShellCallbacks) {
   });
 
   updateApplyBtn.addEventListener('click', () => {
+    callbacks.onFlushAutoSave?.();
     const targetId = pendingUpdateMeta?.buildId ?? String(Date.now());
     void applyUpdateReload(targetId);
   });
@@ -967,6 +1088,7 @@ export function initWebShell(i18n: I18nService, callbacks: ShellCallbacks) {
 
   checkUpdateBtn.addEventListener('click', () => {
     if (pendingUpdateMeta) {
+      callbacks.onFlushAutoSave?.();
       void applyUpdateReload(pendingUpdateMeta.buildId);
       return;
     }
@@ -1005,6 +1127,8 @@ export function initWebShell(i18n: I18nService, callbacks: ShellCallbacks) {
         toggleKeymapPreset();
       } else if (act === 'toggle-touch-dir') {
         toggleTouchDirMode();
+      } else if (act === 'toggle-autosave') {
+        toggleAutoSaveEnabled();
       } else if (act === 'open-codex') {
         openCodexModal();
       } else if (act === 'open-note') {
@@ -1424,6 +1548,9 @@ export function initWebShell(i18n: I18nService, callbacks: ShellCallbacks) {
     setWindowSkin(bmp: Bitmap | null) {
       skin.setWindowSkin(bmp);
       touchPad.setWindowSkin(bmp);
+    },
+    notifyAutoSaved(event: AutoSaveEvent) {
+      flashAutosavePill(event);
     },
   };
 }

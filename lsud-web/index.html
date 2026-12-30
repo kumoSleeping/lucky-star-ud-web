@@ -25,6 +25,7 @@
             aria-label="Lucky Star Universe Destiny 544x416 游戏画布"
           ></canvas>
           <div id="runtime-status" class="boot-toast" role="status" aria-live="polite" hidden></div>
+          <div id="autosave-pill" class="autosave-pill" aria-hidden="true" hidden>已自动存档</div>
           <aside id="update-banner" class="vx-win update-banner" role="region" aria-label="版本更新提示" hidden>
             <span id="update-banner-text" class="update-banner-text">
               发现新版本更新包，点击立即刷新应用（本地存档自动保留）。
@@ -253,6 +254,10 @@
           <section class="modal-section">
             <h2>操控方案与显示设置</h2>
             <div class="settings-grid">
+              <button type="button" id="autosave-toggle-btn" class="vx-btn setting-toggle-btn" data-action="toggle-autosave">
+                <span>现代自动存档</span>
+                <strong class="vx-sys-text js-autosave-label">开启（每步自动保存）</strong>
+              </button>
               <button type="button" id="keymap-toggle-btn" class="vx-btn setting-toggle-btn" data-action="toggle-keymap">
                 <span>键盘键位方案</span>
                 <strong class="vx-sys-text js-keymap-label">原版 VX（方向键 + Z/Enter）</strong>
@@ -278,14 +283,16 @@
           <hr class="vx-rule" />
 
           <section class="modal-section">
-            <h2>本地存储说明与存档备份</h2>
+            <h2>自动存档状态与本地存档备份</h2>
             <p>
-              存档保存在当前浏览器的本地存储中（游戏不会自动存档，请在地图画面按 <strong>X / Esc</strong> 打开菜单选择「存档」，或直接点下方「打开游戏内存档界面」写入槽位 1~4）。无痕窗口关闭后存档会清空；Safari 等连续 7 天未打开本页也可能清理存档，建议定期导出备份文件。
+              默认启用双槽逐步骤自动存档：每走一步、切换地图、进战前、事件结束与菜单变更均会自动保存至独立自动槽，绝不覆盖手动存档槽 1~4。无痕窗口关闭后存档会清空；Safari 等连续 7 天未打开本页也可能清理存档，建议定期导出备份文件。
             </p>
-            <p id="save-slots-summary" class="vx-sys-text">正在读取当前 4 个游戏存档槽状态...</p>
+            <p id="save-slots-summary" class="vx-sys-text tabular">正在读取自动存档与 1~4 号手动存档槽状态...</p>
             <p id="storage-persist-status" class="vx-muted-text">正在检查浏览器存档保留状态...</p>
             <div class="file-inputs">
-              <button type="button" id="open-ingame-save-btn" class="vx-btn">打开游戏内存档界面</button>
+              <button type="button" id="load-auto-latest-btn" class="vx-btn">读取最新自动档</button>
+              <button type="button" id="load-auto-checkpoint-btn" class="vx-btn">回退切图/战前备份</button>
+              <button type="button" id="open-ingame-save-btn" class="vx-btn">打开游戏内存读档界面</button>
               <button type="button" id="export-saves-btn" class="vx-btn">导出全部存档备份</button>
               <label class="vx-btn file-picker">
                 <span>导入存档备份</span>

@@ -1,7 +1,12 @@
 import type { LocaleCode } from '../i18n/types';
 import { RGSS_HEIGHT, RGSS_WIDTH } from '../render/bitmap';
 import { WindowHelp, WindowSelectable, WLH } from '../render/windowVx';
-import { MAX_SAVE_SLOTS, type SaveSlotHeader } from '../vfs/saveStore';
+import {
+  type AutoSaveKind,
+  MAX_SAVE_SLOTS,
+  type SaveSlotHeader,
+  type SaveSlotRecord,
+} from '../vfs/saveStore';
 import { SceneBase } from './sceneManager';
 import { SceneMap } from './sceneMap';
 
@@ -13,11 +18,15 @@ function formatPlaytime(sec: number): string {
   return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
 }
 
+type FileRowEntry =
+  | { kind: 'auto'; autoKind: AutoSaveKind; header: SaveSlotHeader }
+  | { kind: 'manual'; slot: number; header: SaveSlotHeader | null };
+
 /**
- * `081_Scene_File.rb` + `055_Window_SaveFile.rb`:
- * Authentic 4-slot VX Save/Load screen (`ファイル 1..4`) showing only slot label,
- * party walking sprites, and `HH:MM:SS` playtime, picking the latest save on Continue,
- * remembering `lastFileIndex`, and returning cleanly on save.
+ * `081_Scene_File.rb` + `055_Window_SaveFile.rb` + Modern Dual Auto-Save (`#1674`, `#1676`, `#1677`):
+ * - When `saving === true`: preserves authentic 4-slot manual save (`ファイル 1..4`) and `lastFileIndex` (`0..3`).
+ * - When `saving === false`: prepends non-empty `[自动] 最新进度` & `[自动] 切图/战前备份` above manual slots `1..4`,
+ *   auto-selecting the newest save on Continue without clobbering `lastFileIndex`.
  */
 export class SceneFile extends SceneBase {
   private readonly saving: boolean;
@@ -26,7 +35,8 @@ export class SceneFile extends SceneBase {
 
   private helpWindow!: WindowHelp;
   private slotListWindow!: WindowSelectable;
-  private headers: (SaveSlotHeader | null)[] = new Array(MAX_SAVE_SLOTS).fill(null);
+  private entries: FileRowEntry[] = [];
+  private rowHeight = 82;
   private busy = false;
 
   constructor(saving: boolean, fromTitle = false, fromEvent = false) {
@@ -47,28 +57,38 @@ export class SceneFile extends SceneBase {
         : rt.tTerm('vocab.load_message', 'どのファイルをロードしますか？'),
     );
 
+    this.rowHeight = Math.floor((RGSS_HEIGHT - 56 - 32) / MAX_SAVE_SLOTS);
     this.slotListWindow = new WindowSelectable(0, 56, RGSS_WIDTH, RGSS_HEIGHT - 56, this.manager.windowAssets);
-    this.slotListWindow.itemMax = MAX_SAVE_SLOTS;
-    this.slotListWindow.itemHeight = Math.floor((RGSS_HEIGHT - 56 - 32) / MAX_SAVE_SLOTS);
+    this.slotListWindow.itemHeight = this.rowHeight;
     this.slotListWindow.onPlayCursor = () => this.manager.sound.playCursor();
 
     await this.reloadHeaders();
 
-    // [B19] On Continue from Title select latest saved slot; otherwise restore lastFileIndex
-    let initialIdx = Math.min(MAX_SAVE_SLOTS - 1, Math.max(0, rt.getLastFileIndex?.() ?? 0));
-    if (this.fromTitle) {
+    // [B19] On Continue from Title select latest saved entry; on manual Save restore `lastFileIndex` (`0..3`)
+    const manualLastIdx = Math.min(MAX_SAVE_SLOTS - 1, Math.max(0, rt.getLastFileIndex?.() ?? 0));
+    let initialIdx = 0;
+
+    if (this.saving) {
+      initialIdx = manualLastIdx;
+    } else if (this.fromTitle) {
       let latestTime = -1;
-      for (let i = 0; i < this.headers.length; i++) {
-        const h = this.headers[i];
+      for (let i = 0; i < this.entries.length; i++) {
+        const h = this.entries[i]?.header;
         if (!h) continue;
         const ts = Date.parse(h.savedAt || '');
         const score = Number.isFinite(ts) ? ts : 0;
-        if (score >= latestTime) {
+        const entryKind = this.entries[i]!.kind;
+        // Let `latest` auto-save win exact-millisecond ties over `checkpoint`, while manual slots keep `>=` tie-break
+        if (score > latestTime || (score === latestTime && entryKind === 'manual')) {
           latestTime = score;
           initialIdx = i;
         }
       }
+    } else {
+      const autoOffset = this.entries.filter((e) => e.kind === 'auto').length;
+      initialIdx = autoOffset > 0 ? 0 : Math.min(this.entries.length - 1, manualLastIdx);
     }
+
     this.slotListWindow.index = initialIdx;
   }
 
@@ -86,23 +106,77 @@ export class SceneFile extends SceneBase {
     void this.reloadHeaders();
   }
 
+  private formatAutoLabel(autoKind: AutoSaveKind, isJa: boolean): string {
+    if (isJa) {
+      return autoKind === 'latest' ? 'オートセーブ（最新）' : 'オートセーブ（直前バックアップ）';
+    }
+    return autoKind === 'latest' ? '自动存档（最新每步进度）' : '自动存档（切图/战前备份）';
+  }
+
   private async reloadHeaders(): Promise<void> {
-    this.headers = await this.manager.saveStore.listSlots(MAX_SAVE_SLOTS);
-    const rowH = this.slotListWindow.itemHeight;
+    const manualHeaders = await this.manager.saveStore.listSlots(MAX_SAVE_SLOTS);
+    const nextEntries: FileRowEntry[] = [];
+
+    if (!this.saving && typeof this.manager.saveStore.listAutoSlots === 'function') {
+      const autoHeaders = await this.manager.saveStore.listAutoSlots();
+      if (autoHeaders.latest) {
+        nextEntries.push({ kind: 'auto', autoKind: 'latest', header: autoHeaders.latest });
+      }
+      if (autoHeaders.checkpoint) {
+        nextEntries.push({ kind: 'auto', autoKind: 'checkpoint', header: autoHeaders.checkpoint });
+      }
+    }
+
+    for (let s = 1; s <= MAX_SAVE_SLOTS; s++) {
+      nextEntries.push({ kind: 'manual', slot: s, header: manualHeaders[s - 1] ?? null });
+    }
+
+    this.entries = nextEntries;
+    const rowH = this.rowHeight;
+    this.slotListWindow.itemMax = this.entries.length;
+    if (this.slotListWindow.index >= this.entries.length) {
+      this.slotListWindow.index = Math.max(0, this.entries.length - 1);
+    }
+
     this.slotListWindow.createContents(
       this.slotListWindow.width - 32,
-      Math.max(this.slotListWindow.height - 32, MAX_SAVE_SLOTS * rowH),
+      Math.max(this.slotListWindow.height - 32, this.entries.length * rowH),
     );
     this.slotListWindow.contents.clear();
     const rt = this.manager.runtime;
+    const isJa = rt.i18n?.locale === 'ja';
     const fileWord = rt.tTerm('vocab.file', 'ファイル');
 
-    for (let i = 0; i < MAX_SAVE_SLOTS; i++) {
+    for (let i = 0; i < this.entries.length; i++) {
       const y = i * rowH;
-      const header = this.headers[i];
-      // [B19] Match `055_Window_SaveFile.rb`: slot title + walking sprites + playtime ONLY!
-      this.slotListWindow.contents.font.color = this.slotListWindow.normalColor();
-      this.slotListWindow.contents.drawText(4, y + 2, 160, WLH, `${fileWord} ${i + 1}`);
+      const entry = this.entries[i]!;
+      const header = entry.header;
+
+      if (entry.kind === 'auto') {
+        this.slotListWindow.contents.font.color = this.slotListWindow.systemColor();
+        this.slotListWindow.contents.drawText(
+          4,
+          y + 2,
+          280,
+          WLH,
+          this.formatAutoLabel(entry.autoKind, isJa),
+        );
+        if (entry.header.mapName) {
+          this.slotListWindow.contents.font.color = this.slotListWindow.normalColor();
+          this.slotListWindow.contents.drawText(
+            284,
+            y + 2,
+            this.slotListWindow.contents.width - 292,
+            WLH,
+            entry.header.mapName,
+            2,
+          );
+        }
+      } else {
+        // [B19] Match `055_Window_SaveFile.rb`: slot title + walking sprites + playtime ONLY!
+        this.slotListWindow.contents.font.color = this.slotListWindow.normalColor();
+        this.slotListWindow.contents.drawText(4, y + 2, 160, WLH, `${fileWord} ${entry.slot}`);
+      }
 
       if (header) {
         for (let m = 0; m < Math.min(4, header.party.length); m++) {
@@ -120,6 +194,7 @@ export class SceneFile extends SceneBase {
         );
       }
     }
+    this.slotListWindow.updateCursor();
   }
 
   public override update(): void {
@@ -144,11 +219,14 @@ export class SceneFile extends SceneBase {
     }
 
     if (snap.confirm || clicked) {
-      const slot = this.slotListWindow.index + 1;
+      const entry = this.entries[this.slotListWindow.index];
+      if (!entry) return;
       if (this.saving) {
-        void this.doSave(slot);
+        if (entry.kind === 'manual') {
+          void this.doSave(entry.slot);
+        }
       } else {
-        void this.doLoad(slot);
+        void this.doLoadEntry(entry);
       }
     }
   }
@@ -176,10 +254,14 @@ export class SceneFile extends SceneBase {
     }
   }
 
-  private async doLoad(slot: number): Promise<void> {
-    let rec: Awaited<ReturnType<typeof this.manager.saveStore.loadSlot>> = null;
+  private async doLoadEntry(entry: FileRowEntry): Promise<void> {
+    let rec: SaveSlotRecord | null = null;
     try {
-      rec = await this.manager.saveStore.loadSlot(slot);
+      if (entry.kind === 'auto') {
+        rec = await this.manager.saveStore.loadAutoSlot(entry.autoKind);
+      } else {
+        rec = await this.manager.saveStore.loadSlot(entry.slot);
+      }
     } catch (err) {
       this.manager.sound.playBuzzer();
       const msg = `读取存档槽失败: ${err instanceof Error ? err.message : String(err)}`;
@@ -193,11 +275,19 @@ export class SceneFile extends SceneBase {
     }
     this.busy = true;
     try {
-      this.manager.runtime.setLastFileIndex?.(slot - 1);
+      const rt = this.manager.runtime;
+      if (entry.kind === 'manual') {
+        rt.setLastFileIndex?.(entry.slot - 1);
+      }
       this.manager.sound.playLoad();
       this.manager.audio.fadeoutBgm(400);
-      await this.manager.runtime.restoreFromSave(rec.payload);
-      this.manager.runtime.setLastFileIndex?.(slot - 1);
+      await rt.restoreFromSave(rec.payload);
+      if (entry.kind === 'manual') {
+        rt.setLastFileIndex?.(entry.slot - 1);
+      }
+      this.manager.autoSave?.resetSessionState(
+        rt.isSaveDisabled() ? null : rt.buildSaveSnapshot(0),
+      );
       await this.manager.goto(new SceneMap(), 20);
     } catch (err) {
       this.manager.sound.playBuzzer();

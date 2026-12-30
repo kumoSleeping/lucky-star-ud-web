@@ -183,6 +183,7 @@ export interface MapRuntimeAdapter {
   characters: CharacterSpriteView[];
   playerX: number;
   playerY: number;
+  playerMoving?: boolean;
   transferring: boolean;
   update(dir4: 0 | 2 | 4 | 6 | 8, dashing: boolean, confirm: boolean): void;
   performTransfer(): Promise<void> | void;

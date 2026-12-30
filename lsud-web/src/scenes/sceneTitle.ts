@@ -107,6 +107,7 @@ export class SceneTitle extends SceneBase {
     this.busy = true;
     this.manager.sound.playDecision();
     this.manager.audio.fadeoutBgm(500);
+    this.manager.autoSave?.resetSessionState(null);
     await this.manager.runtime.setupNewGame();
     await this.manager.goto(new SceneMap(), 20);
   }

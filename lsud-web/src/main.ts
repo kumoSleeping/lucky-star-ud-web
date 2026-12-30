@@ -57,11 +57,45 @@ async function boot(): Promise<void> {
     onKeymapPresetChange(nextPreset) {
       sceneManager?.input.setKeymapPreset(nextPreset);
     },
+    onAutoSaveEnabledChange(enabled) {
+      sceneManager?.autoSave.setEnabled(enabled);
+    },
+    onFlushAutoSave() {
+      sceneManager?.autoSave.flushSync();
+    },
     onClearInputs() {
       sceneManager?.input.clearAll();
     },
     async onGetSaveHeaders() {
       return saveStore.listSlots();
+    },
+    async onGetAutoSaveHeaders() {
+      sceneManager?.autoSave.flushSync();
+      return saveStore.listAutoSlots();
+    },
+    async onLoadAutoSave(kind) {
+      if (!sceneManager) {
+        return { loaded: false, reason: '游戏尚在加载中，请稍候。' };
+      }
+      sceneManager.autoSave.flushSync();
+      const rec = await saveStore.loadAutoSlot(kind);
+      if (!rec) {
+        return {
+          loaded: false,
+          reason:
+            kind === 'latest'
+              ? '当前尚无自动存档记录；请先进入可行动地图触发自动存档。'
+              : '当前尚无切图或战前备份节点；在地图行动或切换场景后将自动生成。',
+        };
+      }
+      sceneManager.sound.playLoad();
+      sceneManager.audio.fadeoutBgm(400);
+      await sceneManager.runtime.restoreFromSave(rec.payload);
+      sceneManager.autoSave.resetSessionState(
+        sceneManager.runtime.isSaveDisabled() ? null : sceneManager.runtime.buildSaveSnapshot(0),
+      );
+      await sceneManager.goto(new SceneMap(), 20);
+      return { loaded: true };
     },
     async onOpenInGameSave() {
       if (!sceneManager) {
@@ -107,10 +141,20 @@ async function boot(): Promise<void> {
       try {
         text = await file.text();
         // Pre-validate JSON structure before asking user to overwrite existing saves
-        const parsed = JSON.parse(text) as { format?: string; slots?: unknown; header?: unknown; payload?: unknown };
+        const parsed = JSON.parse(text) as {
+          format?: string;
+          slots?: unknown;
+          autoSlots?: unknown;
+          header?: unknown;
+          payload?: unknown;
+        };
         const looksValid =
-          Boolean(parsed && parsed.format === 'lsud-web-save-bundle' && parsed.slots && typeof parsed.slots === 'object') ||
-          Boolean(parsed && parsed.header && parsed.payload !== undefined);
+          Boolean(
+            parsed &&
+              parsed.format === 'lsud-web-save-bundle' &&
+              ((parsed.slots && typeof parsed.slots === 'object') ||
+                (parsed.autoSlots && typeof parsed.autoSlots === 'object')),
+          ) || Boolean(parsed && parsed.header && parsed.payload !== undefined);
         if (!looksValid) {
           throw new Error('文件不是有效的 LSUD 存档备份 JSON 格式');
         }
@@ -213,8 +257,10 @@ async function boot(): Promise<void> {
     runtime: runtimeAdapter,
     createTitleScene: () => new SceneTitle(),
     onStatusText: (txt) => shell.setStatus(txt),
+    onAutoSaved: (ev) => shell.notifyAutoSaved(ev),
   });
   sceneManager.input.setKeymapPreset(prefs.keymapPreset);
+  sceneManager.autoSave.setEnabled(prefs.autoSaveEnabled);
 
   // Sync initial overlay pause state (e.g. when first-visit disclaimer modal is open at boot!)
   sceneManager.setOverlayPaused(Boolean(document.querySelector('dialog[open]')));

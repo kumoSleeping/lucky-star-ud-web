@@ -335,6 +335,7 @@ export function createSceneRuntimeAdapter(
     },
     get playerX() { return getRuntime().player.x; },
     get playerY() { return getRuntime().player.y; },
+    get playerMoving() { return getRuntime().player.isMoving(); },
     get transferring() { return getRuntime().player.isTransfer(); },
     update(dir4: 0 | 2 | 4 | 6 | 8, dashing: boolean, confirm: boolean): void {
       // [B10] Never advance interpreter/map while an async transfer is loading the next map!

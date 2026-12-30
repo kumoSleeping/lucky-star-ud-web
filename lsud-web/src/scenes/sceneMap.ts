@@ -80,6 +80,13 @@ export class SceneMap extends SceneBase {
   private lastAmbientSig = '';
   private wasMessageVisible = false;
 
+  // Step-by-step modern auto-save state tracking (#1674, #1676, #1677)
+  private lastSavedMapId = -1;
+  private lastSavedTileX = -1;
+  private lastSavedTileY = -1;
+  private wasFieldBusy = false;
+  private pendingPostSceneAutoSave = false;
+
   public override async start(): Promise<void> {
     this.tilemap = new TilemapVX();
     this.weather = new SpritesetWeather();
@@ -95,6 +102,7 @@ export class SceneMap extends SceneBase {
   public override onResume(): void {
     // [C6] Immediately restore current map ambient context when returning from menu/shop/battle
     this.lastAmbientSig = '';
+    this.pendingPostSceneAutoSave = true;
     this.syncAmbientAnnotations();
   }
 
@@ -191,6 +199,7 @@ export class SceneMap extends SceneBase {
       this.transferPhase === 'none' &&
       !rt.map.transferring &&
       !rt.message.visible &&
+      rt.message.texts.length === 0 &&
       !rt.isInterpreterRunning?.()
     );
   }
@@ -203,6 +212,7 @@ export class SceneMap extends SceneBase {
 
     // [C5] Handle 30f black fadeout -> async transfer -> 15f black hold -> 30f black fadein (`075_Scene_Map.rb:208-235`)
     if (this.transferPhase !== 'none') {
+      this.wasFieldBusy = true;
       if (this.transferPhase === 'fadeout') {
         this.transferFadeTimer += 1;
         if (this.transferFadeTimer >= SceneMap.TRANSFER_FADE_FRAMES) {
@@ -271,6 +281,7 @@ export class SceneMap extends SceneBase {
     this.syncAmbientAnnotations();
 
     if (rt.message.visible) {
+      this.wasFieldBusy = true;
       return;
     }
 
@@ -278,12 +289,23 @@ export class SceneMap extends SceneBase {
     if (map.transferring) {
       this.transferPhase = 'fadeout';
       this.transferFadeTimer = 0;
+      this.wasFieldBusy = true;
       return;
     }
 
     // 2. Random encounter ([B2] passes `isRandomEncounter = true`)
     const enc = map.checkEncounter();
     if (enc) {
+      // Save pre-battle checkpoint on the clean idle field right before random battle starts (#1677)
+      this.lastSavedMapId = map.mapId;
+      this.lastSavedTileX = map.playerX;
+      this.lastSavedTileY = map.playerY;
+      this.pendingPostSceneAutoSave = true;
+      this.manager.triggerCleanAutoSave?.({
+        reason: 'pre_battle',
+        rotateCheckpoint: true,
+        immediate: true,
+      });
       this.callBattle(enc.troopId, enc.canEscape, enc.canLose, true);
       return;
     }
@@ -302,22 +324,73 @@ export class SceneMap extends SceneBase {
     // 4. Interpreter-requested scene transitions
     const next = rt.consumeNextScene();
     if (next.scene === 'battle' && next.troopId) {
+      // Commit cached clean pre-event snapshot right before Boss/event battle without mid-event closures (#1677)
+      this.pendingPostSceneAutoSave = true;
+      this.manager.autoSave?.commitCachedPreBattleCheckpoint(rt.isSaveDisabled());
       this.callBattle(next.troopId, Boolean(next.canEscape), Boolean(next.canLose), false);
+      return;
     } else if (next.scene === 'shop' && next.shopGoods) {
+      this.pendingPostSceneAutoSave = true;
       void this.manager.call(
         new SceneShop(next.shopGoods, Boolean(next.shopPurchaseOnly)),
         12,
       );
+      return;
     } else if (next.scene === 'name' && next.nameActorId) {
+      this.pendingPostSceneAutoSave = true;
       void this.manager.call(new SceneName(next.nameActorId, next.nameMaxChar ?? 8), 12);
+      return;
     } else if (next.scene === 'menu') {
+      this.pendingPostSceneAutoSave = true;
       void this.manager.call(new SceneMenu(), 10);
+      return;
     } else if (next.scene === 'save') {
       void this.manager.call(new SceneFile(true, false, true), 12);
+      return;
     } else if (next.scene === 'gameover') {
       void this.manager.goto(new SceneGameover(), 20);
+      return;
     } else if (next.scene === 'title') {
       void this.manager.softReset();
+      return;
+    }
+
+    // 5. Step-by-step Modern Auto-Save on clean idle field boundaries (#1674, #1676, #1677)
+    if (rt.isInterpreterRunning?.()) {
+      this.wasFieldBusy = true;
+      return;
+    }
+
+    if (!map.playerMoving && map.mapId > 0 && rt.getPartyMembers().length > 0) {
+      if (map.mapId !== this.lastSavedMapId) {
+        const hadPrevMap = this.lastSavedMapId > 0;
+        this.lastSavedMapId = map.mapId;
+        this.lastSavedTileX = map.playerX;
+        this.lastSavedTileY = map.playerY;
+        this.wasFieldBusy = false;
+        this.pendingPostSceneAutoSave = false;
+        this.manager.triggerCleanAutoSave?.({
+          reason: 'transfer',
+          rotateCheckpoint: hadPrevMap,
+          immediate: true,
+        });
+      } else if (this.wasFieldBusy || this.pendingPostSceneAutoSave) {
+        this.lastSavedTileX = map.playerX;
+        this.lastSavedTileY = map.playerY;
+        this.wasFieldBusy = false;
+        this.pendingPostSceneAutoSave = false;
+        this.manager.triggerCleanAutoSave?.({
+          reason: 'event_end',
+          immediate: true,
+        });
+      } else if (map.playerX !== this.lastSavedTileX || map.playerY !== this.lastSavedTileY) {
+        this.lastSavedTileX = map.playerX;
+        this.lastSavedTileY = map.playerY;
+        this.manager.triggerCleanAutoSave?.({
+          reason: 'step',
+          immediate: false,
+        });
+      }
     }
   }
 

@@ -20,6 +20,7 @@ import { SceneBase, SceneManager } from '../src/scenes/sceneManager';
 import { AssetVFS } from '../src/vfs/assetVfs';
 import { SceneShop } from '../src/scenes/sceneShop';
 import { SceneTitle } from '../src/scenes/sceneTitle';
+import { AutoSaveController } from '../src/vfs/autoSave';
 import { MAX_SAVE_SLOTS, SaveStore } from '../src/vfs/saveStore';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -2511,5 +2512,284 @@ describe('Real Gameplay & Engine Audit Regression Suite (A1-A5, B1-B21, C1-C6, D
     );
     expect(reloadCalls.every((c) => c.cache === 'reload')).toBe(true);
     expect(replacedHref).toBe('http://127.0.0.1:4173/index.html?v=abcdef123456');
+  });
+
+  it('auto-saves every completed map step, rotates safe checkpoints on transfer/pre-battle without overwriting under saveDisabled or mid-event, and loads cleanly via SceneFile without shifting manual lastFileIndex', async () => {
+    const db = await loadGameDatabase(readGameData);
+    const i18n = new I18nService({ initialLocale: 'zh-CN', initialAnnotationMode: 'all' });
+    let rt = new GameRuntime(db, { seed: 7777, i18n });
+    const adapter = createSceneRuntimeAdapter(
+      () => rt,
+      () => {
+        rt = new GameRuntime(db, { seed: 7777, i18n });
+        return rt;
+      },
+      i18n,
+    );
+    await adapter.setupNewGame();
+    // Place party on playable Map045 (Wind Knight Town) at a walkable tile with no autorun cutscene
+    rt.party.addActor(1);
+    rt.actors.get(1)!.recoverAll();
+    await rt.map.setupAsync(45);
+    rt.map.interpreter.clear();
+    rt.message.clear();
+    // Find an open walkable 2-tile pair on Map045 without touch events
+    let startX = 10;
+    let startY = 10;
+    let walkDir: 0 | 2 | 4 | 6 | 8 = 0;
+    let targetX = 10;
+    let targetY = 10;
+    outer: for (let y = 3; y < rt.map.height - 3; y++) {
+      for (let x = 3; x < rt.map.width - 3; x++) {
+        if (!rt.player.isPassable(x, y)) continue;
+        if (rt.map.eventsXy(x, y).length > 0) continue;
+        for (const [d, dx, dy] of [
+          [6, 1, 0],
+          [4, -1, 0],
+          [2, 0, 1],
+          [8, 0, -1],
+        ] as const) {
+          const nx = x + dx;
+          const ny = y + dy;
+          if (rt.player.isPassable(nx, ny) && rt.map.eventsXy(nx, ny).length === 0) {
+            startX = x;
+            startY = y;
+            walkDir = d;
+            targetX = nx;
+            targetY = ny;
+            break outer;
+          }
+        }
+      }
+    }
+    expect(walkDir).not.toBe(0);
+    rt.player.moveto(startX, startY);
+
+    const store = new SaveStore(`lsud-test-autosave-${Date.now()}`);
+    const savedEvents: Array<{ kind: string; reason: string; mapId: number }> = [];
+    const autoSave = new AutoSaveController({
+      saveStore: store,
+      debounceMs: 300,
+      initialEnabled: true,
+      onSaved: (ev) => savedEvents.push({ kind: ev.kind, reason: ev.reason, mapId: ev.header.mapId }),
+    });
+
+    const dummyBmp = new Bitmap(128, 128);
+    let activeDir4: 0 | 2 | 4 | 6 | 8 = 0;
+    let nextSnap = {
+      up: false,
+      down: false,
+      left: false,
+      right: false,
+      pageUp: false,
+      pageDown: false,
+      confirm: false,
+      cancel: false,
+      confirmHeld: false,
+      pointerX: -1,
+      pointerY: -1,
+      pointerClicked: false,
+      pointerMoved: false,
+    };
+
+    const mockMgr = {
+      runtime: adapter,
+      saveStore: store,
+      autoSave,
+      vfs: { system: async () => dummyBmp, getBitmapSync: () => dummyBmp },
+      windowAssets: {
+        getWindowSkin: () => dummyBmp,
+        getIconSet: () => dummyBmp,
+        getFace: () => dummyBmp,
+        getCharacter: () => dummyBmp,
+        getSystem: () => dummyBmp,
+      },
+      spriteAssets: {
+        getAnimation: () => dummyBmp,
+        getBattler: () => dummyBmp,
+        getCharacter: () => dummyBmp,
+        getPicture: () => dummyBmp,
+        getSystem: () => dummyBmp,
+        playSe: () => {},
+      },
+      audio: {
+        playBgm: async () => {},
+        stopBgm: () => {},
+        fadeoutBgm: () => {},
+        getLastBgm: () => null,
+        playBgs: async () => {},
+        stopBgs: () => {},
+        fadeoutBgs: () => {},
+        getLastBgs: () => null,
+        playMe: async () => {},
+        stopMe: () => {},
+        playSe: async () => {},
+        stopSe: () => {},
+      },
+      sound: {
+        playCursor: () => {},
+        playDecision: () => {},
+        playCancel: () => {},
+        playBuzzer: () => {},
+        playSave: () => {},
+        playLoad: () => {},
+        playBattleStart: () => {},
+      },
+      input: {
+        press: () => false,
+        trigger: () => false,
+        dir4: () => activeDir4,
+        pointerRightClicked: false,
+        pointerClicked: false,
+        toWindowSnapshot: () => nextSnap,
+      },
+      triggerCleanAutoSave(opts: Parameters<SceneManager['triggerCleanAutoSave']>[0]) {
+        if (adapter.map.mapId <= 0 || adapter.getPartyMembers().length === 0) return;
+        if (adapter.message.visible || adapter.isInterpreterRunning?.() || adapter.map.transferring) return;
+        const snap = adapter.buildSaveSnapshot(0);
+        autoSave.recordCleanSnapshot(snap, {
+          ...opts,
+          saveDisabled: adapter.isSaveDisabled(),
+        });
+      },
+      notifySavesChanged: () => {},
+      hasStackedScene: () => true,
+      renderMenuBackground: () => {},
+      returnScene: () => {},
+      goto: async () => {},
+      call: async () => {},
+      softReset: async () => {},
+      preloadCoreSystemAssets: async () => {},
+      reportStatus: () => {},
+    } as unknown as SceneManager;
+
+    const mapScene = new SceneMap();
+    mapScene.bindManager(mockMgr);
+    await mapScene.start();
+
+    // 1. Initial idle frame on Map045 seeds `latest` + initial `checkpoint` without touching manual slots 1..4
+    mapScene.update();
+    await autoSave.waitForIdle();
+    await new Promise((r) => setTimeout(r, 15));
+    expect((await store.listSlots(MAX_SAVE_SLOTS)).every((h) => h === null)).toBe(true);
+    expect(await store.hasAnySave()).toBe(true);
+    const initLatest = await store.loadAutoSlot<{ player: { x: number; y: number }; map: { mapId: number } }>('latest');
+    expect(initLatest?.payload.map.mapId).toBe(45);
+    expect(initLatest?.payload.player).toMatchObject({ x: startX, y: startY });
+
+    // 2. Mid-step & synchronous unload flush: step 1 tile onto adjacent open walkable tile
+    activeDir4 = walkDir;
+
+    // First frame starts movement: playerMoving is true -> MUST NOT record half-step yet!
+    mapScene.update();
+    activeDir4 = 0;
+    expect(adapter.map.playerMoving).toBe(true);
+    expect(autoSave.flushSync()).toBe(false);
+
+    // Step remaining movement frames until player lands on target tile
+    for (let f = 0; f < 24 && adapter.map.playerMoving; f++) {
+      mapScene.update();
+    }
+    expect(adapter.map.playerMoving).toBe(false);
+    expect(adapter.map.playerX).toBe(targetX);
+    expect(adapter.map.playerY).toBe(targetY);
+
+    // Simulate sudden tab close (`flushSync`) BEFORE the 300ms debounce fires -> step MUST persist synchronously!
+    expect(autoSave.flushSync()).toBe(true);
+    await autoSave.waitForIdle();
+    const afterStep = await store.loadAutoSlot<{ player: { x: number; y: number } }>('latest');
+    expect(afterStep?.payload.player).toMatchObject({ x: targetX, y: targetY });
+
+    // 3. Mid-dialogue closure safety: while message window is open/waiting for confirm, gold change MUST NOT leak into auto-save!
+    rt.message.texts.push('对话进行中');
+    adapter.gainGold(555);
+    for (let f = 0; f < 30; f++) {
+      mapScene.update();
+    }
+    await autoSave.waitForIdle();
+    expect(rt.message.visible).toBe(true);
+    expect((await store.loadAutoSlot('latest'))?.header.gold).toBe(0);
+
+    // Player presses Confirm to close dialogue -> VX window close finishes -> `event_end` immediately auto-saves 555 gold!
+    nextSnap = { ...nextSnap, confirm: true };
+    mapScene.update();
+    nextSnap = { ...nextSnap, confirm: false };
+    for (let f = 0; f < 20; f++) {
+      mapScene.update();
+    }
+    await autoSave.waitForIdle();
+    expect(rt.message.visible).toBe(false);
+    expect((await store.loadAutoSlot('latest'))?.header.gold).toBe(555);
+
+    // 4. Map transfer rotates previous Map045 safe snapshot into `checkpoint`, and `saveDisabled` NEVER overwrites `checkpoint`!
+    await rt.map.setupAsync(1);
+    rt.map.interpreter.clear();
+    rt.player.moveto(10, 12);
+    mapScene.update();
+    await autoSave.waitForIdle();
+
+    const cpAfterTransfer = await store.loadAutoSlot<{ map: { mapId: number }; player: { x: number; y: number } }>('checkpoint');
+    const ltAfterTransfer = await store.loadAutoSlot<{ map: { mapId: number }; player: { x: number; y: number } }>('latest');
+    expect(cpAfterTransfer?.payload.map.mapId).toBe(45);
+    expect(cpAfterTransfer?.payload.player).toMatchObject({ x: targetX, y: targetY });
+    expect(ltAfterTransfer?.payload.map.mapId).toBe(1);
+
+    // Enable saveDisabled and switch to Map028 -> `latest` updates to Map028, but `checkpoint` MUST stay on safe Map045!
+    rt.system.saveDisabled = true;
+    await rt.map.setupAsync(28);
+    rt.map.interpreter.clear();
+    rt.player.moveto(5, 6);
+    mapScene.update();
+    await autoSave.waitForIdle();
+    expect((await store.loadAutoSlot('latest'))?.header.mapId).toBe(28);
+    expect((await store.loadAutoSlot('checkpoint'))?.header.mapId).toBe(45);
+    rt.system.saveDisabled = false;
+
+    // 5. Menu resume auto-saves changes, and `SceneFile` Continue lists 2 auto-saves + 4 manual slots without shifting `lastFileIndex`!
+    const menuScene = new SceneMenu();
+    menuScene.bindManager(mockMgr);
+    menuScene.start();
+    adapter.gainGold(222);
+    menuScene.onResume();
+    await autoSave.waitForIdle();
+    expect((await store.loadAutoSlot('latest'))?.header.gold).toBe(777);
+    menuScene.terminate();
+
+    adapter.setLastFileIndex?.(2); // Manual Slot 3 remembered
+    const loadScene = new SceneFile(false, true, false);
+    loadScene.bindManager(mockMgr);
+    await loadScene.start();
+    const loadWin = (loadScene as unknown as { slotListWindow: { itemMax: number; index: number } }).slotListWindow;
+    expect(loadWin.itemMax).toBe(6); // 2 auto slots + 4 manual slots
+    expect(loadWin.index).toBe(0); // newest auto-save selected first!
+
+    // Load `checkpoint` (index 1 -> Map045 safe backup) and confirm manual `lastFileIndex` stays 2 (Slot 3)!
+    loadWin.index = 1;
+    nextSnap = { ...nextSnap, confirm: true };
+    loadScene.update();
+    nextSnap = { ...nextSnap, confirm: false };
+    await new Promise((r) => setTimeout(r, 30));
+    expect(adapter.map.mapId).toBe(45);
+    expect(adapter.map.playerX).toBe(targetX);
+    expect(adapter.map.playerY).toBe(targetY);
+    expect(adapter.getLastFileIndex?.()).toBe(2);
+
+    const manualSaveScene = new SceneFile(true, false, false);
+    manualSaveScene.bindManager(mockMgr);
+    await manualSaveScene.start();
+    const saveWin = (manualSaveScene as unknown as { slotListWindow: { itemMax: number; index: number } }).slotListWindow;
+    expect(saveWin.itemMax).toBe(4);
+    expect(saveWin.index).toBe(2);
+    manualSaveScene.terminate();
+    loadScene.terminate();
+    mapScene.terminate();
+
+    // 6. Export / Import JSON bundle round-trips auto-only saves cleanly
+    const bundleJson = await store.exportAllSlotsJson();
+    const storeImported = new SaveStore(`lsud-test-autosave-import-${Date.now()}`);
+    const importedCount = await storeImported.importAllSlotsJson(bundleJson);
+    expect(importedCount).toBe(2);
+    expect((await storeImported.loadAutoSlot('latest'))?.header.gold).toBe(777);
+    expect((await storeImported.loadAutoSlot('checkpoint'))?.header.mapId).toBe(45);
   });
 });

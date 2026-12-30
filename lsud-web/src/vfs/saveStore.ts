@@ -1,14 +1,25 @@
 /**
- * IndexedDB Save Store for RPG Maker VX's 4 Save Slots (`Save1..Save4`)
- * with pure-JSON clone sanitization, automatic `localStorage` + in-memory
- * fallback if IndexedDB is blocked or fails, and JSON export/import helpers.
+ * IndexedDB Save Store for RPG Maker VX's 4 Manual Save Slots (`Save1..Save4`)
+ * plus Dedicated Dual Modern Auto-Save Slots (`latest` & `checkpoint`),
+ * with pure-JSON clone sanitization, synchronous `localStorage` + in-memory
+ * dual-write fallback (surviving sudden `pagehide` / refresh), and JSON export/import.
  */
 
 export const MAX_SAVE_SLOTS = 4;
+export type AutoSaveKind = 'latest' | 'checkpoint';
+export const AUTO_SLOT_LATEST_NUM = 0;
+export const AUTO_SLOT_CHECKPOINT_NUM = -1;
+
 const DB_NAME = 'lsud-web-saves';
 const DB_VERSION = 1;
 const STORE_NAME = 'slots';
 const LS_FALLBACK_PREFIX = 'lsud_save_slot_v1_';
+const LS_AUTO_FALLBACK_PREFIX = 'lsud_autosave_v1_';
+
+const AUTO_IDB_KEYS: Record<AutoSaveKind, string> = {
+  latest: 'auto_latest',
+  checkpoint: 'auto_checkpoint',
+};
 
 export interface SavePartyMemberSummary {
   actorId: number;
@@ -36,6 +47,11 @@ export interface SaveSlotRecord<TPayload = unknown> {
   payload: TPayload;
 }
 
+export interface AutoSaveHeaders {
+  latest: SaveSlotHeader | null;
+  checkpoint: SaveSlotHeader | null;
+}
+
 function isIndexedDbAvailable(): boolean {
   return typeof indexedDB !== 'undefined' && indexedDB !== null;
 }
@@ -44,9 +60,19 @@ function sanitizeForStorage<T>(obj: T): T {
   return JSON.parse(JSON.stringify(obj)) as T;
 }
 
+function parseSavedTimestamp(savedAt: string | undefined): number {
+  const ts = Date.parse(savedAt || '');
+  return Number.isFinite(ts) ? ts : 0;
+}
+
+function autoKindToSlotNum(kind: AutoSaveKind): number {
+  return kind === 'latest' ? AUTO_SLOT_LATEST_NUM : AUTO_SLOT_CHECKPOINT_NUM;
+}
+
 export class SaveStore {
   private readonly dbName: string;
   private memoryStore = new Map<number, SaveSlotRecord>();
+  private autoMemoryStore = new Map<AutoSaveKind, SaveSlotRecord>();
   private dbPromise: Promise<IDBDatabase> | null = null;
 
   constructor(dbName = DB_NAME) {
@@ -55,6 +81,10 @@ export class SaveStore {
 
   private lsKey(slot: number): string {
     return `${this.dbName}:${LS_FALLBACK_PREFIX}${slot}`;
+  }
+
+  private autoLsKey(kind: AutoSaveKind): string {
+    return `${this.dbName}:${LS_AUTO_FALLBACK_PREFIX}${kind}`;
   }
 
   private writeLocalFallback(slot: number, record: SaveSlotRecord): void {
@@ -90,6 +120,44 @@ export class SaveStore {
     if (typeof localStorage === 'undefined') return;
     try {
       localStorage.removeItem(this.lsKey(slot));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  private writeAutoLocalFallback(kind: AutoSaveKind, record: SaveSlotRecord): void {
+    this.autoMemoryStore.set(kind, record);
+    if (typeof localStorage === 'undefined') return;
+    try {
+      localStorage.setItem(this.autoLsKey(kind), JSON.stringify(record));
+    } catch {
+      // Ignore localStorage quota limits when IndexedDB succeeded
+    }
+  }
+
+  private readAutoLocalFallback<TPayload = unknown>(kind: AutoSaveKind): SaveSlotRecord<TPayload> | null {
+    const mem = this.autoMemoryStore.get(kind);
+    if (mem) return mem as SaveSlotRecord<TPayload>;
+    if (typeof localStorage === 'undefined') return null;
+    try {
+      const raw = localStorage.getItem(this.autoLsKey(kind));
+      if (!raw) return null;
+      const parsed = JSON.parse(raw) as SaveSlotRecord<TPayload>;
+      if (parsed && parsed.header && parsed.payload !== undefined) {
+        this.autoMemoryStore.set(kind, parsed);
+        return parsed;
+      }
+    } catch {
+      // Ignore malformed fallback data
+    }
+    return null;
+  }
+
+  private deleteAutoLocalFallback(kind: AutoSaveKind): void {
+    this.autoMemoryStore.delete(kind);
+    if (typeof localStorage === 'undefined') return;
+    try {
+      localStorage.removeItem(this.autoLsKey(kind));
     } catch {
       // Ignore storage errors
     }
@@ -137,6 +205,12 @@ export class SaveStore {
     }
   }
 
+  private assertAutoKind(kind: AutoSaveKind): void {
+    if (kind !== 'latest' && kind !== 'checkpoint') {
+      throw new RangeError(`Auto-save kind must be 'latest' or 'checkpoint', got ${String(kind)}`);
+    }
+  }
+
   public async saveSlot<TPayload>(slot: number, record: SaveSlotRecord<TPayload>): Promise<void> {
     this.assertSlot(slot);
     void this.requestPersistentStorage();
@@ -167,6 +241,122 @@ export class SaveStore {
         throw err;
       }
     }
+  }
+
+  /**
+   * Synchronously sanitizes and writes an auto-save slot to memory + `localStorage`
+   * so sudden `pagehide` / `visibilitychange` / reload flushes complete before unload.
+   */
+  public saveAutoSlotSync<TPayload>(
+    kind: AutoSaveKind,
+    record: SaveSlotRecord<TPayload>,
+  ): SaveSlotRecord<TPayload> {
+    this.assertAutoKind(kind);
+    const slotNum = autoKindToSlotNum(kind);
+    const normalized = sanitizeForStorage<SaveSlotRecord<TPayload>>({
+      header: {
+        ...record.header,
+        slot: slotNum,
+        savedAt: record.header.savedAt || new Date().toISOString(),
+      },
+      payload: record.payload,
+    });
+    this.writeAutoLocalFallback(kind, normalized);
+    return normalized;
+  }
+
+  public async saveAutoSlot<TPayload>(
+    kind: AutoSaveKind,
+    record: SaveSlotRecord<TPayload>,
+  ): Promise<SaveSlotRecord<TPayload>> {
+    const normalized = this.saveAutoSlotSync(kind, record);
+    if (!isIndexedDbAvailable()) {
+      return normalized;
+    }
+    const idbKey = AUTO_IDB_KEYS[kind];
+    try {
+      const db = await this.openDb();
+      await new Promise<void>((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(normalized, idbKey);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error ?? new Error('IndexedDB auto-save write error'));
+        tx.onabort = () => reject(tx.error ?? new Error('IndexedDB auto-save write aborted'));
+      });
+    } catch (err) {
+      this.dbPromise = null;
+      if (!this.readAutoLocalFallback(kind)) {
+        throw err;
+      }
+    }
+    return normalized;
+  }
+
+  public async loadAutoSlot<TPayload = unknown>(
+    kind: AutoSaveKind,
+  ): Promise<SaveSlotRecord<TPayload> | null> {
+    this.assertAutoKind(kind);
+    const fromLs = this.readAutoLocalFallback<TPayload>(kind);
+    if (!isIndexedDbAvailable()) {
+      return fromLs;
+    }
+
+    const idbKey = AUTO_IDB_KEYS[kind];
+    try {
+      const db = await this.openDb();
+      const fromIdb = await new Promise<SaveSlotRecord<TPayload> | null>((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).get(idbKey);
+        req.onsuccess = () => resolve((req.result as SaveSlotRecord<TPayload> | undefined) ?? null);
+        req.onerror = () => reject(req.error ?? new Error('IndexedDB auto-save read failed'));
+      });
+
+      if (fromIdb && fromLs) {
+        // If a synchronous `pagehide` flush wrote a newer snapshot to `localStorage` before IDB finished, prefer the newer one!
+        if (parseSavedTimestamp(fromLs.header?.savedAt) > parseSavedTimestamp(fromIdb.header?.savedAt)) {
+          this.autoMemoryStore.set(kind, fromLs);
+          return fromLs;
+        }
+      }
+      if (fromIdb) {
+        this.autoMemoryStore.set(kind, fromIdb);
+        return fromIdb;
+      }
+    } catch {
+      this.dbPromise = null;
+    }
+    return fromLs;
+  }
+
+  public async deleteAutoSlot(kind: AutoSaveKind): Promise<void> {
+    this.assertAutoKind(kind);
+    this.deleteAutoLocalFallback(kind);
+    if (!isIndexedDbAvailable()) {
+      return;
+    }
+    const idbKey = AUTO_IDB_KEYS[kind];
+    try {
+      const db = await this.openDb();
+      await new Promise<void>((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete(idbKey);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error ?? new Error('IndexedDB auto-save delete failed'));
+      });
+    } catch {
+      this.dbPromise = null;
+    }
+  }
+
+  public async listAutoSlots(): Promise<AutoSaveHeaders> {
+    const [latest, checkpoint] = await Promise.all([
+      this.loadAutoSlot('latest'),
+      this.loadAutoSlot('checkpoint'),
+    ]);
+    return {
+      latest: latest?.header ?? null,
+      checkpoint: checkpoint?.header ?? null,
+    };
   }
 
   public async loadSlot<TPayload = unknown>(slot: number): Promise<SaveSlotRecord<TPayload> | null> {
@@ -257,8 +447,11 @@ export class SaveStore {
   }
 
   public async hasAnySave(): Promise<boolean> {
-    const headers = await this.listSlots(MAX_SAVE_SLOTS);
-    return headers.some((h) => h !== null);
+    const [headers, autos] = await Promise.all([
+      this.listSlots(MAX_SAVE_SLOTS),
+      this.listAutoSlots(),
+    ]);
+    return headers.some((h) => h !== null) || autos.latest !== null || autos.checkpoint !== null;
   }
 
   public async exportSlotJson(slot: number): Promise<string | null> {
@@ -317,12 +510,21 @@ export class SaveStore {
       const rec = await this.loadSlot(s);
       if (rec) slots[s] = rec;
     }
+    const [latest, checkpoint] = await Promise.all([
+      this.loadAutoSlot('latest'),
+      this.loadAutoSlot('checkpoint'),
+    ]);
+    const autoSlots: Partial<Record<AutoSaveKind, SaveSlotRecord>> = {};
+    if (latest) autoSlots.latest = latest;
+    if (checkpoint) autoSlots.checkpoint = checkpoint;
+
     return JSON.stringify(
       {
         format: 'lsud-web-save-bundle',
         schemaVersion: 1,
         exportedAt: new Date().toISOString(),
         slots,
+        ...(Object.keys(autoSlots).length > 0 ? { autoSlots } : {}),
       },
       null,
       2,
@@ -333,32 +535,57 @@ export class SaveStore {
     const parsed = JSON.parse(jsonText) as {
       format?: string;
       slots?: Record<string, SaveSlotRecord>;
+      autoSlots?: Partial<Record<AutoSaveKind, SaveSlotRecord>>;
       header?: SaveSlotHeader;
       payload?: unknown;
     };
-    if (parsed && parsed.format === 'lsud-web-save-bundle' && parsed.slots && typeof parsed.slots === 'object') {
+    if (
+      parsed &&
+      parsed.format === 'lsud-web-save-bundle' &&
+      ((parsed.slots && typeof parsed.slots === 'object') ||
+        (parsed.autoSlots && typeof parsed.autoSlots === 'object'))
+    ) {
       let count = 0;
-      for (const [k, rec] of Object.entries(parsed.slots)) {
-        const slot = Number(k);
-        if (
-          Number.isInteger(slot) &&
-          slot >= 1 &&
-          slot <= MAX_SAVE_SLOTS &&
-          rec &&
-          typeof rec === 'object' &&
-          rec.header &&
-          rec.payload !== undefined
-        ) {
-          await this.saveSlot(slot, rec);
-          count++;
+      if (parsed.slots && typeof parsed.slots === 'object') {
+        for (const [k, rec] of Object.entries(parsed.slots)) {
+          const slot = Number(k);
+          if (
+            Number.isInteger(slot) &&
+            slot >= 1 &&
+            slot <= MAX_SAVE_SLOTS &&
+            rec &&
+            typeof rec === 'object' &&
+            rec.header &&
+            rec.payload !== undefined
+          ) {
+            await this.saveSlot(slot, rec);
+            count++;
+          }
+        }
+      }
+      if (parsed.autoSlots && typeof parsed.autoSlots === 'object') {
+        for (const kind of ['latest', 'checkpoint'] as const) {
+          const rec = parsed.autoSlots[kind];
+          if (rec && typeof rec === 'object' && rec.header && rec.payload !== undefined) {
+            await this.saveAutoSlot(kind, rec);
+            count++;
+          }
         }
       }
       if (count === 0) {
-        throw new Error('备份文件中没有有效的存档槽位（1~4）');
+        throw new Error('备份文件中没有有效的存档槽位');
       }
       return count;
     }
     if (parsed && parsed.header && parsed.payload !== undefined) {
+      if (parsed.header.slot === AUTO_SLOT_LATEST_NUM) {
+        await this.saveAutoSlot('latest', { header: parsed.header, payload: parsed.payload });
+        return 1;
+      }
+      if (parsed.header.slot === AUTO_SLOT_CHECKPOINT_NUM) {
+        await this.saveAutoSlot('checkpoint', { header: parsed.header, payload: parsed.payload });
+        return 1;
+      }
       const slot = parsed.header.slot >= 1 && parsed.header.slot <= MAX_SAVE_SLOTS ? parsed.header.slot : 1;
       await this.saveSlot(slot, { header: parsed.header, payload: parsed.payload });
       return 1;
@@ -367,10 +594,9 @@ export class SaveStore {
   }
 
   public async triggerAllSavesDownload(): Promise<void> {
-    const headers = await this.listSlots(MAX_SAVE_SLOTS);
-    if (!headers.some((h) => h !== null)) {
+    if (!(await this.hasAnySave())) {
       throw new Error(
-        '当前 4 个游戏存档槽均为空，尚未写入任何存档。请先在地图画面打开菜单（X / Esc）选择「存档」保存到槽位 1~4（或点击上方「打开游戏内存档界面」），再导出备份文件。',
+        '当前自动存档与 1~4 号游戏存档槽均为空，尚未写入任何存档记录。请先开始游戏走动触发自动存档，或在地图菜单选择「存档」后再导出备份文件。',
       );
     }
     const json = await this.exportAllSlotsJson();

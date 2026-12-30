@@ -4,6 +4,11 @@ import { Bitmap, RGSS_HEIGHT, RGSS_WIDTH } from '../render/bitmap';
 import type { SpriteAssetLoader } from '../render/sprites';
 import type { WindowAssetProvider } from '../render/windowVx';
 import type { AssetVFS } from '../vfs/assetVfs';
+import {
+  AutoSaveController,
+  type AutoSaveEvent,
+  type AutoSaveTriggerOptions,
+} from '../vfs/autoSave';
 import { SaveStore } from '../vfs/saveStore';
 import { InputManager } from './input';
 import type { SceneRuntimeAdapter } from './runtimeBridge';
@@ -29,9 +34,11 @@ export interface SceneManagerOptions {
   vfs: AssetVFS;
   audio: AudioEngine;
   saveStore?: SaveStore;
+  autoSave?: AutoSaveController;
   runtime: SceneRuntimeAdapter;
   createTitleScene: () => SceneBase;
   onStatusText?: (text: string) => void;
+  onAutoSaved?: (event: AutoSaveEvent) => void;
 }
 
 /**
@@ -45,6 +52,7 @@ export class SceneManager {
   public readonly audio: AudioEngine;
   public readonly sound: SoundPlayer;
   public readonly saveStore: SaveStore;
+  public readonly autoSave: AutoSaveController;
   public readonly input: InputManager;
   public runtime: SceneRuntimeAdapter;
 
@@ -53,6 +61,7 @@ export class SceneManager {
 
   private readonly createTitleScene: () => SceneBase;
   private readonly onStatusText?: (text: string) => void;
+  private readonly onAutoSaved?: (event: AutoSaveEvent) => void;
 
   private currentScene: SceneBase | null = null;
   private sceneStack: SceneBase[] = [];
@@ -82,6 +91,14 @@ export class SceneManager {
     this.vfs = options.vfs;
     this.audio = options.audio;
     this.saveStore = options.saveStore ?? new SaveStore();
+    this.onAutoSaved = options.onAutoSaved;
+    this.autoSave =
+      options.autoSave ??
+      new AutoSaveController({
+        saveStore: this.saveStore,
+        onSaved: (ev) => this.onAutoSaved?.(ev),
+        onSavesChanged: () => this.notifySavesChanged(),
+      });
     this.runtime = options.runtime;
     this.createTitleScene = options.createTitleScene;
     this.onStatusText = options.onStatusText;
@@ -168,6 +185,26 @@ export class SceneManager {
       stacked.onSavesChanged();
     }
     this.currentScene?.onSavesChanged();
+  }
+
+  public triggerCleanAutoSave(opts: AutoSaveTriggerOptions): void {
+    const rt = this.runtime;
+    if (rt.map.mapId <= 0 || rt.getPartyMembers().length === 0) {
+      return;
+    }
+    if (
+      rt.message.visible ||
+      rt.message.texts.length > 0 ||
+      rt.isInterpreterRunning?.() ||
+      rt.map.transferring
+    ) {
+      return;
+    }
+    const snap = rt.buildSaveSnapshot(0);
+    this.autoSave.recordCleanSnapshot(snap, {
+      ...opts,
+      saveDisabled: rt.isSaveDisabled(),
+    });
   }
 
   public captureSnapshotBitmap(): Bitmap {
@@ -326,6 +363,7 @@ export class SceneManager {
     if (this.running) return;
     this.running = true;
     this.input.attach(this.canvas);
+    this.autoSave.attachLifecycleListeners();
     this.lastTimestamp = performance.now();
     this.accumulator = 0;
 
@@ -348,6 +386,7 @@ export class SceneManager {
 
   public stopLoop(): void {
     this.running = false;
+    this.autoSave.flushSync();
     if (this.rafId !== null) {
       cancelAnimationFrame(this.rafId);
       this.rafId = null;
@@ -409,6 +448,7 @@ export class SceneManager {
   }
 
   public dispose(): void {
+    this.autoSave.detachLifecycleListeners();
     this.stopLoop();
     this.unsubLocale?.();
     this.currentScene?.terminate();
