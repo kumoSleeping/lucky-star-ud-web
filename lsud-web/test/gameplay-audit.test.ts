@@ -1,5 +1,6 @@
 import { InputManager, KEY_TO_BUTTON, MODERN_KEY_TO_BUTTON, resolveRgssButtonForKey } from '../src/scenes/input';
 import { computeJoystickDir4 } from '../src/ui/touchPad';
+import { applyUpdateReload, startUpdateChecker } from '../src/ui/updateChecker';
 import fsSync, { promises as fs } from 'node:fs';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -2279,5 +2280,236 @@ describe('Real Gameplay & Engine Audit Regression Suite (A1-A5, B1-B21, C1-C6, D
       dir = computeJoystickDir4(Math.cos(rad36) * 32, Math.sin(rad36) * 32, 12, dir, 14);
       expect(dir).toBe('ArrowDown');
     }
+  });
+
+  it('prevents empty battle/menu item & skill ghost cursors, exits battle sub-windows on outside click, hardens SaveStore fallback/empty-export guard, and detects live build-meta updates', async () => {
+    const db = await loadGameDatabase(readGameData);
+    const i18n = new I18nService({ initialLocale: 'zh-CN', initialAnnotationMode: 'all' });
+    let rt = new GameRuntime(db, { seed: 4242, i18n });
+    const adapter = createSceneRuntimeAdapter(
+      () => rt,
+      () => {
+        rt = new GameRuntime(db, { seed: 4242, i18n });
+        return rt;
+      },
+      i18n,
+    );
+    await adapter.setupNewGame();
+    rt.party.addActor(1);
+    rt.actors.get(1)!.recoverAll();
+    // Ensure inventory has 0 battle-usable items (exact first-battle Slime repro!)
+    expect(adapter.getItems().filter((e) => e.item.occasion === 0 || e.item.occasion === 1).length).toBe(0);
+
+    const dummyBmp = new Bitmap(128, 128);
+    let buzzerCount = 0;
+    let cancelCount = 0;
+    let nextSnap = {
+      up: false,
+      down: false,
+      left: false,
+      right: false,
+      pageUp: false,
+      pageDown: false,
+      confirm: false,
+      cancel: false,
+      confirmHeld: false,
+      pointerX: -1,
+      pointerY: -1,
+      pointerClicked: false,
+      pointerMoved: false,
+    };
+    const mockBattleMgr = {
+      runtime: adapter,
+      vfs: { system: async () => dummyBmp, getBitmapSync: () => dummyBmp },
+      windowAssets: {
+        getWindowSkin: () => dummyBmp,
+        getIconSet: () => dummyBmp,
+        getFace: () => dummyBmp,
+        getCharacter: () => dummyBmp,
+        getSystem: () => dummyBmp,
+      },
+      spriteAssets: {
+        getAnimation: () => dummyBmp,
+        getBattler: () => dummyBmp,
+        getCharacter: () => dummyBmp,
+        getPicture: () => dummyBmp,
+        getSystem: () => dummyBmp,
+        playSe: () => {},
+      },
+      audio: {
+        playBgm: async () => {},
+        stopBgm: () => {},
+        fadeoutBgm: () => {},
+        getLastBgm: () => null,
+        playBgs: async () => {},
+        stopBgs: () => {},
+        fadeoutBgs: () => {},
+        getLastBgs: () => null,
+        playMe: async () => {},
+        stopMe: () => {},
+        playSe: async () => {},
+        stopSe: () => {},
+      },
+      sound: {
+        playCursor: () => {},
+        playDecision: () => {},
+        playCancel: () => {
+          cancelCount += 1;
+        },
+        playBuzzer: () => {
+          buzzerCount += 1;
+        },
+        playUseSkill: () => {},
+        playUseItem: () => {},
+        playEscape: () => {},
+        playBattleStart: () => {},
+        playEnemyAttack: () => {},
+        playEnemyDamage: () => {},
+        playEnemyCollapse: () => {},
+        playActorDamage: () => {},
+        playActorCollapse: () => {},
+        playRecovery: () => {},
+        playMiss: () => {},
+        playEvasion: () => {},
+      },
+      input: {
+        press: () => false,
+        trigger: () => false,
+        dir4: () => 0,
+        pointerRightClicked: false,
+        pointerClicked: false,
+        toWindowSnapshot: () => nextSnap,
+      },
+      renderMenuBackground: () => {},
+      returnScene: () => {},
+      goto: async () => {},
+      call: async () => {},
+      softReset: async () => {},
+      reportStatus: () => {},
+    } as unknown as SceneManager;
+
+    const bs = new SceneBattle(1, true, true, null, false);
+    bs.bindManager(mockBattleMgr);
+    await bs.start();
+    for (let f = 0; f < 20; f++) bs.update();
+
+    // Dismiss emergence intro -> Fight -> ActorCommand -> Move to index 3 (道具) -> Confirm!
+    nextSnap = { ...nextSnap, confirm: true };
+    bs.update();
+    nextSnap = { ...nextSnap, confirm: false };
+    nextSnap = { ...nextSnap, confirm: true };
+    for (let f = 0; f < 10; f++) {
+      bs.update();
+      nextSnap = { ...nextSnap, confirm: false };
+    }
+    const bsView = bs as unknown as {
+      phase: string;
+      actorCommandWindow: { index: number };
+      itemWindow: { itemMax: number; index: number; cursorRect: { width: number; height: number } };
+      helpWindow: { text: string };
+    };
+    expect(bsView.phase).toBe('actor_command');
+    bsView.actorCommandWindow.index = 3; // 道具
+    nextSnap = { ...nextSnap, confirm: true };
+    bs.update();
+    nextSnap = { ...nextSnap, confirm: false };
+
+    // 1. Empty battle item window MUST have itemMax === 0, index === -1, empty cursor, and clear return hint!
+    expect(bsView.phase).toBe('item_select');
+    expect(bsView.itemWindow.itemMax).toBe(0);
+    expect(bsView.itemWindow.index).toBe(-1);
+    expect(bsView.itemWindow.cursorRect.width).toBe(0);
+    expect(bsView.helpWindow.text).toContain('无可用战斗道具');
+
+    // Pressing Right / Down OR clicking top-left empty slot MUST NOT create a ghost cursor at index 0!
+    nextSnap = { ...nextSnap, right: true, down: true };
+    bs.update();
+    nextSnap = { ...nextSnap, right: false, down: false, pointerX: 60, pointerY: 90, pointerClicked: true };
+    const prevBuzz = buzzerCount;
+    bs.update();
+    nextSnap = { ...nextSnap, pointerClicked: false };
+    expect(bsView.itemWindow.index).toBe(-1);
+    expect(bsView.itemWindow.cursorRect.width).toBe(0);
+    expect(buzzerCount).toBeGreaterThan(prevBuzz);
+
+    // Clicking outside itemWindow (e.g. bottom actor command strip y=340) returns cleanly to actor_command!
+    const prevCancel = cancelCount;
+    nextSnap = { ...nextSnap, pointerX: 460, pointerY: 340, pointerClicked: true };
+    bs.update();
+    nextSnap = { ...nextSnap, pointerClicked: false };
+    expect(bsView.phase).toBe('actor_command');
+    expect(cancelCount).toBe(prevCancel + 1);
+    bs.terminate();
+
+    // 2. SaveStore: refuses empty 0-slot backup download, sanitizes non-cloneable fields, and survives broken IndexedDB
+    const store = new SaveStore('lsud-test-hardened');
+    await expect(store.triggerAllSavesDownload()).rejects.toThrow(/存档槽均为空/);
+    const snapWithFn = adapter.buildSaveSnapshot(1) as unknown as {
+      header: ReturnType<typeof adapter.buildSaveSnapshot>['header'];
+      payload: Record<string, unknown>;
+    };
+    snapWithFn.payload.__transientFn = () => 'not-cloneable';
+    await store.saveSlot(1, snapWithFn);
+    const loaded1 = await store.loadSlot<Record<string, unknown>>(1);
+    expect(loaded1).not.toBeNull();
+    expect('__transientFn' in (loaded1!.payload ?? {})).toBe(false);
+
+    // 3. Live Update Checker (#1654): detects both running-session update AND stale-cached HTML at boot
+    let serverBuildId = '20261230-v1';
+    let serverAppId = 'app-v1';
+    const detected: string[] = [];
+    const fakeFetch = (async () => ({
+      ok: true,
+      json: async () => ({ version: 1, buildId: serverBuildId, appBuildId: serverAppId }),
+    })) as unknown as typeof fetch;
+
+    const checker = startUpdateChecker({
+      compiledAppBuildId: 'app-v1',
+      pollIntervalMs: 0,
+      fetchImpl: fakeFetch,
+      onUpdateAvailable: (m) => detected.push(m.buildId),
+    });
+    await checker.checkNow();
+    expect(checker.getBaselineBuildId()).toBe('20261230-v1');
+    expect(detected).toEqual([]);
+
+    // Deploy new bundle while player is already running -> next check detects it immediately!
+    serverBuildId = '20261230-v2';
+    serverAppId = 'app-v2';
+    const res2 = await checker.checkNow();
+    expect(res2.updated).toBe(true);
+    expect(detected).toEqual(['20261230-v2']);
+    checker.stop();
+
+    // Stale heuristically-cached HTML (`app-old` vs server `app-v2`) triggers update immediately on first boot check!
+    const bootDetected: string[] = [];
+    const staleChecker = startUpdateChecker({
+      compiledAppBuildId: 'app-old',
+      pollIntervalMs: 0,
+      fetchImpl: fakeFetch,
+      onUpdateAvailable: (m) => bootDetected.push(m.buildId),
+    });
+    await staleChecker.checkNow();
+    expect(bootDetected).toEqual(['20261230-v2']);
+    staleChecker.stop();
+
+    // applyUpdateReload refreshes HTTP cache with { cache: 'reload' } and appends ?v=<token> on same origin
+    const reloadCalls: Array<{ url: string; cache?: string }> = [];
+    let replacedHref = '';
+    await applyUpdateReload(
+      '20261230-abcdef123456',
+      (async (u: string, init?: RequestInit) => {
+        reloadCalls.push({ url: u, cache: init?.cache });
+        return { ok: true } as Response;
+      }) as unknown as typeof fetch,
+      {
+        href: 'http://127.0.0.1:4173/index.html',
+        replace: (target: string) => {
+          replacedHref = target;
+        },
+      } as unknown as Location,
+    );
+    expect(reloadCalls.every((c) => c.cache === 'reload')).toBe(true);
+    expect(replacedHref).toBe('http://127.0.0.1:4173/index.html?v=abcdef123456');
   });
 });

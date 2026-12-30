@@ -4,7 +4,10 @@ import { createSceneRuntimeAdapter } from './game/sceneAdapter';
 import { I18nService } from './i18n/i18nService';
 import * as bitmapModule from './render/bitmap';
 import { loadGameDatabase } from './rvdata/loader';
+import { SceneFile } from './scenes/sceneFile';
 import { SceneManager } from './scenes/sceneManager';
+import { SceneMap } from './scenes/sceneMap';
+import { SceneMenu } from './scenes/sceneMenu';
 import { SceneTitle } from './scenes/sceneTitle';
 import { initWebShell, readStoredPreferences } from './ui/shell';
 import { AssetVFS } from './vfs/assetVfs';
@@ -56,6 +59,44 @@ async function boot(): Promise<void> {
     },
     onClearInputs() {
       sceneManager?.input.clearAll();
+    },
+    async onGetSaveHeaders() {
+      return saveStore.listSlots();
+    },
+    async onOpenInGameSave() {
+      if (!sceneManager) {
+        return { opened: false, reason: '游戏尚在加载中，请稍候。' };
+      }
+      const cur = sceneManager.getCurrentScene();
+      const rt = sceneManager.runtime;
+      if (cur instanceof SceneFile) {
+        return { opened: true };
+      }
+      if (cur instanceof SceneMenu) {
+        if (rt.isSaveDisabled()) {
+          return { opened: false, reason: '当前区域被剧情设为禁止存档，请前往可存档区域。' };
+        }
+        await sceneManager.call(new SceneFile(true, false, false), 10);
+        return { opened: true };
+      }
+      if (cur instanceof SceneMap && cur.isIdleOnField()) {
+        if (rt.isSaveDisabled()) {
+          return { opened: false, reason: '当前区域被剧情设为禁止存档，请前往可存档区域。' };
+        }
+        await sceneManager.call(new SceneFile(true, false, false), 10);
+        return { opened: true };
+      }
+      if (cur instanceof SceneTitle) {
+        if (await saveStore.hasAnySave()) {
+          await sceneManager.call(new SceneFile(false, true, false), 15);
+          return { opened: true };
+        }
+        return { opened: false, reason: '当前标题画面尚无已保存存档；请先开始新游戏并在地图上存档。' };
+      }
+      return {
+        opened: false,
+        reason: '当前正处于战斗或剧情演出中，无法立即存档；请待回到可自由行动的地图后再打开存档。',
+      };
     },
     async onExportSaves() {
       await saveStore.triggerAllSavesDownload();

@@ -130,8 +130,10 @@ export class SceneFile extends SceneBase {
 
     const snap = this.manager.input.toWindowSnapshot();
     const clicked = this.slotListWindow.processInput(snap);
+    const clickedTopBack =
+      snap.pointerClicked && !this.slotListWindow.containsPoint(snap.pointerX, snap.pointerY);
 
-    if (snap.cancel) {
+    if (snap.cancel || clickedTopBack) {
       this.manager.sound.playCancel();
       if (this.fromTitle && !this.manager.hasStackedScene()) {
         void this.manager.softReset();
@@ -160,16 +162,31 @@ export class SceneFile extends SceneBase {
       await this.manager.saveStore.saveSlot(slot, snapshot);
       this.manager.sound.playSave();
       rt.map.onSaveComplete?.();
+      this.manager.notifySavesChanged?.();
       await this.reloadHeaders();
       // [B19] Always return to calling scene on save (`081_Scene_File.rb:88`)
       this.manager.returnScene(10);
+    } catch (err) {
+      this.manager.sound.playBuzzer();
+      const msg = `存档写入失败: ${err instanceof Error ? err.message : String(err)}`;
+      this.helpWindow.setText(msg);
+      this.manager.reportStatus?.(msg);
     } finally {
       this.busy = false;
     }
   }
 
   private async doLoad(slot: number): Promise<void> {
-    const rec = await this.manager.saveStore.loadSlot(slot);
+    let rec: Awaited<ReturnType<typeof this.manager.saveStore.loadSlot>> = null;
+    try {
+      rec = await this.manager.saveStore.loadSlot(slot);
+    } catch (err) {
+      this.manager.sound.playBuzzer();
+      const msg = `读取存档槽失败: ${err instanceof Error ? err.message : String(err)}`;
+      this.helpWindow.setText(msg);
+      this.manager.reportStatus?.(msg);
+      return;
+    }
     if (!rec) {
       this.manager.sound.playBuzzer();
       return;
@@ -182,6 +199,11 @@ export class SceneFile extends SceneBase {
       await this.manager.runtime.restoreFromSave(rec.payload);
       this.manager.runtime.setLastFileIndex?.(slot - 1);
       await this.manager.goto(new SceneMap(), 20);
+    } catch (err) {
+      this.manager.sound.playBuzzer();
+      const msg = `存档恢复失败: ${err instanceof Error ? err.message : String(err)}`;
+      this.helpWindow.setText(msg);
+      this.manager.reportStatus?.(msg);
     } finally {
       this.busy = false;
     }

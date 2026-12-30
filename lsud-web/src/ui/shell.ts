@@ -2,13 +2,17 @@ import type { I18nService } from '../i18n/i18nService';
 import type { AnnotationCategory, AnnotationEntry, AnnotationMode, LocaleCode } from '../i18n/types';
 import type { Bitmap } from '../render/bitmap';
 import { type KeymapPreset, resolveRgssButtonForKey } from '../scenes/input';
+import type { SaveSlotHeader } from '../vfs/saveStore';
 import { TouchPadController, type TouchDirMode } from './touchPad';
+import { applyUpdateReload, type BuildMetaPayload, startUpdateChecker } from './updateChecker';
 import { VxUiSkinManager } from './vxSkin';
 
 export interface ShellCallbacks {
   onLocaleChange(locale: LocaleCode): void;
   onKeymapPresetChange?(preset: KeymapPreset): void;
   onClearInputs?(): void;
+  onGetSaveHeaders?(): Promise<(SaveSlotHeader | null)[]>;
+  onOpenInGameSave?(): Promise<{ opened: boolean; reason?: string }>;
   onExportSaves(): Promise<void>;
   onImportSaves(file: File): Promise<void>;
   onSoftReset(): void;
@@ -96,6 +100,15 @@ export function initWebShell(i18n: I18nService, callbacks: ShellCallbacks) {
   const noteOpenLabel = document.getElementById('note-open-label')!;
   const desktopNoteBtn = document.getElementById('desktop-note-btn') as HTMLButtonElement;
   const persistStatusEl = document.getElementById('storage-persist-status')!;
+  const saveSlotsSummaryEl = document.getElementById('save-slots-summary')!;
+  const openInGameSaveBtn = document.getElementById('open-ingame-save-btn') as HTMLButtonElement;
+  const checkUpdateBtn = document.getElementById('check-update-btn') as HTMLButtonElement;
+  const checkUpdateLabel = document.getElementById('check-update-label')!;
+  const updateBannerEl = document.getElementById('update-banner')!;
+  const updateBannerTextEl = document.getElementById('update-banner-text')!;
+  const updateApplyBtn = document.getElementById('update-apply-btn') as HTMLButtonElement;
+  const updateDismissBtn = document.getElementById('update-dismiss-btn') as HTMLButtonElement;
+  const updateLiveRegionEl = document.getElementById('update-live-region')!;
   const keymapSettingHintEl = document.getElementById('keymap-setting-hint')!;
   const keymapActiveDescEl = document.getElementById('keymap-active-desc')!;
 
@@ -175,6 +188,30 @@ export function initWebShell(i18n: I18nService, callbacks: ShellCallbacks) {
     c?.focus({ preventScroll: true });
   };
 
+  let pendingUpdateMeta: BuildMetaPayload | null = null;
+  let dismissedUpdateBuildId = '';
+
+  const syncUpdateBannerVisibility = (): void => {
+    const anyModalOpen = allModalDialogs.some((d) => d.open);
+    const shouldShowBanner =
+      pendingUpdateMeta !== null &&
+      pendingUpdateMeta.buildId !== dismissedUpdateBuildId &&
+      !anyModalOpen;
+    const wasHidden = updateBannerEl.hidden;
+    updateBannerEl.hidden = !shouldShowBanner;
+    if (pendingUpdateMeta) {
+      checkUpdateLabel.textContent = '发现新版本更新包 · 点击立即刷新应用（存档保留）';
+      skin.setCursorActive(checkUpdateBtn, true);
+    } else {
+      checkUpdateLabel.textContent = '检查新版本更新包';
+      skin.setCursorActive(checkUpdateBtn, false);
+    }
+    if (shouldShowBanner && wasHidden) {
+      updateLiveRegionEl.textContent = `${updateBannerTextEl.textContent ?? ''} 可执行更新操作`;
+      requestAnimationFrame(() => skin.repaintAll());
+    }
+  };
+
   // Pause game frames, countdown timer & release touch inputs whenever ANY modal overlay is open
   const syncOverlayPauseState = (): void => {
     const anyOpen = allModalDialogs.some((d) => d.open);
@@ -182,6 +219,7 @@ export function initWebShell(i18n: I18nService, callbacks: ShellCallbacks) {
       touchPad.releaseAll();
     }
     callbacks.onOverlayPauseChange?.(anyOpen);
+    syncUpdateBannerVisibility();
     if (!anyOpen) {
       setTimeout(refocusCanvas, 0);
     }
@@ -748,6 +786,38 @@ export function initWebShell(i18n: I18nService, callbacks: ShellCallbacks) {
   // ---------------------------------------------------------------------------
   // System Settings & Save Backup ([F9]) & First-Visit Disclaimer / Keymap ([F1]) Modals
   // ---------------------------------------------------------------------------
+  const formatSlotDuration = (sec: number): string => {
+    const s = Math.max(0, Math.floor(sec));
+    const h = String(Math.floor(s / 3600)).padStart(2, '0');
+    const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+    const r = String(s % 60).padStart(2, '0');
+    return `${h}:${m}:${r}`;
+  };
+
+  async function refreshSaveSlotsSummary(): Promise<void> {
+    if (!callbacks.onGetSaveHeaders) {
+      saveSlotsSummaryEl.textContent = '';
+      return;
+    }
+    try {
+      const headers = await callbacks.onGetSaveHeaders();
+      const nonNull = headers.filter((h) => h !== null);
+      if (nonNull.length === 0) {
+        saveSlotsSummaryEl.textContent =
+          '当前本地存档槽：1~4 号槽均为空（尚未保存游戏进度）。';
+        return;
+      }
+      const parts = headers.map((h, idx) => {
+        if (!h) return `槽${idx + 1} [空]`;
+        const lv = h.party?.[0]?.level ? `Lv.${h.party[0].level} ` : '';
+        return `槽${idx + 1} [${lv}${formatSlotDuration(h.playtimeSec)}]`;
+      });
+      saveSlotsSummaryEl.textContent = `当前本地存档槽：${parts.join(' · ')}`;
+    } catch {
+      saveSlotsSummaryEl.textContent = '读取存档槽状态失败，请稍后重试。';
+    }
+  }
+
   function openMountModal(): void {
     if (noteDialog.open) {
       returnToCodexOnNoteClose = false;
@@ -760,6 +830,7 @@ export function initWebShell(i18n: I18nService, callbacks: ShellCallbacks) {
     }
     syncOverlayPauseState();
     syncPreferenceLabels();
+    void refreshSaveSlotsSummary();
     skin.repaintAll();
   }
 
@@ -837,10 +908,23 @@ export function initWebShell(i18n: I18nService, callbacks: ShellCallbacks) {
   const exportBtn = document.getElementById('export-saves-btn')!;
   const importInput = document.getElementById('import-saves-input') as HTMLInputElement;
 
+  openInGameSaveBtn.addEventListener('click', () => {
+    if (!callbacks.onOpenInGameSave) return;
+    void (async () => {
+      const prevOpen = mountDialog.open;
+      if (prevOpen) mountDialog.close();
+      const res = await callbacks.onOpenInGameSave!();
+      if (!res.opened && res.reason) {
+        showStatusToast(res.reason, 3200);
+        window.alert(res.reason);
+      }
+    })();
+  });
+
   exportBtn.addEventListener('click', () => {
     void callbacks.onExportSaves().catch((err) => {
-      const msg = `存档导出失败: ${err instanceof Error ? err.message : String(err)}`;
-      showStatusToast(msg, 0);
+      const msg = `存档导出提示: ${err instanceof Error ? err.message : String(err)}`;
+      showStatusToast(msg, 3200);
       window.alert(msg);
     });
   });
@@ -848,13 +932,56 @@ export function initWebShell(i18n: I18nService, callbacks: ShellCallbacks) {
   importInput.addEventListener('change', () => {
     const f = importInput.files?.[0];
     if (f) {
-      void callbacks.onImportSaves(f).catch((err) => {
-        const msg = `存档导入失败: ${err instanceof Error ? err.message : String(err)}`;
-        showStatusToast(msg, 0);
-        window.alert(msg);
-      });
+      void callbacks
+        .onImportSaves(f)
+        .then(() => refreshSaveSlotsSummary())
+        .catch((err) => {
+          const msg = `存档导入失败: ${err instanceof Error ? err.message : String(err)}`;
+          showStatusToast(msg, 0);
+          window.alert(msg);
+        });
       importInput.value = '';
     }
+  });
+
+  // Live Update Package Checker (#1654 — works across public web, localhost, and LAN static servers)
+  const updateChecker = startUpdateChecker({
+    onUpdateAvailable(meta) {
+      pendingUpdateMeta = meta;
+      syncUpdateBannerVisibility();
+    },
+  });
+
+  updateApplyBtn.addEventListener('click', () => {
+    const targetId = pendingUpdateMeta?.buildId ?? String(Date.now());
+    void applyUpdateReload(targetId);
+  });
+
+  updateDismissBtn.addEventListener('click', () => {
+    if (pendingUpdateMeta) {
+      dismissedUpdateBuildId = pendingUpdateMeta.buildId;
+    }
+    syncUpdateBannerVisibility();
+    refocusCanvas();
+  });
+
+  checkUpdateBtn.addEventListener('click', () => {
+    if (pendingUpdateMeta) {
+      void applyUpdateReload(pendingUpdateMeta.buildId);
+      return;
+    }
+    checkUpdateLabel.textContent = '正在检查服务器更新包...';
+    void updateChecker.checkNow().then(({ updated, meta }) => {
+      if (updated && meta) {
+        pendingUpdateMeta = meta;
+        dismissedUpdateBuildId = '';
+        syncUpdateBannerVisibility();
+      } else if (meta) {
+        checkUpdateLabel.textContent = '当前已是最新版本（点击可再次检查）';
+      } else {
+        checkUpdateLabel.textContent = '未检测到远端版本清单（本地开发模式）';
+      }
+    });
   });
 
   const openDisplayedNotesOrFallback = (fallbackToCodex: boolean): void => {
@@ -1058,13 +1185,28 @@ export function initWebShell(i18n: I18nService, callbacks: ShellCallbacks) {
     }
 
     if (mountDialog.open) {
-      const targetTag = (e.target as HTMLElement | null)?.tagName;
+      const focusables = Array.from(
+        mountDialog.querySelectorAll<HTMLElement>('button:not([disabled]), label.file-picker'),
+      ).filter((el) => el.offsetParent !== null);
+      const curIdx = focusables.indexOf(document.activeElement as HTMLElement);
       if (e.code === 'F9' || mappedBtn === 'B') {
         e.preventDefault();
         mountDialog.close();
-      } else if (targetTag === 'BUTTON' && (e.code === 'KeyZ' || (currentKeymapPreset === 'modern' && e.code === 'KeyF'))) {
+      } else if ((mappedBtn === 'DOWN' || mappedBtn === 'RIGHT') && focusables.length > 0) {
         e.preventDefault();
-        (e.target as HTMLButtonElement).click();
+        const next = focusables[(curIdx + 1) % focusables.length]!;
+        next.focus({ preventScroll: false });
+      } else if ((mappedBtn === 'UP' || mappedBtn === 'LEFT') && focusables.length > 0) {
+        e.preventDefault();
+        const prev = focusables[(curIdx - 1 + focusables.length) % focusables.length]!;
+        prev.focus({ preventScroll: false });
+      } else if (
+        document.activeElement instanceof HTMLElement &&
+        mountDialog.contains(document.activeElement) &&
+        (e.code === 'KeyZ' || (currentKeymapPreset === 'modern' && e.code === 'KeyF'))
+      ) {
+        e.preventDefault();
+        document.activeElement.click();
       }
       return;
     }

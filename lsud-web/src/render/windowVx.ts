@@ -599,6 +599,11 @@ export class WindowBase {
     this.contents.drawText(x, y, width, WLH, unit, 2);
   }
 
+  public containsPoint(px: number, py: number): boolean {
+    if (!this.visible || this.openness <= 0) return false;
+    return px >= this.x && py >= this.y && px < this.x + this.width && py < this.y + this.height;
+  }
+
   public render(ctx: CanvasRenderingContext2D): void {
     if (!this.visible || this.openness <= 0) return;
 
@@ -740,7 +745,12 @@ export class WindowSelectable extends WindowBase {
   }
 
   set index(val: number) {
-    this._index = val | 0;
+    const next = val | 0;
+    if (this.itemMax <= 0 && next !== 99) {
+      this._index = -1;
+    } else {
+      this._index = next;
+    }
     this.updateCursor();
     this.callUpdateHelp();
   }
@@ -776,7 +786,7 @@ export class WindowSelectable extends WindowBase {
   }
 
   public updateCursor(): void {
-    if (this._index < 0 || this.itemMax <= 0) {
+    if (this._index < 0 || this.itemMax <= 0 || (this._index >= this.itemMax && this._index !== 99)) {
       this.cursorRect.empty();
       return;
     }

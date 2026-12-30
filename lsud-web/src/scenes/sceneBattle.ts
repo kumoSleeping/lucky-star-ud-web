@@ -232,7 +232,16 @@ export class SceneBattle extends SceneBase {
     this.skillWindow.onPlayCursor = () => this.manager.sound.playCursor();
     this.skillWindow.updateHelp = () => {
       const sk = this.actorSkills[this.skillWindow.index];
-      this.helpWindow.setText(sk ? sk.description : '');
+      if (this.actorSkills.length === 0) {
+        const isJa = this.manager.runtime.i18n?.locale === 'ja';
+        this.helpWindow.setText(
+          isJa
+            ? '使用できるスキルがありません（X / Esc / 右クリックで戻る）'
+            : '无可用技能（按 X / Esc / 0、右键或点击外侧返回）',
+        );
+      } else {
+        this.helpWindow.setText(sk ? sk.description : '');
+      }
       if (sk) {
         const keys = [`DB:Skills:${sk.id}`];
         for (const elId of sk.element_set ?? []) keys.push(`SYS:element:${elId}`);
@@ -249,7 +258,16 @@ export class SceneBattle extends SceneBase {
     this.itemWindow.onPlayCursor = () => this.manager.sound.playCursor();
     this.itemWindow.updateHelp = () => {
       const entry = this.partyItems[this.itemWindow.index];
-      this.helpWindow.setText(entry ? entry.item.description : '');
+      if (this.partyItems.length === 0) {
+        const isJa = this.manager.runtime.i18n?.locale === 'ja';
+        this.helpWindow.setText(
+          isJa
+            ? '使用できるアイテムがありません（X / Esc / 右クリックで戻る）'
+            : '无可用战斗道具（按 X / Esc / 0、右键或点击外侧返回）',
+        );
+      } else {
+        this.helpWindow.setText(entry ? entry.item.description : '');
+      }
       if (entry) {
         this.notifyBattleContext([`DB:Items:${entry.item.id}`]);
       }
@@ -490,7 +508,7 @@ export class SceneBattle extends SceneBase {
 
   private openSkillSelect(actor: RuntimeActorAdapter): void {
     this.actorSkills = actor.skills;
-    this.skillWindow.itemMax = Math.max(1, this.actorSkills.length);
+    this.skillWindow.itemMax = this.actorSkills.length;
     const rows = Math.max(1, Math.ceil(this.actorSkills.length / 2));
     this.skillWindow.createContents(
       this.skillWindow.width - 32,
@@ -534,7 +552,7 @@ export class SceneBattle extends SceneBase {
     this.partyItems = this.manager.runtime
       .getItems()
       .filter((e) => e.item.occasion === 0 || e.item.occasion === 1);
-    this.itemWindow.itemMax = Math.max(1, this.partyItems.length);
+    this.itemWindow.itemMax = this.partyItems.length;
     const rows = Math.max(1, Math.ceil(this.partyItems.length / 2));
     this.itemWindow.createContents(
       this.itemWindow.width - 32,
@@ -1190,10 +1208,15 @@ export class SceneBattle extends SceneBase {
 
     if (this.phase === 'skill_select') {
       const clicked = this.skillWindow.processInput(snap);
+      const clickedOutside =
+        snap.pointerClicked &&
+        !this.skillWindow.containsPoint(snap.pointerX, snap.pointerY);
       const actor = this.manager.runtime.getPartyMembers()[this.activeActorIndex];
-      if (snap.cancel) {
+      if (snap.cancel || clickedOutside) {
         this.manager.sound.playCancel();
         this.enterActorCommand(this.activeActorIndex);
+      } else if (snap.pointerClicked && this.actorSkills.length === 0) {
+        this.manager.sound.playBuzzer();
       } else if ((snap.confirm || clicked) && actor) {
         const sk = this.actorSkills[this.skillWindow.index];
         if (!sk || !actor.canUseSkill(sk)) {
@@ -1222,9 +1245,14 @@ export class SceneBattle extends SceneBase {
 
     if (this.phase === 'item_select') {
       const clicked = this.itemWindow.processInput(snap);
-      if (snap.cancel) {
+      const clickedOutside =
+        snap.pointerClicked &&
+        !this.itemWindow.containsPoint(snap.pointerX, snap.pointerY);
+      if (snap.cancel || clickedOutside) {
         this.manager.sound.playCancel();
         this.enterActorCommand(this.activeActorIndex);
+      } else if (snap.pointerClicked && this.partyItems.length === 0) {
+        this.manager.sound.playBuzzer();
       } else if (snap.confirm || clicked) {
         const entry = this.partyItems[this.itemWindow.index];
         if (!entry) {
@@ -1253,8 +1281,11 @@ export class SceneBattle extends SceneBase {
 
     if (this.phase === 'target_enemy') {
       const clicked = this.targetEnemyWindow.processInput(snap);
+      const clickedOutside =
+        snap.pointerClicked &&
+        !this.targetEnemyWindow.containsPoint(snap.pointerX, snap.pointerY);
       const alive = this.aliveEnemies();
-      if (snap.cancel) {
+      if (snap.cancel || clickedOutside) {
         this.manager.sound.playCancel();
         this.cancelTargetSelection();
       } else if (snap.confirm || clicked) {
@@ -1275,7 +1306,10 @@ export class SceneBattle extends SceneBase {
 
     if (this.phase === 'target_actor') {
       const clicked = this.targetActorWindow.processInput(snap);
-      if (snap.cancel) {
+      const clickedOutside =
+        snap.pointerClicked &&
+        !this.targetActorWindow.containsPoint(snap.pointerX, snap.pointerY);
+      if (snap.cancel || clickedOutside) {
         this.manager.sound.playCancel();
         this.cancelTargetSelection();
       } else if (snap.confirm || clicked) {

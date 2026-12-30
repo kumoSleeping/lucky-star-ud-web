@@ -174,7 +174,7 @@ export class I18nService implements I18nBridge {
 
   private async fetchJsonOrNull<T>(relPath: string): Promise<T | null> {
     try {
-      const res = await fetch(`${this.baseUrl}/${relPath}`);
+      const res = await fetch(`${this.baseUrl}/${relPath}`, { cache: 'no-cache' });
       if (!res.ok) return null;
       return (await res.json()) as T;
     } catch {

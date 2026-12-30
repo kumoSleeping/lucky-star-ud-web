@@ -3,11 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
     <title>Lucky☆Star Universe Destiny</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="/src/ui/styles.css" />
   </head>
   <body>
+    <p class="sr-only">版本更新与系统通知</p>
+    <div id="update-live-region" class="sr-only" aria-live="polite"></div>
+
     <main id="app-main" class="game-shell">
       <!-- Center Pure Game Stage -->
       <section class="stage-center" aria-label="游戏主画面">
@@ -20,6 +25,17 @@
             aria-label="Lucky Star Universe Destiny 544x416 游戏画布"
           ></canvas>
           <div id="runtime-status" class="boot-toast" role="status" aria-live="polite" hidden></div>
+          <aside id="update-banner" class="vx-win update-banner" role="region" aria-label="版本更新提示" hidden>
+            <span id="update-banner-text" class="update-banner-text">
+              发现新版本更新包，点击立即刷新应用（本地存档自动保留）。
+            </span>
+            <div class="update-banner-actions">
+              <button type="button" id="update-apply-btn" class="vx-btn update-act-btn">立即更新</button>
+              <button type="button" id="update-dismiss-btn" class="vx-btn update-act-btn" aria-label="稍后更新">
+                稍后
+              </button>
+            </div>
+          </aside>
         </div>
 
         <!-- Non-occluding VX Window.png Brief Box -->
@@ -264,10 +280,12 @@
           <section class="modal-section">
             <h2>本地存储说明与存档备份</h2>
             <p>
-              存档保存在当前浏览器的本地存储中，网页会自动向浏览器申请长期保留权限。请注意两种容易丢档的情况：① 使用无痕／隐私窗口游玩时，关闭无痕窗口后存档通常会立即清空；② 在苹果 Safari 等限制网页存储的浏览器中，若连续 7 天未打开本页，浏览器也可能自动清理存档。建议定期点击下方按钮导出存档备份文件。
+              存档保存在当前浏览器的本地存储中（游戏不会自动存档，请在地图画面按 <strong>X / Esc</strong> 打开菜单选择「存档」，或直接点下方「打开游戏内存档界面」写入槽位 1~4）。无痕窗口关闭后存档会清空；Safari 等连续 7 天未打开本页也可能清理存档，建议定期导出备份文件。
             </p>
+            <p id="save-slots-summary" class="vx-sys-text">正在读取当前 4 个游戏存档槽状态...</p>
             <p id="storage-persist-status" class="vx-muted-text">正在检查浏览器存档保留状态...</p>
             <div class="file-inputs">
+              <button type="button" id="open-ingame-save-btn" class="vx-btn">打开游戏内存档界面</button>
               <button type="button" id="export-saves-btn" class="vx-btn">导出全部存档备份</button>
               <label class="vx-btn file-picker">
                 <span>导入存档备份</span>
@@ -279,8 +297,11 @@
           <hr class="vx-rule" />
 
           <section class="modal-section">
-            <h2>键位声明与安全软重置</h2>
+            <h2>在线更新、键位声明与安全软重置</h2>
             <div class="file-inputs">
+              <button type="button" id="check-update-btn" class="vx-btn">
+                <span id="check-update-label">检查新版本更新包</span>
+              </button>
               <button type="button" class="vx-btn" data-action="open-disclaimer">查看键位与声明协议 [F1]</button>
               <button type="button" class="vx-btn" data-action="soft-reset">安全软重置回标题 [F12]</button>
             </div>

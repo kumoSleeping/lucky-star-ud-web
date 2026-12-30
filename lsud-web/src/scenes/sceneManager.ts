@@ -151,6 +151,10 @@ export class SceneManager {
     };
   }
 
+  public reportStatus(text: string): void {
+    this.onStatusText?.(text);
+  }
+
   public getCurrentScene(): SceneBase | null {
     return this.currentScene;
   }

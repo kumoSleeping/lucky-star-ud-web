@@ -785,6 +785,40 @@ function prepareSafeOutputDirectory(outDir) {
   }
 }
 
+function computeBundleContentHash(stageOutDir) {
+  const hash = crypto.createHash('sha256');
+  const allRel = listAllRelativeFiles(stageOutDir)
+    .filter(
+      (f) =>
+        f === 'index.html' ||
+        (f.startsWith('assets/') && !f.endsWith('.map')) ||
+        (f.startsWith('l10n/') && (f.endsWith('.json') || f.endsWith('.svg'))),
+    )
+    .sort();
+  for (const rel of allRel) {
+    hash.update(rel);
+    hash.update('\0');
+    hash.update(fs.readFileSync(path.join(stageOutDir, rel)));
+    hash.update('\0');
+  }
+  return hash.digest('hex');
+}
+
+function writeBuildMetadata(stageOutDir, appBuildId) {
+  const builtAt = new Date().toISOString();
+  const contentHash = computeBundleContentHash(stageOutDir).slice(0, 16);
+  const compactTs = builtAt.replace(/[-:.TZ]/g, '').slice(0, 14);
+  const meta = {
+    version: 1,
+    buildId: `${compactTs}-${contentHash.slice(0, 12)}`,
+    appBuildId,
+    contentHash,
+    builtAt,
+  };
+  fs.writeFileSync(path.join(stageOutDir, 'build-meta.json'), JSON.stringify(meta, null, 2));
+  return meta;
+}
+
 function commitStagingToOutDir(stageOutDir, outDir) {
   const generatedFiles = listAllRelativeFiles(stageOutDir).filter((f) => f !== BUNDLE_MANIFEST_FILE);
   for (const rel of generatedFiles) {
@@ -946,6 +980,7 @@ export async function runBuildBundle(opts) {
 
     const stageOutDir = path.join(tmpDir, 'stage-out');
     fs.mkdirSync(stageOutDir, { recursive: true });
+    const appBuildId = `${Date.now().toString(36)}-${crypto.randomBytes(4).toString('hex')}`;
 
     if (!opts.skipVite) {
       console.log('[build-bundle] Compiling web engine via Vite...');
@@ -955,6 +990,7 @@ export async function runBuildBundle(opts) {
       }
       execFileSync(process.execPath, [viteCliJs, 'build', '--outDir', stageOutDir, '--emptyOutDir'], {
         cwd: PROJECT_ROOT,
+        env: { ...process.env, LSUD_APP_BUILD_ID: appBuildId },
         stdio: 'inherit',
       });
     }
@@ -967,6 +1003,9 @@ export async function runBuildBundle(opts) {
     if (l10nDir) {
       stagePublicL10n(l10nDir, path.join(stageOutDir, 'l10n'));
     }
+
+    const buildMeta = writeBuildMetadata(stageOutDir, appBuildId);
+    console.log(`[build-bundle] Generated live update metadata build-meta.json (${buildMeta.buildId})`);
 
     commitStagingToOutDir(stageOutDir, opts.outDir);
     console.log(`[build-bundle] Done! Complete deployable static web package ready at: ${opts.outDir}`);

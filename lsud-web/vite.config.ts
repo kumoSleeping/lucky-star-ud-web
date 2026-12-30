@@ -105,6 +105,9 @@ function localMountPlugin(): Plugin {
 
 export default defineConfig({
   base: './',
+  define: {
+    __LSUD_APP_BUILD_ID__: JSON.stringify(process.env.LSUD_APP_BUILD_ID ?? 'dev'),
+  },
   plugins: [localMountPlugin()],
   build: {
     target: 'es2022',

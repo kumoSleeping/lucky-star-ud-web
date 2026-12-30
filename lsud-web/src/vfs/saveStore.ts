@@ -1,13 +1,14 @@
 /**
  * IndexedDB Save Store for RPG Maker VX's 4 Save Slots (`Save1..Save4`)
- * with JSON export/import helpers and an automatic in-memory fallback when
- * running in headless environments without `indexedDB`.
+ * with pure-JSON clone sanitization, automatic `localStorage` + in-memory
+ * fallback if IndexedDB is blocked or fails, and JSON export/import helpers.
  */
 
 export const MAX_SAVE_SLOTS = 4;
 const DB_NAME = 'lsud-web-saves';
 const DB_VERSION = 1;
 const STORE_NAME = 'slots';
+const LS_FALLBACK_PREFIX = 'lsud_save_slot_v1_';
 
 export interface SavePartyMemberSummary {
   actorId: number;
@@ -39,6 +40,10 @@ function isIndexedDbAvailable(): boolean {
   return typeof indexedDB !== 'undefined' && indexedDB !== null;
 }
 
+function sanitizeForStorage<T>(obj: T): T {
+  return JSON.parse(JSON.stringify(obj)) as T;
+}
+
 export class SaveStore {
   private readonly dbName: string;
   private memoryStore = new Map<number, SaveSlotRecord>();
@@ -48,20 +53,82 @@ export class SaveStore {
     this.dbName = dbName;
   }
 
+  private lsKey(slot: number): string {
+    return `${this.dbName}:${LS_FALLBACK_PREFIX}${slot}`;
+  }
+
+  private writeLocalFallback(slot: number, record: SaveSlotRecord): void {
+    this.memoryStore.set(slot, record);
+    if (typeof localStorage === 'undefined') return;
+    try {
+      localStorage.setItem(this.lsKey(slot), JSON.stringify(record));
+    } catch {
+      // Ignore localStorage quota limits when IndexedDB succeeded
+    }
+  }
+
+  private readLocalFallback<TPayload = unknown>(slot: number): SaveSlotRecord<TPayload> | null {
+    const mem = this.memoryStore.get(slot);
+    if (mem) return mem as SaveSlotRecord<TPayload>;
+    if (typeof localStorage === 'undefined') return null;
+    try {
+      const raw = localStorage.getItem(this.lsKey(slot));
+      if (!raw) return null;
+      const parsed = JSON.parse(raw) as SaveSlotRecord<TPayload>;
+      if (parsed && parsed.header && parsed.payload !== undefined) {
+        this.memoryStore.set(slot, parsed);
+        return parsed;
+      }
+    } catch {
+      // Ignore malformed fallback data
+    }
+    return null;
+  }
+
+  private deleteLocalFallback(slot: number): void {
+    this.memoryStore.delete(slot);
+    if (typeof localStorage === 'undefined') return;
+    try {
+      localStorage.removeItem(this.lsKey(slot));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
   private openDb(): Promise<IDBDatabase> {
     if (this.dbPromise) return this.dbPromise;
-    this.dbPromise = new Promise<IDBDatabase>((resolve, reject) => {
-      const req = indexedDB.open(this.dbName, DB_VERSION);
+    const p = new Promise<IDBDatabase>((resolve, reject) => {
+      let req: IDBOpenDBRequest;
+      try {
+        req = indexedDB.open(this.dbName, DB_VERSION);
+      } catch (err) {
+        reject(err);
+        return;
+      }
       req.onupgradeneeded = () => {
         const db = req.result;
         if (!db.objectStoreNames.contains(STORE_NAME)) {
           db.createObjectStore(STORE_NAME);
         }
       };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
+      req.onsuccess = () => {
+        const db = req.result;
+        db.onversionchange = () => {
+          db.close();
+          if (this.dbPromise === p) this.dbPromise = null;
+        };
+        resolve(db);
+      };
+      req.onerror = () => reject(req.error ?? new Error('IndexedDB open failed'));
+      req.onblocked = () => reject(new Error('IndexedDB open blocked'));
+    }).catch((err) => {
+      if (this.dbPromise === p) {
+        this.dbPromise = null;
+      }
+      throw err;
     });
-    return this.dbPromise;
+    this.dbPromise = p;
+    return p;
   }
 
   private assertSlot(slot: number): void {
@@ -73,88 +140,117 @@ export class SaveStore {
   public async saveSlot<TPayload>(slot: number, record: SaveSlotRecord<TPayload>): Promise<void> {
     this.assertSlot(slot);
     void this.requestPersistentStorage();
-    const normalized: SaveSlotRecord<TPayload> = {
+    const normalized = sanitizeForStorage<SaveSlotRecord<TPayload>>({
       header: { ...record.header, slot, savedAt: record.header.savedAt || new Date().toISOString() },
       payload: record.payload,
-    };
+    });
+
+    this.writeLocalFallback(slot, normalized);
 
     if (!isIndexedDbAvailable()) {
-      this.memoryStore.set(slot, normalized);
       return;
     }
 
-    const db = await this.openDb();
-    await new Promise<void>((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, 'readwrite');
-      tx.objectStore(STORE_NAME).put(normalized, slot);
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
-    });
+    try {
+      const db = await this.openDb();
+      await new Promise<void>((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(normalized, slot);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error ?? new Error('IndexedDB write transaction error'));
+        tx.onabort = () => reject(tx.error ?? new Error('IndexedDB write transaction aborted'));
+      });
+    } catch (err) {
+      this.dbPromise = null;
+      // Verify fallback actually persisted before swallowing IndexedDB failure
+      if (!this.readLocalFallback(slot)) {
+        throw err;
+      }
+    }
   }
 
   public async loadSlot<TPayload = unknown>(slot: number): Promise<SaveSlotRecord<TPayload> | null> {
     this.assertSlot(slot);
     if (!isIndexedDbAvailable()) {
-      return (this.memoryStore.get(slot) as SaveSlotRecord<TPayload> | undefined) ?? null;
+      return this.readLocalFallback<TPayload>(slot);
     }
 
-    const db = await this.openDb();
-    return await new Promise<SaveSlotRecord<TPayload> | null>((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, 'readonly');
-      const req = tx.objectStore(STORE_NAME).get(slot);
-      req.onsuccess = () => resolve((req.result as SaveSlotRecord<TPayload> | undefined) ?? null);
-      req.onerror = () => reject(req.error);
-    });
+    try {
+      const db = await this.openDb();
+      const fromIdb = await new Promise<SaveSlotRecord<TPayload> | null>((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).get(slot);
+        req.onsuccess = () => resolve((req.result as SaveSlotRecord<TPayload> | undefined) ?? null);
+        req.onerror = () => reject(req.error ?? new Error('IndexedDB read failed'));
+      });
+      if (fromIdb) {
+        this.memoryStore.set(slot, fromIdb);
+        return fromIdb;
+      }
+    } catch {
+      this.dbPromise = null;
+    }
+    return this.readLocalFallback<TPayload>(slot);
   }
 
   public async deleteSlot(slot: number): Promise<void> {
     this.assertSlot(slot);
+    this.deleteLocalFallback(slot);
     if (!isIndexedDbAvailable()) {
-      this.memoryStore.delete(slot);
       return;
     }
 
-    const db = await this.openDb();
-    await new Promise<void>((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, 'readwrite');
-      tx.objectStore(STORE_NAME).delete(slot);
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
-    });
+    try {
+      const db = await this.openDb();
+      await new Promise<void>((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete(slot);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error ?? new Error('IndexedDB delete failed'));
+      });
+    } catch {
+      this.dbPromise = null;
+    }
   }
 
   public async listSlots(maxSlots = MAX_SAVE_SLOTS): Promise<(SaveSlotHeader | null)[]> {
     const count = Math.max(1, Math.min(MAX_SAVE_SLOTS, maxSlots | 0));
     const result: (SaveSlotHeader | null)[] = new Array(count).fill(null);
 
-    if (!isIndexedDbAvailable()) {
-      for (let i = 1; i <= count; i++) {
-        result[i - 1] = this.memoryStore.get(i)?.header ?? null;
+    if (isIndexedDbAvailable()) {
+      try {
+        const db = await this.openDb();
+        const all = await new Promise<Array<{ key: number; val: SaveSlotRecord }>>((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const store = tx.objectStore(STORE_NAME);
+          const out: Array<{ key: number; val: SaveSlotRecord }> = [];
+          const cursorReq = store.openCursor();
+          cursorReq.onsuccess = () => {
+            const cursor = cursorReq.result;
+            if (cursor) {
+              out.push({ key: Number(cursor.key), val: cursor.value as SaveSlotRecord });
+              cursor.continue();
+            } else {
+              resolve(out);
+            }
+          };
+          cursorReq.onerror = () => reject(cursorReq.error ?? new Error('IndexedDB cursor failed'));
+        });
+
+        for (const item of all) {
+          if (item.key >= 1 && item.key <= count && item.val?.header) {
+            result[item.key - 1] = item.val.header;
+            this.memoryStore.set(item.key, item.val);
+          }
+        }
+      } catch {
+        this.dbPromise = null;
       }
-      return result;
     }
 
-    const db = await this.openDb();
-    const all = await new Promise<Array<{ key: number; val: SaveSlotRecord }>>((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, 'readonly');
-      const store = tx.objectStore(STORE_NAME);
-      const out: Array<{ key: number; val: SaveSlotRecord }> = [];
-      const cursorReq = store.openCursor();
-      cursorReq.onsuccess = () => {
-        const cursor = cursorReq.result;
-        if (cursor) {
-          out.push({ key: Number(cursor.key), val: cursor.value as SaveSlotRecord });
-          cursor.continue();
-        } else {
-          resolve(out);
-        }
-      };
-      cursorReq.onerror = () => reject(cursorReq.error);
-    });
-
-    for (const item of all) {
-      if (item.key >= 1 && item.key <= count) {
-        result[item.key - 1] = item.val.header;
+    for (let i = 1; i <= count; i++) {
+      if (!result[i - 1]) {
+        result[i - 1] = this.readLocalFallback(i)?.header ?? null;
       }
     }
     return result;
@@ -196,10 +292,6 @@ export class SaveStore {
     return record;
   }
 
-  /**
-   * Requests durable storage (`navigator.storage.persist()`) to prevent browser
-   * eviction (e.g. Safari ITP 7-day cap when supported).
-   */
   public async requestPersistentStorage(): Promise<{ supported: boolean; persisted: boolean }> {
     if (typeof navigator === 'undefined' || !navigator.storage) {
       return { supported: false, persisted: false };
@@ -275,6 +367,12 @@ export class SaveStore {
   }
 
   public async triggerAllSavesDownload(): Promise<void> {
+    const headers = await this.listSlots(MAX_SAVE_SLOTS);
+    if (!headers.some((h) => h !== null)) {
+      throw new Error(
+        '当前 4 个游戏存档槽均为空，尚未写入任何存档。请先在地图画面打开菜单（X / Esc）选择「存档」保存到槽位 1~4（或点击上方「打开游戏内存档界面」），再导出备份文件。',
+      );
+    }
     const json = await this.exportAllSlotsJson();
     if (typeof document === 'undefined') return;
     const blob = new Blob([json], { type: 'application/json;charset=utf-8' });

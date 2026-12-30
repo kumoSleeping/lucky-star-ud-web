@@ -192,7 +192,7 @@ export class SceneShop extends SceneBase {
 
   private refreshBuyWindow(): void {
     const gold = this.manager.runtime.getGold();
-    this.buyWindow.itemMax = Math.max(1, this.resolvedGoods.length);
+    this.buyWindow.itemMax = this.resolvedGoods.length;
     this.buyWindow.createContents(
       this.buyWindow.width - 32,
       Math.max(this.buyWindow.height - 32, this.resolvedGoods.length * WLH),
@@ -212,7 +212,7 @@ export class SceneShop extends SceneBase {
 
   private refreshSellWindow(): void {
     this.sellItems = this.manager.runtime.getAllInventoryEquipAndItems();
-    this.sellWindow.itemMax = Math.max(1, this.sellItems.length);
+    this.sellWindow.itemMax = this.sellItems.length;
     const rows = Math.max(1, Math.ceil(this.sellItems.length / 2));
     this.sellWindow.createContents(
       this.sellWindow.width - 32,
@@ -335,7 +335,7 @@ export class SceneShop extends SceneBase {
           this.buyWindow.index =
             this.resolvedGoods.length > 0
               ? Math.min(Math.max(0, this.buyWindow.index), this.resolvedGoods.length - 1)
-              : 0;
+              : -1;
           this.buyWindow.updateHelp();
         } else if (idx === 1) {
           if (this.purchaseOnly) {
@@ -351,7 +351,7 @@ export class SceneShop extends SceneBase {
           this.sellWindow.index =
             this.sellItems.length > 0
               ? Math.min(Math.max(0, this.sellWindow.index), this.sellItems.length - 1)
-              : 0;
+              : -1;
           this.sellWindow.updateHelp();
         } else {
           this.manager.sound.playCancel();

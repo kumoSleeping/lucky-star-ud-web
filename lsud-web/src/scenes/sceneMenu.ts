@@ -285,7 +285,7 @@ export class SceneItem extends SceneBase {
     const savedItemId = restoreSavedCursor ? (rt.getLastItemId?.() ?? 0) : 0;
     // [B13] Show all party inventory (Items, Weapons, Armors) matching `048_Window_Item.rb:31-37`
     this.items = rt.getAllInventoryEquipAndItems();
-    this.itemWindow.itemMax = Math.max(1, this.items.length);
+    this.itemWindow.itemMax = this.items.length;
     const rows = Math.max(1, Math.ceil(this.items.length / 2));
     this.itemWindow.createContents(this.itemWindow.width - 32, Math.max(this.itemWindow.height - 32, rows * WLH));
     this.itemWindow.contents.clear();
@@ -519,7 +519,7 @@ export class SceneSkill extends SceneBase {
     this.statusWindow.drawActorMp(actor, 370, 0, 130, rt.tTerm('terms.mp_a', terms.mp_a || 'MP'));
 
     this.skills = actor.skills;
-    this.skillWindow.itemMax = Math.max(1, this.skills.length);
+    this.skillWindow.itemMax = this.skills.length;
     const rows = Math.max(1, Math.ceil(this.skills.length / 2));
     this.skillWindow.createContents(this.skillWindow.width - 32, Math.max(this.skillWindow.height - 32, rows * WLH));
     this.skillWindow.contents.clear();

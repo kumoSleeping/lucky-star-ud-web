@@ -185,6 +185,16 @@ export class SceneMap extends SceneBase {
     msgWin?.refreshForLocaleChange?.(rt.message);
   }
 
+  public isIdleOnField(): boolean {
+    const rt = this.manager.runtime;
+    return (
+      this.transferPhase === 'none' &&
+      !rt.map.transferring &&
+      !rt.message.visible &&
+      !rt.isInterpreterRunning?.()
+    );
+  }
+
   public override update(): void {
     const rt = this.manager.runtime;
     const map = rt.map;
